@@ -60,6 +60,9 @@ h3{font-size:20px}
 .n.lead b,.n.lead small{color:#fff}
 .za .n{--c:var(--act)}.zb .n{--c:var(--btq)}.zd .n{--c:var(--dsn)}
 .zd .row{margin:0}
+.core{border:1.5px solid color-mix(in srgb,var(--btq) 45%,transparent);border-radius:16px;padding:0 12px 14px;margin-bottom:40px;text-align:center}
+.core>.pill{display:inline-block;transform:translateY(-50%);color:var(--btq);border-color:color-mix(in srgb,var(--btq) 45%,transparent)}
+.core .row{margin:0}
 .key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--mute);margin-top:18px}
 .key svg{vertical-align:middle;margin-inline-end:6px}
 /* table + subjects */
@@ -87,7 +90,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <div class="wrap top">
   <div>
    <h1>خريطة الفريق والمشاريع</h1>
-   <p class="lede">فريق <b>تصميم مشترك</b> يعمل مع كل الأطراف في مشروعين: <b>الأنشطة والفعاليات</b> بتنسيق علي عبدالمحسن ومعه خمسة مدربين، و<b>البوتيك</b> القائم على حرفة زينب عبدالمحسن.</p>
+   <p class="lede">فريق <b>تصميم مشترك</b> يعمل مع كل الأطراف في مشروعين: <b>الأنشطة والفعاليات</b> بتنسيق علي عبدالمحسن ومعه خمسة مدربين، و<b>البوتيك</b> القائم على زينب وفاطمة وملاك عبدالمحسن.</p>
   </div>
   <div class="figs" id="figs"></div>
  </div>
@@ -112,8 +115,11 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
      <div class="row" id="r-a3"></div>
     </div>
     <div class="zone zb" id="hb">
-     <div class="zh"><h3>مشروع البوتيك</h3><span class="tag">الحرفة ومن يسندها · يخدمه فريق التصميم</span></div>
-     <div class="row" id="r-b1"></div>
+     <div class="zh"><h3>مشروع البوتيك</h3><span class="tag">الأساس ثلاث شريكات · يخدمه فريق التصميم</span></div>
+     <div class="core"><span class="pill">الفريق الأساسي</span>
+      <div class="row" id="r-b1"></div>
+     </div>
+     <div class="sub"><span class="pill">الدعم</span></div>
      <div class="row" id="r-b2"></div>
     </div>
    </div>
@@ -155,17 +161,17 @@ const people=[
  {id:'layl',z:'a',r:'r-a3',name:'ليلى الصائغ',role:'لغة إنجليزية',t:1},
  {id:'amna',z:'a',r:'r-a3',name:'آمنة مزعل',role:'طبخ',t:1},
  {id:'zain',z:'b',r:'r-b1',name:'زينب عبدالمحسن',role:'الفنانة الأساسية وصاحبة الحرفة',lead:1},
- {id:'sadq',z:'b',r:'r-b2',name:'سيدصادق الموسوي',role:'الدعم اللوجستي'},
- {id:'fatm',z:'b',r:'r-b2',name:'فاطمة عبدالمحسن',role:'مساعدة في العمل'},
- {id:'mala',z:'b',r:'r-b2',name:'ملاك عبدالمحسن',role:'مساعدة في العمل'}
+ {id:'sadq',z:'b',r:'r-b2',name:'سيدصادق الموسوي',role:'دعم لوجستي لزينب'},
+ {id:'fatm',z:'b',r:'r-b1',name:'فاطمة عبدالمحسن',role:'شريكة في العمل'},
+ {id:'mala',z:'b',r:'r-b1',name:'ملاك عبدالمحسن',role:'شريكة في العمل'}
 ];
-const full={emad:'يساعد حسن مرتضى وحسن عبدالمحسن',sadq:'الدعم اللوجستي (زوج زينب)',hasm:'مدرب رياضيات وكهرباء',mary:'مدرّسة لغة عربية',layl:'مدرّسة لغة إنجليزية',amna:'مدرّبة طبخ',iyad:'مصمم يعمل مع كل الأطراف في المشروعين',alin:'مصمم يعمل مع كل الأطراف في المشروعين'};
+const full={emad:'يساعد حسن مرتضى وحسن عبدالمحسن',sadq:'دعم لوجستي لزينب (زوجها)',fatm:'من الفريق الأساسي، شريكة زينب في العمل',mala:'من الفريق الأساسي، شريكة زينب في العمل',zain:'من الفريق الأساسي: الفنانة وصاحبة الحرفة',hasm:'مدرب رياضيات وكهرباء',mary:'مدرّسة لغة عربية',layl:'مدرّسة لغة إنجليزية',amna:'مدرّبة طبخ',iyad:'مصمم يعمل مع كل الأطراف في المشروعين',alin:'مصمم يعمل مع كل الأطراف في المشروعين'};
 const edges=[
  ['dsn','ha','كل أعمال الأنشطة والمدربين','s','wide'],['dsn','hb','كل أعمال البوتيك','s','wide'],
  ['ali','murt','','s'],['ali','husn','','s'],['ali','hasa','','s'],
  ['husn','trh','','s'],
  ['emad','hasm','','d'],['emad','hasa','','d'],
- ['sadq','zain','','d'],['fatm','zain','','d'],['mala','zain','','d']
+ ['sadq','zain','','d']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ini=n=>esc(n.replace(/^سيد/,'').trim().charAt(0));
