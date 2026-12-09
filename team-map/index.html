@@ -128,10 +128,6 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     </div>
    </div>
   </div>
-  <div class="key">
-   <span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="currentColor" stroke-width="2"/></svg>تنسيق وإشراف أو خدمة مباشرة</span>
-   <span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/></svg>دعم ومساعدة</span>
-  </div>
  </div>
 </section>
 
@@ -173,8 +169,7 @@ const full={emad:'يساعد حسن مرتضى وحسن عبدالمحسن، ح�
 const edges=[
  ['dsn','ha','كل أعمال الأنشطة والمدربين','s','wide'],['dsn','hb','كل أعمال البوتيك','s','wide'],
  ['mg','trp','','s'],
- ['emad','hasm','','d'],['emad','hasa','','d'],
- ['sadq','zain','','d']
+
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ini=n=>esc(n.replace(/^سيد/,'').trim().charAt(0));
