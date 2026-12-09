@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خريطة الفريق والمشاريع</title>
+<meta name="claude:search" content="خريطة تنظيمية مصوّرة لفريق يعمل في مشروعين: بوتيك حِرَفي ومشروع أنشطة وفعاليات، مع فريق تصميم مشترك يخدمهما. تعرض كل شخص ودوره، والروابط بين المنسقين والمدربين والمساعدين، وجدولاً بالأدوار والتخصصات. تشبه الهيكل التنظيمي أو شجرة الفريق.">
+<style>
+/* VOICE work: a calm team map shown to the family/team
+   IDEA a printed org chart pinned on the wall of a family workshop: one studio feeding two houses
+   PICTURE the whole team as connected cards: design studio on top, activities and boutique beneath
+   COLOUR white ground; activities blue, boutique plum, design orange as the accent that links both
+   TYPE Thmanyah Sans throughout: bold for titles, regular and medium for text
+   LAYOUT title and figures across the top, map full width, then roles table and subjects; phone stacks */
+@font-face{font-family:"Thmanyah Sans";src:url("fonts/Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url("fonts/Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url("fonts/Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#11131a);--ink:light-dark(#14161c,#eef0f5);--mute:light-dark(#5b6170,#a3a9b7);
+--line:light-dark(#d6d9e1,#2c313c);--card:light-dark(#ffffff,#181b24);
+--act:light-dark(#1d63b8,#62a6ee);--btq:light-dark(#9c2c74,#e483c4);--dsn:light-dark(#d8501a,#ff8d57)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Thmanyah Sans",Tahoma,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Thmanyah Sans",Tahoma,sans-serif;font-weight:700;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(22px,3vw,28px)}
+h3{font-size:20px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:end}
+.lede{font-size:17px;color:var(--mute);margin:12px 0 0;max-width:58ch}
+.lede b{color:var(--ink);font-weight:500}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font:700 clamp(28px,4vw,40px)/1 "Thmanyah Sans",sans-serif}
+.fg span{font-size:13px;color:var(--mute)}
+.fg.a{border-color:var(--act)}.fg.b{border-color:var(--btq)}.fg.d{border-color:var(--dsn)}
+/* map */
+.map{position:relative;padding-top:4px}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+.zone{position:relative;border-radius:18px;padding:18px}
+.zd{background:color-mix(in srgb,var(--dsn) 11%,var(--bg));max-width:640px;margin:0 auto 72px}
+.za{background:color-mix(in srgb,var(--act) 9%,var(--bg))}
+.zb{background:color-mix(in srgb,var(--btq) 9%,var(--bg))}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:stretch}
+.zh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:16px}
+.za h3{color:var(--act)}.zb h3{color:var(--btq)}.zd h3{color:var(--dsn)}
+.tag{font-size:13px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-bottom:40px}
+.row:last-child{margin-bottom:0}
+.sub{display:flex;justify-content:center;margin:-8px 0 18px}
+.pill{font:600 14px/1 "Thmanyah Sans",sans-serif;padding:8px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
+.n{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 12px;width:208px}
+.n i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;font:700 17px/1 "Thmanyah Sans",sans-serif;font-style:normal;color:#fff;background:var(--c)}
+.n b{display:block;font-weight:500;font-size:15.5px;line-height:1.3}
+.n small{display:block;font-size:13px;line-height:1.35;color:var(--mute)}
+.n.lead{background:var(--c);border-color:var(--c);width:250px}
+.n.lead i{background:#fff;color:var(--c)}
+.n.lead b,.n.lead small{color:#fff}
+.za .n{--c:var(--act)}.zb .n{--c:var(--btq)}.zd .n{--c:var(--dsn)}
+.zd .row{margin:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--mute);margin-top:18px}
+.key svg{vertical-align:middle;margin-inline-end:6px}
+/* table + subjects */
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.two h2{margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-weight:500;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td:first-child{font-weight:500;white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;background:var(--c)}
+.subj{list-style:none;margin:0;padding:0}
+.subj li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.subj li b{font-family:"Thmanyah Sans",sans-serif;font-size:19px;color:var(--act)}
+.subj li span{color:var(--mute);font-size:14px;align-self:center}
+.note{font-size:13px;color:var(--mute);margin-top:22px;border-inline-start:3px solid var(--line);padding-inline-start:10px}
+@media(max-width:860px){.top,.two{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.zd{margin-bottom:28px}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}.n,.n.lead{width:100%}.row{gap:10px;margin-bottom:32px}.zone{padding:14px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;white-space:normal;text-align:end}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:400}}
+@media(prefers-reduced-motion:no-preference){.map path.e{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw .9s ease-out forwards}.map path.dash{stroke-dasharray:5 6;stroke-dashoffset:0;animation:none}@keyframes draw{to{stroke-dashoffset:0}}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap top">
+  <div>
+   <h1>خريطة الفريق والمشاريع</h1>
+   <p class="lede">فريق <b>تصميم مشترك</b> يخدم مشروعين: <b>الأنشطة والفعاليات</b> بتنسيق علي عبدالمحسن ومعه خمسة مدربين، و<b>البوتيك</b> القائم على حرفة زينب عبدالمحسن.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+ </div>
+</header>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="map" id="map">
+   <svg id="wires" aria-hidden="true"></svg>
+
+   <div class="zone zd" id="dsn">
+    <div class="zh"><h3>المشترك: فريق التصميم</h3><span class="tag">يصمم للمشروعين</span></div>
+    <div class="row" id="r-dsn"></div>
+   </div>
+
+   <div class="cols">
+    <div class="zone za" id="ha">
+     <div class="zh"><h3>مشروع الأنشطة والفعاليات</h3><span class="tag">التنسيق ثم التدريب</span></div>
+     <div class="row" id="r-a1"></div>
+     <div class="row" id="r-a2"></div>
+     <div class="sub"><span class="pill" id="trh">المدربون</span></div>
+     <div class="row" id="r-a3"></div>
+    </div>
+    <div class="zone zb" id="hb">
+     <div class="zh"><h3>مشروع البوتيك</h3><span class="tag">الحرفة ومن يسندها</span></div>
+     <div class="row" id="r-b1"></div>
+     <div class="row" id="r-b2"></div>
+    </div>
+   </div>
+  </div>
+  <div class="key">
+   <span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="currentColor" stroke-width="2"/></svg>تنسيق وإشراف أو خدمة مباشرة</span>
+   <span><svg width="34" height="8"><line x1="0" y1="4" x2="34" y2="4" stroke="currentColor" stroke-width="2" stroke-dasharray="5 5"/></svg>دعم ومساعدة</span>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap two">
+  <div>
+   <h2>كل شخص ودوره</h2>
+   <div class="scroll"><table class="stack"><thead><tr><th>الاسم</th><th>المشروع</th><th>الدور</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </div>
+  <div>
+   <h2>ما يقدّمه مشروع الأنشطة</h2>
+   <ul class="subj" id="subj"></ul>
+   <p class="note">افترضتُ أن مرتضى عبدالمحسن منسق ومدرس ومدرب مثل علي، لأن الوصف كان «مرتضى كذلك».</p>
+  </div>
+ </div>
+</section>
+
+<script>
+{
+const P={a:'الأنشطة والفعاليات',b:'البوتيك',d:'المشترك'};
+const people=[
+ {id:'iyad',z:'d',r:'r-dsn',name:'سيداياد الموسوي',role:'مصمم'},
+ {id:'alin',z:'d',r:'r-dsn',name:'علي النشابة',role:'مصمم'},
+ {id:'ali',z:'a',r:'r-a1',name:'علي عبدالمحسن',role:'المنسق الأول · مدرس ومدرب',lead:1},
+ {id:'murt',z:'a',r:'r-a2',name:'مرتضى عبدالمحسن',role:'منسق · مدرس ومدرب'},
+ {id:'husn',z:'a',r:'r-a2',name:'حسين مرتضى',role:'منسق عام ومرتّب'},
+ {id:'hasa',z:'a',r:'r-a2',name:'حسن عبدالمحسن',role:'مدرب رياضي'},
+ {id:'hasm',z:'a',r:'r-a3',name:'حسن مرتضى',role:'رياضيات · كهرباء',t:1},
+ {id:'emad',z:'a',r:'r-a3',name:'سيدعماد الموسوي',role:'مساعد الحسنَين',t:1},
+ {id:'mary',z:'a',r:'r-a3',name:'مريم عبدالمحسن',role:'لغة عربية',t:1},
+ {id:'layl',z:'a',r:'r-a3',name:'ليلى الصائغ',role:'لغة إنجليزية',t:1},
+ {id:'amna',z:'a',r:'r-a3',name:'آمنة مزعل',role:'طبخ',t:1},
+ {id:'zain',z:'b',r:'r-b1',name:'زينب عبدالمحسن',role:'الفنانة الأساسية وصاحبة الحرفة',lead:1},
+ {id:'sadq',z:'b',r:'r-b2',name:'سيدصادق الموسوي',role:'الدعم اللوجستي'},
+ {id:'fatm',z:'b',r:'r-b2',name:'فاطمة عبدالمحسن',role:'مساعدة في العمل'},
+ {id:'mala',z:'b',r:'r-b2',name:'ملاك عبدالمحسن',role:'مساعدة في العمل'}
+];
+const full={emad:'يساعد حسن مرتضى وحسن عبدالمحسن',sadq:'الدعم اللوجستي (زوج زينب)',hasm:'مدرب رياضيات وكهرباء',mary:'مدرّسة لغة عربية',layl:'مدرّسة لغة إنجليزية',amna:'مدرّبة طبخ',iyad:'مصمم للمشروعين',alin:'مصمم للمشروعين'};
+const edges=[
+ ['dsn','ha','تصميم الفعاليات','s','wide'],['dsn','hb','تصميم الهوية والمنتجات','s','wide'],
+ ['ali','murt','','s'],['ali','husn','','s'],['ali','hasa','','s'],
+ ['husn','trh','','s'],
+ ['emad','hasm','','d'],['emad','hasa','','d'],
+ ['sadq','zain','','d'],['fatm','zain','','d'],['mala','zain','','d']
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ini=n=>esc(n.replace(/^سيد/,'').trim().charAt(0));
+for(const p of people){
+ document.getElementById(p.r).insertAdjacentHTML('beforeend',`<div class="n${p.lead?' lead':''}" id="${p.id}"><i>${ini(p.name)}</i><div><b>${esc(p.name)}</b><small>${esc(p.role)}</small></div></div>`);
+}
+const col={a:'var(--act)',b:'var(--btq)',d:'var(--dsn)'};
+document.getElementById('tb').innerHTML=people.map(p=>`<tr><td data-l="الاسم">${esc(p.name)}</td><td data-l="المشروع"><span><span class="dot" style="--c:${col[p.z]}"></span>${P[p.z]}</span></td><td data-l="الدور">${esc(full[p.id]||p.role)}</td></tr>`).join('');
+const subj=[['رياضيات','حسن مرتضى'],['كهرباء','حسن مرتضى'],['لغة عربية','مريم عبدالمحسن'],['لغة إنجليزية','ليلى الصائغ'],['طبخ','آمنة مزعل'],['رياضة','حسن عبدالمحسن'],['تدريس وتدريب عام','علي ومرتضى عبدالمحسن']];
+document.getElementById('subj').innerHTML=subj.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
+const cnt=z=>people.filter(p=>p.z===z).length;
+document.getElementById('figs').innerHTML=[['',people.length,'شخصاً في الفريق'],['a',cnt('a'),'في الأنشطة والفعاليات'],['b',cnt('b'),'في البوتيك'],['d',cnt('d'),'مصممان مشتركان']].map(f=>`<div class="fg ${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
+
+const map=document.getElementById('map'),svg=document.getElementById('wires');
+const colOf=id=>{const el=document.getElementById(id);return el.closest('.zd')?'var(--dsn)':el.closest('.zb')?'var(--btq)':'var(--act)'};
+const draw=()=>{
+ const m=map.getBoundingClientRect();
+ const R=id=>{const r=document.getElementById(id).getBoundingClientRect();return{l:r.left-m.left,t:r.top-m.top,w:r.width,h:r.height,cx:r.left-m.left+r.width/2,cy:r.top-m.top+r.height/2,b:r.bottom-m.top}};
+ const ha=R('ha'),hb=R('hb'),side=Math.abs(ha.t-hb.t)<20;
+ let out=`<defs>${['act','btq','dsn'].map(k=>`<marker id="m-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--${k})"/></marker>`).join('')}</defs>`;
+ let labels='';
+ for(const [a,b,lab,sty,wide] of edges){
+  if(wide&&!side)continue;
+  const A=R(a),B=R(b);
+  let x1,y1,x2,y2;
+  if(wide){x1=A.cx+(B.cx-A.cx)*0.35;y1=A.b;x2=B.cx;y2=B.t}
+  else if(B.cy<A.t){x1=A.cx;y1=A.t;x2=B.cx;y2=B.b}
+  else if(B.cy>A.b){x1=A.cx;y1=A.b;x2=B.cx;y2=B.t}
+  else{const r=B.cx>A.cx;x1=r?A.l+A.w:A.l;y1=A.cy;x2=r?B.l:B.l+B.w;y2=B.cy}
+  const vert=Math.abs(y2-y1)>Math.abs(x2-x1)*0.25,my=(y1+y2)/2,mx=(x1+x2)/2;
+  const stacked=!wide&&Math.abs(A.cx-B.cx)<40&&Math.abs(A.cy-B.cy)>A.h*2.3;
+  if(stacked){const gx=Math.min(A.l,B.l)-8,ya=A.cy,yb=B.cy+(B.cy<ya?6:-6);x1=A.l;y1=ya;x2=B.l;y2=yb;}
+  const d=stacked?`M${x1} ${y1}H${x2-8}V${y2}H${x2}`.replace(`H${x2-8}`,`H${Math.min(A.l,B.l)-8}`):vert?`M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}`:`M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
+  const c=wide?'var(--dsn)':colOf(b),k=c.slice(6,9);
+  const len=Math.round(Math.hypot(x2-x1,y2-y1)*1.3);
+  out+=`<path class="e${sty==='d'?' dash':''}" style="--len:${len}" d="${d}" fill="none" stroke="${c}" stroke-width="${wide?2.5:1.8}" ${sty==='d'?'stroke-dasharray="5 6"':''} marker-end="url(#m-${k})"/>`;
+  if(lab)labels+=`<text x="${(x1+x2)/2}" y="${my+5}" text-anchor="middle" font-size="14" font-weight="600" fill="${c}" style="paint-order:stroke;stroke:var(--bg);stroke-width:6px">${esc(lab)}</text>`;
+ }
+ svg.innerHTML=out+labels;
+};
+const ro=new ResizeObserver(draw);ro.observe(map);
+if(document.fonts)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
