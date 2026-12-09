@@ -31,7 +31,7 @@ h3{font-size:20px}
 .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 40px;align-items:end}
 .lede{font-size:17px;color:var(--mute);margin:12px 0 0;max-width:58ch}
 .lede b{color:var(--ink);font-weight:500}
-.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .fg{border-top:3px solid var(--ink);padding-top:8px}
 .fg b{display:block;font:700 clamp(28px,4vw,40px)/1 "Thmanyah Sans",sans-serif}
 .fg span{font-size:13px;color:var(--mute)}
@@ -60,8 +60,10 @@ h3{font-size:20px}
 .n.lead b,.n.lead small{color:#fff}
 .za .n{--c:var(--act)}.zb .n{--c:var(--btq)}.zd .n{--c:var(--dsn)}
 .zd .row{margin:0}
-.core{border:1.5px solid color-mix(in srgb,var(--btq) 45%,transparent);border-radius:16px;padding:0 12px 14px;margin-bottom:40px;text-align:center}
-.core>.pill{display:inline-block;transform:translateY(-50%);color:var(--btq);border-color:color-mix(in srgb,var(--btq) 45%,transparent)}
+.za .core{--k:var(--act)}.zb .core{--k:var(--btq)}
+.cg{margin-bottom:64px}
+.core{border:1.5px solid color-mix(in srgb,var(--k) 45%,transparent);border-radius:16px;padding:0 12px 14px;margin-bottom:40px;text-align:center}
+.core>.pill{display:inline-block;transform:translateY(-50%);color:var(--k);border-color:color-mix(in srgb,var(--k) 45%,transparent)}
 .core .row{margin:0}
 .key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:13px;color:var(--mute);margin-top:18px}
 .key svg{vertical-align:middle;margin-inline-end:6px}
@@ -90,7 +92,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <div class="wrap top">
   <div>
    <h1>خريطة الفريق والمشاريع</h1>
-   <p class="lede">فريق <b>تصميم مشترك</b> يعمل مع كل الأطراف في مشروعين: <b>الأنشطة والفعاليات</b> بتنسيق علي عبدالمحسن ومعه خمسة مدربين، و<b>البوتيك</b> القائم على زينب وفاطمة وملاك عبدالمحسن.</p>
+   <p class="lede">فريق <b>تصميم مشترك</b> يعمل مع كل الأطراف في مشروعين: <b>الأنشطة والفعاليات</b> بإدارة أربعة يستعينون بخمسة مدربين حسب الحاجة، و<b>البوتيك</b> القائم على زينب وفاطمة وملاك عبدالمحسن.</p>
   </div>
   <div class="figs" id="figs"></div>
  </div>
@@ -108,11 +110,13 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 
    <div class="cols">
     <div class="zone za" id="ha">
-     <div class="zh"><h3>مشروع الأنشطة والفعاليات</h3><span class="tag">التنسيق ثم التدريب · يخدمه فريق التصميم</span></div>
-     <div class="row" id="r-a1"></div>
-     <div class="row" id="r-a2"></div>
-     <div class="sub"><span class="pill" id="trh">المدربون</span></div>
-     <div class="row" id="r-a3"></div>
+     <div class="zh"><h3>مشروع الأنشطة والفعاليات</h3><span class="tag">إدارة، ومدربون حسب تشخيصها · يخدمه فريق التصميم</span></div>
+     <div class="core cg" id="mg"><span class="pill">إدارة المشروع</span>
+      <div class="row" id="r-a1"></div>
+     </div>
+     <div class="core" id="tr"><span class="pill" id="trp">المدربون · حسب تشخيص الإدارة</span>
+      <div class="row" id="r-a3"></div>
+     </div>
     </div>
     <div class="zone zb" id="hb">
      <div class="zh"><h3>مشروع البوتيك</h3><span class="tag">الأساس ثلاث شريكات · يخدمه فريق التصميم</span></div>
@@ -152,9 +156,9 @@ const people=[
  {id:'iyad',z:'d',r:'r-dsn',name:'سيداياد الموسوي',role:'مصمم لكل الأطراف'},
  {id:'alin',z:'d',r:'r-dsn',name:'علي النشابة',role:'مصمم لكل الأطراف'},
  {id:'ali',z:'a',r:'r-a1',name:'علي عبدالمحسن',role:'المنسق الأول · مدرس ومدرب',lead:1},
- {id:'murt',z:'a',r:'r-a2',name:'مرتضى عبدالمحسن',role:'منسق · مدرس ومدرب'},
- {id:'husn',z:'a',r:'r-a2',name:'حسين مرتضى',role:'منسق عام ومرتّب'},
- {id:'hasa',z:'a',r:'r-a2',name:'حسن عبدالمحسن',role:'مدرب رياضي'},
+ {id:'murt',z:'a',r:'r-a1',name:'مرتضى عبدالمحسن',role:'منسق · مدرس ومدرب'},
+ {id:'husn',z:'a',r:'r-a1',name:'حسين مرتضى',role:'منسق عام ومرتّب'},
+ {id:'hasa',z:'a',r:'r-a1',name:'حسن عبدالمحسن',role:'إدارة · مدرب رياضي'},
  {id:'hasm',z:'a',r:'r-a3',name:'حسن مرتضى',role:'رياضيات · كهرباء',t:1},
  {id:'emad',z:'a',r:'r-a3',name:'سيدعماد الموسوي',role:'مساعد الحسنَين',t:1},
  {id:'mary',z:'a',r:'r-a3',name:'مريم عبدالمحسن',role:'لغة عربية',t:1},
@@ -165,11 +169,10 @@ const people=[
  {id:'fatm',z:'b',r:'r-b1',name:'فاطمة عبدالمحسن',role:'شريكة في العمل'},
  {id:'mala',z:'b',r:'r-b1',name:'ملاك عبدالمحسن',role:'شريكة في العمل'}
 ];
-const full={emad:'يساعد حسن مرتضى وحسن عبدالمحسن',sadq:'دعم لوجستي لزينب (زوجها)',fatm:'من الفريق الأساسي، شريكة زينب في العمل',mala:'من الفريق الأساسي، شريكة زينب في العمل',zain:'من الفريق الأساسي: الفنانة وصاحبة الحرفة',hasm:'مدرب رياضيات وكهرباء',mary:'مدرّسة لغة عربية',layl:'مدرّسة لغة إنجليزية',amna:'مدرّبة طبخ',iyad:'مصمم يعمل مع كل الأطراف في المشروعين',alin:'مصمم يعمل مع كل الأطراف في المشروعين'};
+const full={emad:'يساعد حسن مرتضى وحسن عبدالمحسن، حسب تشخيص الإدارة',sadq:'دعم لوجستي لزينب (زوجها)',fatm:'من الفريق الأساسي، شريكة زينب في العمل',mala:'من الفريق الأساسي، شريكة زينب في العمل',zain:'من الفريق الأساسي: الفنانة وصاحبة الحرفة',hasm:'مدرب رياضيات وكهرباء، حسب تشخيص الإدارة',mary:'مدرّسة لغة عربية، حسب تشخيص الإدارة',layl:'مدرّسة لغة إنجليزية، حسب تشخيص الإدارة',amna:'مدرّبة طبخ، حسب تشخيص الإدارة',iyad:'مصمم يعمل مع كل الأطراف في المشروعين',alin:'مصمم يعمل مع كل الأطراف في المشروعين'};
 const edges=[
  ['dsn','ha','كل أعمال الأنشطة والمدربين','s','wide'],['dsn','hb','كل أعمال البوتيك','s','wide'],
- ['ali','murt','','s'],['ali','husn','','s'],['ali','hasa','','s'],
- ['husn','trh','','s'],
+ ['mg','trp','','s'],
  ['emad','hasm','','d'],['emad','hasa','','d'],
  ['sadq','zain','','d']
 ];
@@ -179,11 +182,11 @@ for(const p of people){
  document.getElementById(p.r).insertAdjacentHTML('beforeend',`<div class="n${p.lead?' lead':''}" id="${p.id}"><i>${ini(p.name)}</i><div><b>${esc(p.name)}</b><small>${esc(p.role)}</small></div></div>`);
 }
 const col={a:'var(--act)',b:'var(--btq)',d:'var(--dsn)'};
-document.getElementById('tb').innerHTML=people.map(p=>`<tr><td data-l="الاسم">${esc(p.name)}</td><td data-l="المشروع"><span><span class="dot" style="--c:${col[p.z]}"></span>${P[p.z]}</span></td><td data-l="الدور">${esc(full[p.id]||p.role)}</td></tr>`).join('');
+document.getElementById('tb').innerHTML=people.map(p=>`<tr><td data-l="الاسم">${esc(p.name)}</td><td data-l="المشروع"><span><span class="dot" style="--c:${col[p.z]}"></span>${p.z==='a'?(p.t?'الأنشطة · المدربون':'الأنشطة · الإدارة'):P[p.z]}</span></td><td data-l="الدور">${esc(full[p.id]||p.role)}</td></tr>`).join('');
 const subj=[['رياضيات','حسن مرتضى'],['كهرباء','حسن مرتضى'],['لغة عربية','مريم عبدالمحسن'],['لغة إنجليزية','ليلى الصائغ'],['طبخ','آمنة مزعل'],['رياضة','حسن عبدالمحسن'],['تدريس وتدريب عام','علي ومرتضى عبدالمحسن']];
 document.getElementById('subj').innerHTML=subj.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
 const cnt=z=>people.filter(p=>p.z===z).length;
-document.getElementById('figs').innerHTML=[['',people.length,'شخصاً في الفريق'],['a',cnt('a'),'في الأنشطة والفعاليات'],['b',cnt('b'),'في البوتيك'],['d',cnt('d'),'مصممان لكل الأطراف']].map(f=>`<div class="fg ${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
+document.getElementById('figs').innerHTML=[['',people.length,'شخصاً في الفريق'],['a',4,'إدارة الأنشطة'],['a',5,'مدربون'],['b',cnt('b'),'في البوتيك'],['d',cnt('d'),'مصممان لكل الأطراف']].map(f=>`<div class="fg ${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
 
 const map=document.getElementById('map'),svg=document.getElementById('wires');
 const colOf=id=>{const el=document.getElementById(id);return el.closest('.zd')?'var(--dsn)':el.closest('.zb')?'var(--btq)':'var(--act)'};
