@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>خريطة الفريق والمشاريع</title>
-<meta name="claude:search" content="خريطة تنظيمية مصوّرة لفريق يعمل في مشروعين: بوتيك حِرَفي ومشروع أنشطة وفعاليات، مع فريق تصميم مشترك يخدمهما. تعرض كل شخص ودوره، والروابط بين المنسقين والمدربين والمساعدين، وجدولاً بالأدوار والتخصصات. تشبه الهيكل التنظيمي أو شجرة الفريق.">
+<meta name="claude:search" content="خريطة تنظيمية مصوّرة لفريق يعمل في مشروعين: بوتيك حِرَفي ومشروع أنشطة وفعاليات، مع فريق تصميم مشترك يعمل مع كل الأطراف. تعرض كل شخص ودوره، والروابط بين المنسقين والمدربين والمساعدين، وجدولاً بالأدوار والتخصصات. تشبه الهيكل التنظيمي أو شجرة الفريق.">
 <style>
 /* VOICE work: a calm team map shown to the family/team
    IDEA a printed org chart pinned on the wall of a family workshop: one studio feeding two houses
@@ -40,7 +40,7 @@ h3{font-size:20px}
 .map{position:relative;padding-top:4px}
 .map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
 .zone{position:relative;border-radius:18px;padding:18px}
-.zd{background:color-mix(in srgb,var(--dsn) 11%,var(--bg));max-width:640px;margin:0 auto 72px}
+.zd{background:color-mix(in srgb,var(--dsn) 11%,var(--bg));margin:0 0 72px}
 .za{background:color-mix(in srgb,var(--act) 9%,var(--bg))}
 .zb{background:color-mix(in srgb,var(--btq) 9%,var(--bg))}
 .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:stretch}
@@ -87,7 +87,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
  <div class="wrap top">
   <div>
    <h1>خريطة الفريق والمشاريع</h1>
-   <p class="lede">فريق <b>تصميم مشترك</b> يخدم مشروعين: <b>الأنشطة والفعاليات</b> بتنسيق علي عبدالمحسن ومعه خمسة مدربين، و<b>البوتيك</b> القائم على حرفة زينب عبدالمحسن.</p>
+   <p class="lede">فريق <b>تصميم مشترك</b> يعمل مع كل الأطراف في مشروعين: <b>الأنشطة والفعاليات</b> بتنسيق علي عبدالمحسن ومعه خمسة مدربين، و<b>البوتيك</b> القائم على حرفة زينب عبدالمحسن.</p>
   </div>
   <div class="figs" id="figs"></div>
  </div>
@@ -99,20 +99,20 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
    <svg id="wires" aria-hidden="true"></svg>
 
    <div class="zone zd" id="dsn">
-    <div class="zh"><h3>المشترك: فريق التصميم</h3><span class="tag">يصمم للمشروعين</span></div>
+    <div class="zh"><h3>المشترك: فريق التصميم</h3><span class="tag">يعملون مع كل الأطراف: التنسيق والمدربين والبوتيك</span></div>
     <div class="row" id="r-dsn"></div>
    </div>
 
    <div class="cols">
     <div class="zone za" id="ha">
-     <div class="zh"><h3>مشروع الأنشطة والفعاليات</h3><span class="tag">التنسيق ثم التدريب</span></div>
+     <div class="zh"><h3>مشروع الأنشطة والفعاليات</h3><span class="tag">التنسيق ثم التدريب · يخدمه فريق التصميم</span></div>
      <div class="row" id="r-a1"></div>
      <div class="row" id="r-a2"></div>
      <div class="sub"><span class="pill" id="trh">المدربون</span></div>
      <div class="row" id="r-a3"></div>
     </div>
     <div class="zone zb" id="hb">
-     <div class="zh"><h3>مشروع البوتيك</h3><span class="tag">الحرفة ومن يسندها</span></div>
+     <div class="zh"><h3>مشروع البوتيك</h3><span class="tag">الحرفة ومن يسندها · يخدمه فريق التصميم</span></div>
      <div class="row" id="r-b1"></div>
      <div class="row" id="r-b2"></div>
     </div>
@@ -143,8 +143,8 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 {
 const P={a:'الأنشطة والفعاليات',b:'البوتيك',d:'المشترك'};
 const people=[
- {id:'iyad',z:'d',r:'r-dsn',name:'سيداياد الموسوي',role:'مصمم'},
- {id:'alin',z:'d',r:'r-dsn',name:'علي النشابة',role:'مصمم'},
+ {id:'iyad',z:'d',r:'r-dsn',name:'سيداياد الموسوي',role:'مصمم لكل الأطراف'},
+ {id:'alin',z:'d',r:'r-dsn',name:'علي النشابة',role:'مصمم لكل الأطراف'},
  {id:'ali',z:'a',r:'r-a1',name:'علي عبدالمحسن',role:'المنسق الأول · مدرس ومدرب',lead:1},
  {id:'murt',z:'a',r:'r-a2',name:'مرتضى عبدالمحسن',role:'منسق · مدرس ومدرب'},
  {id:'husn',z:'a',r:'r-a2',name:'حسين مرتضى',role:'منسق عام ومرتّب'},
@@ -159,9 +159,9 @@ const people=[
  {id:'fatm',z:'b',r:'r-b2',name:'فاطمة عبدالمحسن',role:'مساعدة في العمل'},
  {id:'mala',z:'b',r:'r-b2',name:'ملاك عبدالمحسن',role:'مساعدة في العمل'}
 ];
-const full={emad:'يساعد حسن مرتضى وحسن عبدالمحسن',sadq:'الدعم اللوجستي (زوج زينب)',hasm:'مدرب رياضيات وكهرباء',mary:'مدرّسة لغة عربية',layl:'مدرّسة لغة إنجليزية',amna:'مدرّبة طبخ',iyad:'مصمم للمشروعين',alin:'مصمم للمشروعين'};
+const full={emad:'يساعد حسن مرتضى وحسن عبدالمحسن',sadq:'الدعم اللوجستي (زوج زينب)',hasm:'مدرب رياضيات وكهرباء',mary:'مدرّسة لغة عربية',layl:'مدرّسة لغة إنجليزية',amna:'مدرّبة طبخ',iyad:'مصمم يعمل مع كل الأطراف في المشروعين',alin:'مصمم يعمل مع كل الأطراف في المشروعين'};
 const edges=[
- ['dsn','ha','تصميم الفعاليات','s','wide'],['dsn','hb','تصميم الهوية والمنتجات','s','wide'],
+ ['dsn','ha','كل أعمال الأنشطة والمدربين','s','wide'],['dsn','hb','كل أعمال البوتيك','s','wide'],
  ['ali','murt','','s'],['ali','husn','','s'],['ali','hasa','','s'],
  ['husn','trh','','s'],
  ['emad','hasm','','d'],['emad','hasa','','d'],
@@ -177,7 +177,7 @@ document.getElementById('tb').innerHTML=people.map(p=>`<tr><td data-l="الاس�
 const subj=[['رياضيات','حسن مرتضى'],['كهرباء','حسن مرتضى'],['لغة عربية','مريم عبدالمحسن'],['لغة إنجليزية','ليلى الصائغ'],['طبخ','آمنة مزعل'],['رياضة','حسن عبدالمحسن'],['تدريس وتدريب عام','علي ومرتضى عبدالمحسن']];
 document.getElementById('subj').innerHTML=subj.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('');
 const cnt=z=>people.filter(p=>p.z===z).length;
-document.getElementById('figs').innerHTML=[['',people.length,'شخصاً في الفريق'],['a',cnt('a'),'في الأنشطة والفعاليات'],['b',cnt('b'),'في البوتيك'],['d',cnt('d'),'مصممان مشتركان']].map(f=>`<div class="fg ${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
+document.getElementById('figs').innerHTML=[['',people.length,'شخصاً في الفريق'],['a',cnt('a'),'في الأنشطة والفعاليات'],['b',cnt('b'),'في البوتيك'],['d',cnt('d'),'مصممان لكل الأطراف']].map(f=>`<div class="fg ${f[0]}"><b>${f[1]}</b><span>${f[2]}</span></div>`).join('');
 
 const map=document.getElementById('map'),svg=document.getElementById('wires');
 const colOf=id=>{const el=document.getElementById(id);return el.closest('.zd')?'var(--dsn)':el.closest('.zb')?'var(--btq)':'var(--act)'};
