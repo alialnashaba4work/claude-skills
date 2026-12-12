@@ -90,16 +90,20 @@ a{color:inherit}
 .empty{grid-column:1/-1;text-align:center;color:var(--muted)}
 
 /* ---------- 3. kitchen ---------- */
-.kitchen{background:var(--choc);padding:90px 0 100px;overflow:hidden}
-.pins{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100vw - 1180px)/2)) 34px;scrollbar-width:none}
-.pins::-webkit-scrollbar{display:none}
-.pins figure{flex:none;width:min(300px,72vw);scroll-snap-align:center;background:var(--milk);padding:12px 12px 16px;border-radius:6px;rotate:var(--r);transition:rotate .3s}
-.pins figure:hover{rotate:0deg}
-.pins img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
-.pins figcaption{margin-top:10px;font-weight:700;font-size:17px;color:var(--choc)}
-.pin-nav{display:flex;gap:10px;justify-content:center}
+.kitchen{background:var(--choc);padding:100px 0 110px;overflow:hidden;color:var(--milk)}
+.k-wrap{max-width:1100px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.k-txt h2{font-size:clamp(32px,4vw,50px);font-weight:700;line-height:1.2}
+.k-cap{font-size:clamp(18px,1.8vw,22px);color:var(--gold);min-height:1.7em;margin:8px 0 26px;transition:opacity .25s}
+.k-meta{display:flex;align-items:center;gap:20px}
+.k-no{font:700 15px "Montserrat";letter-spacing:.08em;opacity:.75;min-width:64px}
+.pin-nav{display:flex;gap:10px}
 .pin-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--milk);background:none;color:var(--milk);cursor:pointer;font:700 20px "Montserrat"}
-.pin-nav button:hover{background:var(--milk);color:var(--maroon)}
+.pin-nav button:hover{background:var(--milk);color:var(--choc)}
+.deck{position:relative;width:min(400px,100%);aspect-ratio:4/5;margin:0 auto;touch-action:pan-y;cursor:grab;outline-offset:8px}
+.deck:active{cursor:grabbing}
+.deck figure{position:absolute;inset:0;margin:0;border-radius:22px;overflow:hidden;background:var(--choc-2);box-shadow:0 30px 50px -24px rgba(0,0,0,.65);transition:transform .6s cubic-bezier(.3,1.2,.5,1);will-change:transform}
+.deck figure.drag{transition:none}
+.deck img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
 
 /* ---------- 4. footer, as on the printed menu ---------- */
 footer{padding:80px 0 150px;text-align:center}
@@ -178,7 +182,12 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .toast.show{opacity:1}
 
 @media (max-width:1100px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:820px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:820px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .k-wrap{grid-template-columns:1fr;gap:34px;text-align:center}
+  .k-meta{justify-content:center}
+  .deck{width:min(330px,78vw)}
+  .k-txt{order:2}
+}
 @media (max-width:640px){
   .grid{gap:12px}
   .card{border-radius:18px}
@@ -279,8 +288,11 @@ body.open .scrim{opacity:1;pointer-events:auto}
   </section>
 
   <section class="kitchen" id="kitchen" aria-label="من مطبخنا">
-    <div class="pins" id="pins" tabindex="0"></div>
-    <div class="pin-nav"><button id="pPrev" aria-label="السابق">→</button><button id="pNext" aria-label="التالي">←</button></div>
+    <div class="k-wrap">
+      <div class="k-txt"><h2>من مطبخنا</h2><p class="k-cap" id="kCap" aria-live="polite"></p>
+        <div class="k-meta"><span class="k-no" id="kNo" dir="ltr"></span><div class="pin-nav"><button id="pPrev" aria-label="السابق">→</button><button id="pNext" aria-label="التالي">←</button></div></div></div>
+      <div class="deck" id="deck" tabindex="0" aria-label="صور من مطبخنا، اسحب أو استخدم الأسهم"></div>
+    </div>
   </section>
 </main>
 
@@ -421,11 +433,30 @@ $("cookie").addEventListener("click",()=>scrollTo({top:brk.offsetTop+brk.offsetH
 onScroll();
 
 /* ---------- kitchen photos ---------- */
-$("pins").innerHTML=PINS.map(([f,c],i)=>`<figure style="--r:${[-4,3,-2,5,-3][i]}deg"><img loading="lazy" src="${IMG+f}.webp" alt="${c}"><figcaption>${c}</figcaption></figure>`).join("");
-const pins=$("pins"), step=()=>pins.querySelector("figure").offsetWidth+28;
-$("pNext").onclick=()=>pins.scrollBy({left:-step(),behavior:"smooth"});
-$("pPrev").onclick=()=>pins.scrollBy({left:step(),behavior:"smooth"});
-pins.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")$("pNext").click();if(e.key==="ArrowRight")$("pPrev").click();});
+// a pile of photos: the top one is thrown aside and slides to the bottom of the pile
+{
+const deck=$("deck"), N=PINS.length, TILT=[0,-6,5,-3,7];
+deck.innerHTML=PINS.map(([f,c])=>`<figure><img loading="lazy" src="${IMG+f}.webp" alt="${c}"></figure>`).join("");
+const figs=[...deck.children]; let order=figs.map((_,i)=>i), busy=false;
+const lay=()=>{ order.forEach((fi,k)=>{const f=figs[fi]; f.style.zIndex=N-k; f.style.transform=`translateY(${k*10}px) scale(${1-k*.035}) rotate(${TILT[k]}deg)`; f.setAttribute("aria-hidden",k>0);});
+  const i=order[0]; $("kCap").textContent=PINS[i][1]; $("kNo").textContent=`${String(i+1).padStart(2,"0")} / ${String(N).padStart(2,"0")}`; };
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function next(dir=-1){ if(busy) return; busy=true; const top=figs[order[0]];
+  top.style.transform=`translateX(${dir*115}%) rotate(${dir*16}deg)`;
+  setTimeout(()=>{ order.push(order.shift()); top.style.zIndex=0; lay(); busy=false; }, rm?0:320); }
+function prev(){ if(busy) return; busy=true; const last=figs[order[N-1]];
+  last.classList.add("drag"); last.style.zIndex=N+1; last.style.transform="translateX(115%) rotate(16deg)"; last.offsetWidth; last.classList.remove("drag");
+  order.unshift(order.pop()); requestAnimationFrame(()=>{ lay(); setTimeout(()=>busy=false, rm?0:320); }); }
+$("pNext").onclick=()=>next(-1); $("pPrev").onclick=()=>prev();
+deck.addEventListener("keydown",e=>{ if(e.key==="ArrowLeft"){e.preventDefault();next(-1);} if(e.key==="ArrowRight"){e.preventDefault();prev();} });
+let sx=null, dx=0;
+deck.addEventListener("pointerdown",e=>{ if(busy) return; sx=e.clientX; dx=0; deck.setPointerCapture(e.pointerId); figs[order[0]].classList.add("drag"); });
+deck.addEventListener("pointermove",e=>{ if(sx===null) return; dx=e.clientX-sx; figs[order[0]].style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`; });
+const end=()=>{ if(sx===null) return; sx=null; const top=figs[order[0]]; top.classList.remove("drag");
+  if(Math.abs(dx)>70) next(Math.sign(dx)); else if(Math.abs(dx)<6) next(-1); else lay(); };
+deck.addEventListener("pointerup",end); deck.addEventListener("pointercancel",end);
+lay();
+}
 
 /* ---------- menu ---------- */
 let ready="all";
