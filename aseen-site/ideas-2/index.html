@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASEEN — أفكار جديدة</title>
+<style>
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../assets/fonts/montserrat-var.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+:root{
+  --bg:#F2F0EA; --bg-2:#E6E0D6; --milk:#FAF8F4; --choc:#6D4937; --choc-2:#573A2C;
+  --gold:#DDB78A; --taupe:#C8AF9E; --mocha:#A28474; --ink:#3E2A20; --muted:#8a7367;
+  --f:"Montserrat","Shamel",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--choc);outline-offset:3px;border-radius:6px}
+img{display:block}
+.logo{fill:currentColor;display:block}
+
+/* intro */
+.intro{padding:72px 24px 40px;text-align:center;max-width:760px;margin:0 auto}
+.intro .logo{width:min(320px,70vw);height:auto;margin:0 auto 18px;color:var(--choc)}
+.intro h1{font-size:clamp(24px,3.4vw,34px);font-weight:700;margin:0 0 8px}
+.intro p{margin:0;color:var(--muted);font-size:17px}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--milk);border:1px solid var(--bg-2);padding:6px 14px;border-radius:99px;font-size:14px}
+.toc a b{font-family:"Montserrat";color:var(--mocha);font-weight:700}
+.toc a:hover{border-color:var(--mocha)}
+
+/* idea block */
+.idea{max-width:1120px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;border-top:1px solid var(--bg-2)}
+.txt .n{font-family:"Montserrat";font-weight:800;font-size:64px;line-height:1;color:var(--gold)}
+.txt h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:10px 0 10px;line-height:1.35}
+.txt p{margin:0 0 12px;max-width:46ch;font-size:16.5px}
+.txt .why{color:var(--muted);font-size:15px}
+.stage{position:relative;background:var(--milk);border-radius:28px;min-height:420px;padding:28px;overflow:hidden;box-shadow:0 1px 0 rgba(62,42,32,.06),0 24px 50px -30px rgba(62,42,32,.35)}
+.pill{border:0;border-radius:99px;padding:10px 20px;background:var(--choc);color:var(--milk);font-weight:700;font-size:15px}
+.pill.ghost{background:transparent;color:var(--choc);box-shadow:inset 0 0 0 1.5px var(--choc)}
+.pill:active{transform:scale(.97)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--bg-2);background:#fff;border-radius:99px;padding:4px 14px 4px 5px;font-size:14px;transition:border-color .2s,background .2s}
+.chip img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.chip:hover{border-color:var(--taupe)}
+.chip[aria-pressed="true"]{border-color:var(--choc);background:var(--bg)}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
+
+
+
+/* 11 build cake */
+.s11{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.cake{position:relative;height:300px;display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;padding-bottom:16px}
+.cake .plate{width:240px;height:22px;border-radius:50%;background:#fff;box-shadow:0 8px 16px -8px rgba(62,42,32,.5);flex:none}
+.cake .ly{width:190px;flex:none;margin-bottom:-2px;transition:background .4s;animation:drop .45s cubic-bezier(.3,1.5,.5,1)}
+.cake .sp{height:54px;border-radius:12px}
+.cake .fl{height:16px;border-radius:6px;width:182px}
+.cake .tp{height:28px;width:196px;border-radius:14px 14px 6px 6px;position:relative}
+.cake .tp i{position:absolute;border-radius:50%}
+@keyframes drop{from{transform:translateY(-120px);opacity:0}}
+.opts11{display:grid;gap:14px}
+.opts11 .lbl{font-size:13.5px;color:var(--muted);margin-bottom:4px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1.5px solid var(--bg-2);background:#fff;border-radius:99px;padding:6px 14px;font-size:14px}
+.seg button[aria-pressed="true"]{border-color:var(--choc);background:var(--choc);color:var(--milk)}
+.sum11{grid-column:1/-1;text-align:center;font-weight:700;margin:0}
+
+/* 12 guests */
+.s12{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.s12 svg{width:220px;height:220px}
+.s12 .big{font-family:"Montserrat";font-weight:800;font-size:44px;line-height:1;color:var(--choc)}
+.s12 input{width:min(320px,90%);accent-color:var(--choc)}
+.rec{background:var(--bg);border-radius:18px;padding:12px 16px;display:flex;gap:12px;align-items:center;text-align:right;min-width:min(340px,100%)}
+.rec img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.rec b{display:block}
+.rec span{font-size:14px;color:var(--muted)}
+
+/* 13 writing */
+.s13{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wcake{position:relative;width:280px;height:280px}
+.wcake img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 18px 30px -18px rgba(62,42,32,.6)}
+.wcake svg{position:absolute;inset:0}
+.wcake text{font-family:"Shamel";font-weight:700;font-size:30px;paint-order:stroke;stroke-linejoin:round}
+.s13 input{width:min(300px,90%);font:inherit;border:1.5px solid var(--bg-2);border-radius:14px;padding:10px 14px;text-align:center}
+.s13 .note{font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:8px}
+.dots button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--bg-2)}
+.dots button[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--choc)}
+
+/* 14 drizzle */
+.s14{display:flex;flex-direction:column;align-items:center;gap:14px}
+.dz{position:relative;width:300px;height:300px;touch-action:none;cursor:crosshair}
+.dz img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.dz canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.s14,.s15,.s16{user-select:none;-webkit-user-select:none}
+
+/* 15 scratch */
+.s15{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.coupon{position:relative;width:min(330px,94%);aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--choc);color:var(--milk);display:grid;place-items:center;text-align:center;touch-action:none;user-select:none}
+.coupon b{display:block;font-family:"Montserrat";font-size:46px;font-weight:800;color:var(--gold);line-height:1.1}
+.coupon code{font-family:"Montserrat";letter-spacing:.12em;border:1.5px dashed var(--gold);padding:2px 10px;border-radius:8px;display:inline-block;margin-top:6px}
+.coupon canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+
+/* 16 stories */
+.s16{display:grid;place-items:center;background:var(--bg-2)}
+.phone{position:relative;width:250px;aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;box-shadow:0 0 0 8px var(--ink),0 30px 50px -20px rgba(0,0,0,.5);user-select:none}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone .bars{position:absolute;top:12px;inset-inline:10px;display:flex;gap:4px;z-index:2;direction:ltr}
+.phone .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.phone .bars i b{display:block;height:100%;background:#fff;width:0}
+.phone .hd{position:absolute;top:24px;inset-inline:12px;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;z-index:2}
+.phone .hd .av{width:30px;height:30px;border-radius:50%;background:var(--milk);display:grid;place-items:center;color:var(--choc)}
+.phone .hd .av svg{width:24px}
+.phone .ft{position:absolute;bottom:0;inset-inline:0;padding:60px 16px 18px;background:linear-gradient(transparent,rgba(30,18,12,.85));color:#fff;z-index:2}
+.phone .ft h4{margin:0;font-size:20px}
+.phone .ft p{margin:0 0 10px;font-family:"Montserrat";font-weight:700;color:var(--gold)}
+.phone .ft .pill{background:var(--milk);color:var(--choc);width:100%;font-size:14px}
+.phone .tap{position:absolute;top:0;bottom:90px;width:50%;z-index:1;border:0;background:none}
+.phone .tap.r{right:0}.phone .tap.l{left:0}
+
+/* 17 scale */
+.s17{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.s17 svg{width:260px;height:auto}
+.needle{transition:transform .8s cubic-bezier(.3,1.6,.5,1);transform-origin:130px 150px}
+.s17 .price{font-family:"Montserrat";font-weight:800;font-size:28px;color:var(--choc)}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--choc);background:none;font:700 20px "Montserrat";color:var(--choc)}
+.stepper output{font-family:"Montserrat";font-weight:700;min-width:80px}
+
+/* 18 random */
+.s18{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.roll{width:190px;height:190px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 8px var(--gold),0 20px 30px -16px rgba(62,42,32,.6)}
+.roll img{width:100%;height:100%;object-fit:cover}
+.s18 h3{margin:0;font-size:24px;min-height:1.5em}
+.s18 .sub{margin:0;color:var(--muted);font-size:14px}
+
+/* 19 drip headline */
+.s19{display:grid;place-items:center;background:var(--milk)}
+.drip{position:relative;padding-bottom:90px}
+.drip .goo{position:absolute;inset:0;filter:url(#goo)}
+.drip h3{margin:0;font-size:clamp(40px,6vw,64px);font-weight:700;color:var(--choc);line-height:1.2;position:relative;z-index:1}
+.drip .bar{position:absolute;inset-inline:0;top:calc(100% - 96px);height:8px;background:var(--choc);border-radius:4px}
+.drip .d{position:absolute;top:calc(100% - 92px);width:14px;border-radius:0 0 8px 8px;background:var(--choc);height:0;transition:height 1.4s cubic-bezier(.5,0,.3,1)}
+.drip .d::after{content:"";position:absolute;bottom:-8px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--choc)}
+.s19 .hint{position:absolute;bottom:18px;inset-inline:0}
+
+/* 20 loyalty */
+.s20{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.loyal{width:min(360px,96%);background:var(--gold);color:var(--choc);border-radius:22px;padding:20px 22px;box-shadow:0 18px 30px -18px rgba(62,42,32,.6)}
+.loyal .tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.loyal .tp .logo{width:110px;height:auto}
+.loyal .tp span{font-size:13.5px}
+.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(109,73,55,.5);display:grid;place-items:center;font-style:normal;font-size:11px;position:relative}
+.stamps i:last-child{border-style:solid;background:rgba(255,255,255,.35);font-weight:700}
+.stamps i svg{position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);animation:stampin .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes stampin{from{transform:scale(2) rotate(-40deg);opacity:0}}
+.s20 .msg{font-weight:700;min-height:1.6em;margin:0}
+.s20 .foot{display:flex;gap:10px}
+.mock{display:inline-block;font-size:12px;background:var(--bg-2);color:var(--muted);border-radius:99px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+
+.outro{text-align:center;padding:64px 24px 90px;border-top:1px solid var(--bg-2)}
+.outro h2{margin:0 0 6px;font-size:26px}
+.outro p{margin:0;color:var(--muted)}
+@media (max-width:860px){
+  .idea{grid-template-columns:1fr;gap:22px;padding:44px 18px}
+  .txt .n{font-size:48px}
+  .stage{min-height:380px;padding:22px 16px}
+  .s11{grid-template-columns:1fr}
+  .cake{height:240px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="aseen" viewBox="348 686 800 148"><path transform="translate(350.71 831.09)" d="M 126.82 -2.98 L 138.53 -2 L 138.53 0 L 94.68 0 L 94.68 -2 L 106.64 -2.98 L 88.95 -52.82 L 34.64 -52.82 L 16.68 -2.98 L 31.14 -2 L 31.14 0 L -0.75 0 L -0.75 -2 L 12.70 -2.98 L 63.53 -143.01 L 76.48 -143.01 Z M 40.60 -68.76 L 83.21 -68.76 L 62.04 -128.31 Z M 40.60 -68.76 "/><path transform="translate(521.13 831.09)" d="M 17.43 -3.98 L 9.71 -44.59 L 11.70 -45.34 L 23.42 -26.15 C 27.74 -19.01 32.35 -12.95 37.25 -7.96 C 42.14 -2.98 48.16 -0.5 55.31 -0.5 C 65.28 -0.5 73.42 -3.32 79.73 -8.96 C 86.04 -14.61 89.20 -21.59 89.20 -29.90 C 89.20 -37.20 87 -43.59 82.59 -49.07 C 78.19 -54.56 70.67 -59.38 60.04 -63.53 L 42.85 -70.51 C 32.22 -74.82 24.53 -80.34 19.79 -87.07 C 15.06 -93.80 12.70 -101.23 12.70 -109.37 C 12.70 -116.68 14.85 -123.03 19.17 -128.43 C 23.49 -133.83 29.06 -138.02 35.87 -141.01 C 42.68 -144.00 49.91 -145.5 57.56 -145.5 C 63.86 -145.5 69.92 -144.91 75.73 -143.75 C 81.55 -142.59 86.87 -141.10 91.68 -139.28 L 99.17 -99.90 L 97.17 -99.17 L 85.70 -118.09 C 81.22 -125.40 76.82 -131.30 72.5 -135.78 C 68.18 -140.26 62.28 -142.51 54.81 -142.51 C 46.67 -142.51 40.11 -140.26 35.12 -135.78 C 30.14 -131.30 27.65 -125.16 27.65 -117.35 C 27.65 -110.71 29.39 -105.18 32.89 -100.78 C 36.37 -96.38 41.36 -92.85 47.84 -90.18 L 67.26 -82.21 C 79.55 -77.07 89.06 -71.46 95.79 -65.40 C 102.52 -59.34 105.89 -50.74 105.89 -39.60 C 105.89 -30.47 103.26 -22.78 98.03 -16.56 C 92.80 -10.33 86.20 -5.59 78.23 -2.35 C 70.26 0.86 62.12 2.48 53.81 2.48 C 47.16 2.48 40.68 1.85 34.37 0.60 C 28.07 -0.62 22.42 -2.16 17.43 -3.98 Z M 17.43 -3.98 "/><path transform="translate(667.14 831.09)" d="M 118.34 -23.42 L 127.81 -41.85 L 130.06 -41.35 L 123.07 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.03 L 8.46 -141.01 L 8.46 -143.01 L 110.62 -143.01 L 117.60 -101.90 L 115.35 -101.40 L 105.89 -119.59 C 102.73 -125.40 99.24 -129.76 95.42 -132.67 C 91.60 -135.57 86.95 -137.53 81.46 -138.53 C 75.98 -139.53 69.01 -140.03 60.54 -140.03 L 41.85 -140.03 L 41.85 -77.48 L 60.54 -77.48 C 66.52 -77.48 71.21 -77.98 74.62 -78.98 C 78.03 -79.98 80.81 -82.34 82.96 -86.07 C 85.12 -89.81 87.11 -95.67 88.95 -103.65 L 91.18 -103.65 L 91.18 -48.34 L 88.95 -48.34 C 87.11 -56.47 85.12 -62.37 82.96 -66.03 C 80.81 -69.68 78.03 -72.00 74.62 -73 C 71.21 -74 66.52 -74.5 60.54 -74.5 L 41.85 -74.5 L 41.85 -2.98 L 73 -2.98 C 81.46 -2.98 88.44 -3.52 93.92 -4.60 C 99.41 -5.69 104.06 -7.68 107.87 -10.59 C 111.69 -13.5 115.18 -17.77 118.34 -23.42 Z M 118.34 -23.42 "/><path transform="translate(834.32 831.09)" d="M 118.34 -23.42 L 127.81 -41.85 L 130.06 -41.35 L 123.07 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.03 L 8.46 -141.01 L 8.46 -143.01 L 110.62 -143.01 L 117.60 -101.90 L 115.35 -101.40 L 105.89 -119.59 C 102.73 -125.40 99.24 -129.76 95.42 -132.67 C 91.60 -135.57 86.95 -137.53 81.46 -138.53 C 75.98 -139.53 69.01 -140.03 60.54 -140.03 L 41.85 -140.03 L 41.85 -77.48 L 60.54 -77.48 C 66.52 -77.48 71.21 -77.98 74.62 -78.98 C 78.03 -79.98 80.81 -82.34 82.96 -86.07 C 85.12 -89.81 87.11 -95.67 88.95 -103.65 L 91.18 -103.65 L 91.18 -48.34 L 88.95 -48.34 C 87.11 -56.47 85.12 -62.37 82.96 -66.03 C 80.81 -69.68 78.03 -72.00 74.62 -73 C 71.21 -74 66.52 -74.5 60.54 -74.5 L 41.85 -74.5 L 41.85 -2.98 L 73 -2.98 C 81.46 -2.98 88.44 -3.52 93.92 -4.60 C 99.41 -5.69 104.06 -7.68 107.87 -10.59 C 111.69 -13.5 115.18 -17.77 118.34 -23.42 Z M 118.34 -23.42 "/><path transform="translate(1001.51 831.09)" d="M 26.65 -135.79 L 26.65 -2.98 L 40.85 -2 L 40.85 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.28 L 8.46 -141.01 L 8.46 -143.01 L 42.85 -143.01 L 125.07 -21.92 L 125.07 -140.03 L 110.62 -141.01 L 110.62 -143.01 L 143.01 -143.01 L 143.01 -141.01 L 128.56 -140.03 L 128.56 0 L 114.60 0 Z M 26.65 -135.79 "/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
+
+<header class="intro">
+  <svg class="logo" viewBox="0 0 800 148" role="img" aria-label="ASEEN"><use href="#aseen"/></svg>
+  <h1>10 أفكار جديدة، جرّبها بنفسك</h1>
+  <p>كملت الترقيم بعد الأفكار الأولى عشان ما يتلخبط. جرّب وقول لي الأرقام اللي عجبتك.</p>
+  <nav class="toc" aria-label="الأفكار">
+    <a href="#i11"><b>11</b> صمم كيكتك</a><a href="#i12"><b>12</b> كم شخص؟</a><a href="#i13"><b>13</b> الكتابة على الكيك</a><a href="#i14"><b>14</b> ارسم الصوص</a><a href="#i15"><b>15</b> اكشط واكسب</a>
+    <a href="#i16"><b>16</b> ستوريات المنيو</a><a href="#i17"><b>17</b> ميزان الكيلو</a><a href="#i18"><b>18</b> خلها علينا</a><a href="#i19"><b>19</b> عناوين تسيح</a><a href="#i20"><b>20</b> بطاقة الولاء</a>
+  </nav>
+</header>
+
+<main>
+<section class="idea" id="i11">
+  <div class="txt"><div class="n">11</div><h2>صمم كيكتك</h2>
+    <p>العميل يختار الكيك والحشوة والوجه، ويشوف الكيكة تنبني قدامه طبقة طبقة. وبعدها تنرسل المواصفات للواتساب كطلب خاص.</p>
+    <p class="why">ليش؟ يفتح باب الطلبات الخاصة للمناسبات بدون أخذ ورد طويل بالرسائل.</p></div>
+  <div class="stage s11">
+    <div class="cake" id="cake"></div>
+    <div class="opts11" id="o11"></div>
+    <p class="sum11" id="sum11"></p>
+  </div>
+</section>
+
+<section class="idea" id="i12">
+  <div class="txt"><div class="n">12</div><h2>كم شخص بتعزم؟</h2>
+    <p>تحرك العدد، والكيكة تنقسم قدامك بعدد الضيوف، ويقترح لك الموقع الحجم المناسب بالأسعار الحقيقية من المنيو.</p>
+    <p class="why">ليش؟ أكثر سؤال يجي بالواتساب: "يكفي كم شخص؟".</p></div>
+  <div class="stage s12">
+    <div class="big" id="gN"></div>
+    <svg viewBox="-110 -110 220 220" id="slices" aria-hidden="true"></svg>
+    <input type="range" min="2" max="30" value="8" id="guests" aria-label="عدد الضيوف">
+    <div class="rec" id="rec"></div>
+  </div>
+</section>
+
+<section class="idea" id="i13">
+  <div class="txt"><div class="n">13</div><h2>شوف الكتابة على الكيك</h2>
+    <p>العميل يكتب الاسم أو العبارة ويشوفها مكتوبة على الكيكة نفسها، ويختار لونها. وهذي إضافة "كتابة على الكيك" اللي في المنيو بـ 1 BD.</p>
+    <p class="why">ليش؟ يقلل أخطاء الإملاء ويخلي الإضافة تنباع أكثر.</p></div>
+  <div class="stage s13">
+    <div class="wcake"><img src="../assets/img/lava.webp" alt="لافا كيك">
+      <svg viewBox="0 0 280 280" aria-hidden="true"><defs><path id="arc" d="M50 150 A92 92 0 0 1 230 150"/></defs>
+        <text id="wt" text-anchor="middle" fill="#fff" stroke="#3E2A20" stroke-width="5"><textPath href="#arc" startOffset="50%" id="wtp"></textPath></text></svg></div>
+    <input id="win" maxlength="22" value="Happy Birthday مريم" aria-label="الكتابة على الكيك">
+    <div class="dots" id="wcol"></div>
+    <div class="note">كتابة على الكيك · +1 BD</div>
+  </div>
+</section>
+
+<section class="idea" id="i14">
+  <div class="txt"><div class="n">14</div><h2>ارسم الصوص بنفسك</h2>
+    <p>العميل يرسم الصوص على وجه الكيكة بإصبعه أو بالماوس، ويختار شوكلت أو أبيض أو كراميل.</p>
+    <p class="why">ليش؟ ممتعة ويرجع لها الواحد، وتقدر تصير مسابقة "أحلى تصميم" في الإنستقرام.</p></div>
+  <div class="stage s14">
+    <div class="dz" id="dz"><img src="../assets/img/cheesecake-ny.webp" alt="تشيز كيك"><canvas id="dc" width="600" height="600"></canvas></div>
+    <div class="seg" id="dcol"></div>
+    <button class="pill ghost" id="dclr">امسح وارسم من جديد</button>
+  </div>
+</section>
+
+<section class="idea" id="i15">
+  <div class="txt"><div class="n">15</div><h2>اكشط واكسب <span class="mock">العرض مثال</span></h2>
+    <p>كرت ذهبي يكشطه الزائر بإصبعه ويطلع له كود خصم أو هدية. العرض الحقيقي انت تحدده.</p>
+    <p class="why">ليش؟ يحمس الزائر الجديد إنه يطلب أول مرة.</p></div>
+  <div class="stage s15">
+    <div class="coupon" id="coupon"><div><span>مبروك! لك</span><b>10%</b><span>خصم على أول طلب</span><br><code>ASEEN10</code></div><canvas id="sc"></canvas></div>
+    <button class="pill ghost" id="sreset">كرت جديد</button>
+  </div>
+</section>
+
+<section class="idea" id="i16">
+  <div class="txt"><div class="n">16</div><h2>ستوريات المنيو</h2>
+    <p>المنيو على الجوال يكون مثل ستوري الإنستقرام: صورة كاملة لكل منتج، وتضغط يمين أو يسار عشان تتنقل، وزر طلب تحت.</p>
+    <p class="why">ليش؟ عملاؤكم جايين من الإنستقرام، وهذي الطريقة اللي متعودين عليها.</p></div>
+  <div class="stage s16">
+    <div class="phone" id="phone">
+      <img id="simg" alt="">
+      <div class="bars" id="bars"></div>
+      <div class="hd"><span class="av"><svg viewBox="0 0 800 148" aria-hidden="true"><use href="#aseen"/></svg></span><b>aseen.bh</b></div>
+      <button class="tap r" id="sprev" aria-label="السابق"></button><button class="tap l" id="snext" aria-label="التالي"></button>
+      <div class="ft"><h4 id="sname"></h4><p id="sprice"></p><button class="pill">اطلب الحين</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="idea" id="i17">
+  <div class="txt"><div class="n">17</div><h2>ميزان الكيلو</h2>
+    <p>المنتجات اللي تنباع بالكيلو، مثل التشيز كيك وقوالب الشوكلت، تنعرض على ميزان. تزيد الكيلو والمؤشر يتحرك والسعر يتحدث.</p>
+    <p class="why">ليش؟ "الكيلو بـ 18" تصير واضحة وملموسة بدل رقم في جدول.</p></div>
+  <div class="stage s17">
+    <div class="seg" id="sp17"></div>
+    <svg viewBox="0 0 260 190" aria-hidden="true">
+      <rect x="20" y="40" width="220" height="140" rx="26" fill="#6D4937"/>
+      <path d="M50 150 A80 80 0 0 1 210 150" fill="none" stroke="#FAF8F4" stroke-width="14" stroke-linecap="round" opacity=".9"/>
+      <g id="ticks"></g>
+      <g class="needle" id="needle"><line x1="130" y1="150" x2="130" y2="84" stroke="#DDB78A" stroke-width="5" stroke-linecap="round"/></g>
+      <circle cx="130" cy="150" r="9" fill="#DDB78A"/>
+      <rect x="60" y="22" width="140" height="18" rx="9" fill="#C8AF9E"/>
+    </svg>
+    <div class="stepper"><button id="kgm" aria-label="أنقص">−</button><output id="kg"></output><button id="kgp" aria-label="زِد">+</button></div>
+    <div class="price" id="kgprice"></div>
+  </div>
+</section>
+
+<section class="idea" id="i18">
+  <div class="txt"><div class="n">18</div><h2>محتار؟ خلها علينا</h2>
+    <p>زر واحد، والصور تلف بسرعة لين توقف على حلاوة عشوائية. وعلى الجوال تقدر تهز الجوال بدل الزر.</p>
+    <p class="why">ليش؟ للي داخل يدور شي حلو ومو عارف شنو يبي.</p></div>
+  <div class="stage s18">
+    <div class="roll"><img id="rimg" src="../assets/img/aseen-mix.webp" alt=""></div>
+    <h3 id="rname">شنو حلاوتك اليوم؟</h3>
+    <p class="sub" id="rsub">اضغط الزر أو هز الجوال</p>
+    <button class="pill" id="rbtn">اختاروا لي</button>
+  </div>
+</section>
+
+<section class="idea" id="i19">
+  <div class="txt"><div class="n">19</div><h2>عناوين تسيح</h2>
+    <p>عناوين الأقسام الكبيرة يسيح منها شوكلت ببطء أول ما توصلها بالسكرول، بنفس روح الشوكلت السايح في البداية.</p>
+    <p class="why">ليش؟ يربط الموقع كله بهوية وحدة بدل ما تكون الحركة في الهيرو بس.</p></div>
+  <div class="stage s19" id="s19">
+    <div class="drip" id="drip"><h3>طرية من جوّا</h3><div class="goo" id="goo1"><div class="bar"></div></div></div>
+    <p class="hint">مرر الماوس على العنوان عشان يسيح أكثر</p>
+  </div>
+</section>
+
+<section class="idea" id="i20">
+  <div class="txt"><div class="n">20</div><h2>بطاقة الولاء <span class="mock">العرض مثال</span></h2>
+    <p>كل طلب ينضاف له ختم كوكيز في البطاقة، والطلب السادس عليكم. البطاقة تنحفظ في جوال العميل.</p>
+    <p class="why">ليش؟ يخلي العميل يرجع لكم بدل ما يجرب محل ثاني.</p></div>
+  <div class="stage s20">
+    <div class="loyal"><div class="tp"><svg class="logo" viewBox="0 0 800 148" aria-hidden="true"><use href="#aseen"/></svg><span>بطاقة الحلا</span></div>
+      <div class="stamps" id="stamps"></div></div>
+    <p class="msg" id="lmsg"></p>
+    <div class="foot"><button class="pill" id="ladd">سجّل طلب</button><button class="pill ghost" id="lreset">من جديد</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="outro"><h2>أي الأفكار عجبتك؟</h2><p>قول لي الأرقام وأطبقها على الموقع.</p></footer>
+
+<script>
+const IMG = n => `../assets/img/${n}.webp`;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = id => document.getElementById(id);
+const seg = (el, items, cur, cb) => {
+  el.innerHTML = items.map((t,i) => `<button aria-pressed="${i===cur}" data-i="${i}">${t}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (!b) return; el.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b)); cb(+b.dataset.i); };
+};
+
+/* 11 */
+(() => {
+  const SP = [["شوكلت","#573A2C"],["ڤانيلا","#EED9B4"],["ريد ڤلفت","#9b2f2f"]];
+  const FL = [["نوتيلا","#4a2a1c"],["كراميل","#c8873e"],["لوتس","#b87a45"]];
+  const TP = [["كرانشي","#c9935f","#8e5a2d"],["فواكه","#f4efe6","#c0273b"],["فستق","#f4efe6","#7a9a3a"]];
+  const st = {s:0,f:0,t:0};
+  const cake = $("cake"), o = $("o11");
+  o.innerHTML = `<div><div class="lbl">الكيك</div><div class="seg" id="g1"></div></div><div><div class="lbl">الحشوة</div><div class="seg" id="g2"></div></div><div><div class="lbl">الوجه</div><div class="seg" id="g3"></div></div><button class="pill">اطلبها كطلب خاص</button>`;
+  const draw = (anim) => {
+    const tp = TP[st.t]; let dots = "";
+    for (let i = 0; i < 16; i++) dots += `<i style="width:${6+i%3*3}px;height:${6+i%3*3}px;left:${8+i*11}px;top:${4+(i*7)%14}px;background:${tp[2]}"></i>`;
+    cake.innerHTML = `<div class="plate"></div><div class="ly sp" style="background:${SP[st.s][1]};animation-delay:0s"></div><div class="ly fl" style="background:${FL[st.f][1]};animation-delay:.12s"></div><div class="ly sp" style="background:${SP[st.s][1]};animation-delay:.24s"></div><div class="ly fl" style="background:${FL[st.f][1]};animation-delay:.36s"></div><div class="ly tp" style="background:${tp[1]};animation-delay:.48s">${dots}</div>`;
+    if (!anim) cake.querySelectorAll(".ly").forEach(l => l.style.animation = "none");
+    $("sum11").textContent = `كيك ${SP[st.s][0]} · حشوة ${FL[st.f][0]} · وجه ${tp[0]}`;
+  };
+  seg($("g1"), SP.map(x=>x[0]), 0, i => { st.s = i; draw(false); });
+  seg($("g2"), FL.map(x=>x[0]), 0, i => { st.f = i; draw(false); });
+  seg($("g3"), TP.map(x=>x[0]), 0, i => { st.t = i; draw(false); });
+  draw(true);
+})();
+
+/* 12 */
+(() => {
+  const g = $("guests"), sv = $("slices");
+  const opts = [{n:5,p:8,name:"كرانشي كيك · وسط",img:"crunchy-cake",s:"يكفي 5 أشخاص"},{n:8,p:14.5,name:"كرانشي كيك · كبير",img:"crunchy-cake",s:"يكفي 8 أشخاص"},{n:16,p:14.5,name:"سكوب كوكيز · كبير",img:"scoop-cookies-t",s:"يكفي 16 شخص"}];
+  const pick = n => { // greedy cheapest combo
+    let best = null;
+    for (let a = 0; a <= 2; a++) for (let b = 0; b <= 3; b++) for (let c = 0; c <= 2; c++) {
+      const cap = a*5 + b*8 + c*16, cost = a*8 + b*14.5 + c*14.5;
+      if (cap >= n && (!best || cost < best.cost || (cost === best.cost && cap < best.cap))) best = {a,b,c,cap,cost};
+    } return best; };
+  const upd = () => {
+    const n = +g.value; $("gN").textContent = n + " 👥".slice(0,0);
+    $("gN").innerHTML = `${n}<span style="font-size:16px;font-family:Shamel;font-weight:400;color:var(--muted)"> ضيف</span>`;
+    let p = "";
+    for (let i = 0; i < n; i++) {
+      const a0 = i/n*2*Math.PI - Math.PI/2, a1 = (i+1)/n*2*Math.PI - Math.PI/2, r = 100;
+      p += `<path d="M0 0L${r*Math.cos(a0)} ${r*Math.sin(a0)}A${r} ${r} 0 0 1 ${r*Math.cos(a1)} ${r*Math.sin(a1)}Z" fill="${i%2?'#6D4937':'#573A2C'}" stroke="#FAF8F4" stroke-width="2.5"/>`;
+    }
+    sv.innerHTML = `<circle r="106" fill="#DDB78A"/>${p}<circle r="14" fill="#DDB78A"/>`;
+    const b = pick(n), parts = [];
+    if (b.c) parts.push(`${b.c} × سكوب كوكيز كبير`); if (b.b) parts.push(`${b.b} × كرانشي كيك كبير`); if (b.a) parts.push(`${b.a} × كرانشي كيك وسط`);
+    const img = b.c ? "scoop-cookies-t" : "crunchy-cake";
+    $("rec").innerHTML = `<img src="${IMG(img)}" alt=""><div><b>${parts.join(" + ")}</b><span>يكفي ${b.cap} شخص · <span class="latin" style="font-family:Montserrat;font-weight:700;color:var(--choc)">${b.cost} BD</span></span></div>`;
+  };
+  g.addEventListener("input", upd); upd();
+})();
+
+/* 13 */
+(() => {
+  const inp = $("win"), tp = $("wtp"), t = $("wt");
+  const cols = [["#ffffff","#3E2A20"],["#DDB78A","#3E2A20"],["#3E2A20","#FAF8F4"],["#e7a3b0","#573A2C"]];
+  $("wcol").innerHTML = cols.map((c,i) => `<button aria-pressed="${!i}" data-i="${i}" style="background:${c[0]}" aria-label="لون ${i+1}"></button>`).join("");
+  $("wcol").onclick = e => { const b = e.target.closest("button"); if (!b) return; $("wcol").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b)); const c = cols[+b.dataset.i]; t.setAttribute("fill", c[0]); t.setAttribute("stroke", c[1]); };
+  const upd = () => { tp.textContent = inp.value; const L = inp.value.length; t.style.fontSize = (L > 16 ? 22 : L > 11 ? 26 : 30) + "px"; };
+  inp.addEventListener("input", upd); upd();
+})();
+
+/* 14 */
+(() => {
+  const c = $("dc"), x = c.getContext("2d"), dz = $("dz");
+  const cols = [["شوكلت","#3b2418","#7a4a33"],["أبيض","#f6efe2","#ffffff"],["كراميل","#b8722e","#e0a463"]];
+  let col = cols[0], last = null;
+  seg($("dcol"), cols.map(q=>q[0]), 0, i => col = cols[i]);
+  const pt = e => { const r = c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width, (e.clientY-r.top)*c.height/r.height]; };
+  const line = (a, b) => {
+    x.lineCap = "round"; x.lineJoin = "round";
+    x.strokeStyle = col[1]; x.lineWidth = 16; x.beginPath(); x.moveTo(...a); x.lineTo(...b); x.stroke();
+    x.strokeStyle = col[2]; x.lineWidth = 4; x.globalAlpha = .6; x.beginPath(); x.moveTo(a[0]-3,a[1]-4); x.lineTo(b[0]-3,b[1]-4); x.stroke(); x.globalAlpha = 1;
+  };
+  dz.addEventListener("pointerdown", e => { dz.setPointerCapture(e.pointerId); last = pt(e); line(last, last); });
+  dz.addEventListener("pointermove", e => { if (!last) return; const p = pt(e); line(last, p); last = p; });
+  dz.addEventListener("pointerup", () => { if (last) { x.fillStyle = col[1]; x.beginPath(); x.arc(last[0], last[1]+10, 10, 0, 7); x.fill(); } last = null; });
+  $("dclr").onclick = () => x.clearRect(0,0,c.width,c.height);
+  // starter drizzle
+  let a = [80,200]; for (let i = 1; i <= 12; i++) { const b = [80+i*37, 200 + (i%2 ? 160 : 0) + i*8]; line(a,b); a = b; }
+})();
+
+/* 15 */
+(() => {
+  const cv = $("sc"), cp = $("coupon"); let x, down = false;
+  const cover = () => {
+    const r = cp.getBoundingClientRect(); cv.width = r.width*2; cv.height = r.height*2; x = cv.getContext("2d");
+    const g = x.createLinearGradient(0,0,cv.width,cv.height); g.addColorStop(0,"#DDB78A"); g.addColorStop(.5,"#f2d9b4"); g.addColorStop(1,"#c99f6c");
+    x.globalCompositeOperation = "source-over"; x.fillStyle = g; x.fillRect(0,0,cv.width,cv.height);
+    x.fillStyle = "#6D4937"; x.font = "700 44px Shamel"; x.textAlign = "center"; x.direction = "rtl"; x.fillText("اكشط هني", cv.width/2, cv.height/2+14);
+    x.font = "500 24px Shamel"; x.fillText("بإصبعك أو بالماوس", cv.width/2, cv.height/2+56);
+  };
+  const scratch = e => { const r = cv.getBoundingClientRect(); x.globalCompositeOperation = "destination-out"; x.beginPath(); x.arc((e.clientX-r.left)*2, (e.clientY-r.top)*2, 38, 0, 7); x.fill(); };
+  cv.addEventListener("pointerdown", e => { down = true; cv.setPointerCapture(e.pointerId); scratch(e); });
+  cv.addEventListener("pointermove", e => down && scratch(e));
+  cv.addEventListener("pointerup", () => { down = false;
+    const d = x.getImageData(0,0,cv.width,cv.height).data; let clear = 0; for (let i = 3; i < d.length; i += 64) if (!d[i]) clear++;
+    if (clear / (d.length/64) > .45) cv.animate([{opacity:1},{opacity:0}],{duration:400,fill:"forwards"}); });
+  $("sreset").onclick = () => { cv.getAnimations().forEach(a => a.cancel()); cover(); };
+  document.fonts.ready.then(cover);
+})();
+
+/* 16 */
+(() => {
+  const S = [["لافا كيك","7 BD","lava"],["تشيز كيك نيويورك","15 BD","cheesecake-ny"],["ترافل المانجو","9 BD","mango-truffle"],["حلا ديلوكس","4 BD","deluxe"],["ماتيلدا كرانشي","14 BD","matilda"]];
+  $("bars").innerHTML = S.map(() => "<i><b></b></i>").join("");
+  const bars = [...$("bars").children]; let i = 0, anim;
+  const show = k => {
+    i = (k + S.length) % S.length;
+    $("simg").src = IMG(S[i][2]); $("sname").textContent = S[i][0]; $("sprice").textContent = S[i][1];
+    bars.forEach((b, j) => { b.firstChild.getAnimations().forEach(a => a.cancel()); b.firstChild.style.width = j < i ? "100%" : "0"; });
+    if (reduce) { bars[i].firstChild.style.width = "100%"; return; }
+    anim = bars[i].firstChild.animate([{width:"0"},{width:"100%"}], {duration:3500, fill:"forwards"});
+    anim.onfinish = () => show(i + 1);
+  };
+  $("snext").onclick = () => show(i + 1); $("sprev").onclick = () => show(i - 1);
+  const io = new IntersectionObserver(es => es.forEach(e => anim && (e.isIntersecting ? anim.play() : anim.pause())));
+  io.observe($("phone")); show(0);
+})();
+
+/* 17 */
+(() => {
+  const P = [{n:"تشيز كيك نيويورك",steps:[1,2],price:k => k===1?15:22},{n:"قوالب شوكلت",steps:[1,2,3,4,5],price:k => k*18}];
+  let p = 0, k = 1; const max = 5;
+  let t = ""; for (let i = 0; i <= max; i++) { const a = Math.PI + i/max*Math.PI, x1 = 130+80*Math.cos(a), y1 = 150+80*Math.sin(a), x2 = 130+66*Math.cos(a), y2 = 150+66*Math.sin(a);
+    t += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#6D4937" stroke-width="3"/><text x="${130+52*Math.cos(a)}" y="${150+52*Math.sin(a)+5}" fill="#FAF8F4" font-size="13" font-family="Montserrat" font-weight="700" text-anchor="middle">${i}</text>`; }
+  $("ticks").innerHTML = t;
+  const upd = () => {
+    const pr = P[p]; if (!pr.steps.includes(k)) k = pr.steps[0];
+    $("needle").style.transform = `rotate(${-90 + k/max*180}deg)`;
+    $("kg").textContent = `${k} كيلو`; $("kgprice").textContent = `${pr.price(k)} BD`;
+  };
+  seg($("sp17"), P.map(q=>q.n), 0, i => { p = i; upd(); });
+  $("kgp").onclick = () => { const s = P[p].steps; k = s[Math.min(s.indexOf(k)+1, s.length-1)]; upd(); };
+  $("kgm").onclick = () => { const s = P[p].steps; k = s[Math.max(s.indexOf(k)-1, 0)]; upd(); };
+  upd();
+})();
+
+/* 18 */
+(() => {
+  const L = [["لافا كيك","lava"],["حلا روكي رود","rocky-road"],["تشيز كيك نيويورك","cheesecake-ny"],["ترافل الكنافة","kunafa-truffle"],["حلا ديلوكس","deluxe"],["مكس اسين","aseen-mix"],["ماتيلدا كرانشي","matilda"],["كيك اسين الشتوي","winter-cake"],["رايس كرسبي","rice-crispy"]];
+  let busy = false;
+  const go = () => {
+    if (busy) return; busy = true; $("rsub").textContent = "";
+    let n = 0, total = reduce ? 1 : 18, end = Math.floor(Math.random()*L.length);
+    const tick = () => {
+      const k = n === total-1 ? end : Math.floor(Math.random()*L.length);
+      $("rimg").src = IMG(L[k][1]); $("rname").textContent = L[k][0];
+      if (++n < total) setTimeout(tick, 40 + n*n*1.1); else { busy = false; $("rsub").textContent = "هذي حلاوتك اليوم، اطلبها عبر واتساب"; $("rimg").animate([{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:400,easing:"cubic-bezier(.3,1.6,.5,1)"}); }
+    }; tick();
+  };
+  $("rbtn").onclick = go;
+  let lastShake = 0;
+  addEventListener("devicemotion", e => { const a = e.accelerationIncludingGravity; if (!a) return; const m = Math.abs(a.x)+Math.abs(a.y)+Math.abs(a.z); if (m > 38 && Date.now()-lastShake > 1500) { lastShake = Date.now(); go(); } });
+})();
+
+/* 19 */
+(() => {
+  const dr = $("drip"), ds = [];
+  for (let i = 0; i < 9; i++) { const d = document.createElement("span"); d.className = "d"; d.style.right = (6 + i*11 + (i%2)*3) + "%"; d.style.transitionDelay = (i%4)*.18 + "s"; $("goo1").appendChild(d); ds.push(d); }
+  const set = big => ds.forEach((d,i) => d.style.height = (big ? 30 + (i*37)%60 : 10 + (i*23)%26) + "px");
+  new IntersectionObserver(es => es.forEach(e => set(false) || (!e.isIntersecting && ds.forEach(d => d.style.height = 0))), {threshold:.6}).observe(dr);
+  dr.addEventListener("pointerenter", () => set(true)); dr.addEventListener("pointerleave", () => set(false));
+})();
+
+/* 20 */
+(() => {
+  const st = $("stamps"); let n = 0;
+  try { n = +localStorage.getItem("aseen-loyal-demo") || 0; } catch {}
+  const C = '<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="#c9935f" stroke="#6D4937" stroke-width="2"/><circle cx="15" cy="16" r="3.4" fill="#3b2418"/><circle cx="29" cy="13" r="2.8" fill="#3b2418"/><circle cx="27" cy="28" r="3.6" fill="#3b2418"/><circle cx="14" cy="29" r="2.4" fill="#3b2418"/></svg>';
+  const draw = () => {
+    st.innerHTML = Array.from({length:6}, (_, i) => `<i>${i < n ? C : i === 5 ? "علينا" : i+1}</i>`).join("");
+    $("lmsg").textContent = n >= 6 ? "مبروك! الطلب هذا علينا" : n === 5 ? "باقي طلب واحد وتاخذ السادس هدية" : `جمعت ${n} من 6`;
+    $("ladd").disabled = n >= 6;
+    try { localStorage.setItem("aseen-loyal-demo", n); } catch {}
+  };
+  $("ladd").onclick = () => { n = Math.min(6, n+1); draw(); };
+  $("lreset").onclick = () => { n = 0; draw(); };
+  draw();
+})();
+</script>
+</body>
+</html>
