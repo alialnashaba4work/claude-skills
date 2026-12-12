@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASEEN — طرق عرض المنتجات</title>
+<style>
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../assets/fonts/montserrat-var.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+:root{
+  --bg:#F2F0EA; --bg-2:#E6E0D6; --milk:#FAF8F4; --choc:#6D4937; --choc-2:#573A2C;
+  --gold:#DDB78A; --taupe:#C8AF9E; --mocha:#A28474; --ink:#3E2A20; --muted:#8a7367;
+  --f:"Montserrat","Shamel",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--choc);outline-offset:3px;border-radius:6px}
+img{display:block}
+.logo{fill:currentColor;display:block}
+
+/* intro */
+.intro{padding:72px 24px 40px;text-align:center;max-width:760px;margin:0 auto}
+.intro .logo{width:min(320px,70vw);height:auto;margin:0 auto 18px;color:var(--choc)}
+.intro h1{font-size:clamp(24px,3.4vw,34px);font-weight:700;margin:0 0 8px}
+.intro p{margin:0;color:var(--muted);font-size:17px}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--milk);border:1px solid var(--bg-2);padding:6px 14px;border-radius:99px;font-size:14px}
+.toc a b{font-family:"Montserrat";color:var(--mocha);font-weight:700}
+.toc a:hover{border-color:var(--mocha)}
+
+/* idea block */
+.idea{max-width:1120px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;border-top:1px solid var(--bg-2)}
+.txt .n{font-family:"Montserrat";font-weight:800;font-size:64px;line-height:1;color:var(--gold)}
+.txt h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:10px 0 10px;line-height:1.35}
+.txt p{margin:0 0 12px;max-width:46ch;font-size:16.5px}
+.txt .why{color:var(--muted);font-size:15px}
+.stage{position:relative;background:var(--milk);border-radius:28px;min-height:420px;padding:28px;overflow:hidden;box-shadow:0 1px 0 rgba(62,42,32,.06),0 24px 50px -30px rgba(62,42,32,.35)}
+.pill{border:0;border-radius:99px;padding:10px 20px;background:var(--choc);color:var(--milk);font-weight:700;font-size:15px}
+.pill.ghost{background:transparent;color:var(--choc);box-shadow:inset 0 0 0 1.5px var(--choc)}
+.pill:active{transform:scale(.97)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--bg-2);background:#fff;border-radius:99px;padding:4px 14px 4px 5px;font-size:14px;transition:border-color .2s,background .2s}
+.chip img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.chip:hover{border-color:var(--taupe)}
+.chip[aria-pressed="true"]{border-color:var(--choc);background:var(--bg)}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
+
+
+
+/* layout override: text on top, wide stage */
+.idea{grid-template-columns:1fr;gap:22px}
+.txt{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:end}
+.txt .n{grid-row:span 3}
+.txt h2{margin:0}
+.txt p{margin:4px 0 0}
+.stage{min-height:0;padding:32px}
+.price{font-family:"Montserrat";font-weight:700}
+
+/* 21 vitrine */
+.case{position:relative;border-radius:22px;background:linear-gradient(180deg,#fff 0,#f6f1ea 100%);box-shadow:inset 0 0 0 10px var(--choc),inset 0 0 0 12px #8e6243;padding:34px 34px 20px;overflow:hidden}
+.case::before{content:"";position:absolute;inset:10px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 38%,transparent 46%,transparent 60%,rgba(255,255,255,.18) 64%,transparent 70%);pointer-events:none;z-index:3}
+.shelf{display:flex;justify-content:space-around;align-items:flex-end;padding:0 10px;height:150px;border-bottom:12px solid #d9cbbb;box-shadow:0 10px 12px -8px rgba(62,42,32,.4);margin-bottom:34px;position:relative}
+.vi{position:relative;border:0;background:none;padding:0;width:110px;display:flex;flex-direction:column;align-items:center;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.vi img{width:104px;height:104px;border-radius:50%;object-fit:cover;box-shadow:0 12px 10px -8px rgba(62,42,32,.55)}
+.vi .tag{position:absolute;top:100%;margin-top:14px;background:#fff;border:1.5px solid var(--choc);border-radius:6px;padding:0 8px;font-size:12.5px;white-space:nowrap;font-family:"Montserrat";font-weight:700;color:var(--choc)}
+.vi .tag::before{content:"";position:absolute;bottom:100%;left:50%;height:14px;border-left:1.5px solid var(--choc)}
+.vi:hover,.vi[aria-pressed="true"]{transform:translateY(-10px) scale(1.08)}
+.vpanel{display:flex;align-items:center;gap:18px;margin-top:22px;background:var(--bg);border-radius:18px;padding:14px 18px;min-height:96px}
+.vpanel img{width:72px;height:72px;border-radius:50%;object-fit:cover}
+.vpanel h3{margin:0;font-size:19px}
+.sz{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.sz button{border:1.5px solid var(--bg-2);background:#fff;border-radius:99px;padding:5px 12px;font-size:13.5px}
+.sz button b{font-family:"Montserrat";margin-inline-start:6px;color:var(--choc)}
+.sz button:hover{border-color:var(--choc)}
+
+/* 22 flip cards */
+.flips{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.fc{perspective:1000px;aspect-ratio:3/4;border:0;background:none;padding:0;text-align:inherit}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,1.2,.5,1);transform-style:preserve-3d}
+.fc.on .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;border-radius:22px;overflow:hidden;backface-visibility:hidden}
+.fc .f img{width:100%;height:100%;object-fit:cover}
+.fc .f span{position:absolute;bottom:0;inset-inline:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(40,24,16,.85));color:#fff;font-weight:700;font-size:17px}
+.fc .b{transform:rotateY(180deg);background:var(--choc);color:var(--milk);padding:20px;display:flex;flex-direction:column;gap:8px}
+.fc .b h3{margin:0;font-size:18px;line-height:1.35}
+.fc .b .row{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.25);padding:6px 0;font-size:14px}
+.fc .b .row b{font-family:"Montserrat";color:var(--gold)}
+.fc .b .pill{margin-top:auto;background:var(--gold);color:var(--choc)}
+.fc .b small{opacity:.7;font-size:12.5px}
+
+/* 23 editorial */
+.ed{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center}
+.ed .ph{position:relative;aspect-ratio:1;border-radius:30px;overflow:hidden}
+.ed .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ed .no{font-family:"Montserrat";font-weight:800;color:var(--gold);font-size:15px;letter-spacing:.04em}
+.ed h3{font-size:clamp(30px,4.2vw,52px);line-height:1.15;margin:6px 0 8px}
+.ed .ds{color:var(--muted);margin:0 0 14px}
+.ed .rows .row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--bg-2);font-size:16px}
+.ed .rows .row b{font-family:"Montserrat";font-size:20px;color:var(--choc)}
+.ed .nav{display:flex;gap:10px;margin-top:18px;align-items:center}
+.ed .nav button.ar{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--choc);background:none;color:var(--choc);font-size:20px}
+.thumbs{display:flex;gap:10px;margin-top:22px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.thumbs button{flex:none;border:0;padding:0;background:none;border-radius:50%;opacity:.5;transition:opacity .25s,transform .25s}
+.thumbs button img{width:58px;height:58px;border-radius:50%;object-fit:cover}
+.thumbs button[aria-current="true"]{opacity:1;transform:scale(1.1);box-shadow:0 0 0 3px var(--gold)}
+
+/* 24 bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:12px;grid-auto-flow:dense}
+.bt{position:relative;border-radius:20px;overflow:hidden;border:0;padding:0;text-align:inherit;background:var(--bg-2)}
+.bt.big{grid-column:span 2;grid-row:span 2}
+.bt.wide{grid-column:span 2}
+.bt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.3,.7,.2,1)}
+.bt:hover img{transform:scale(1.07)}
+.bt .lb{position:absolute;inset:auto 0 0 0;padding:34px 14px 12px;background:linear-gradient(transparent,rgba(40,24,16,.8));color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.bt .lb b{font-size:15.5px;line-height:1.3}
+.bt.big .lb b{font-size:22px}
+.bt .lb span{font-family:"Montserrat";font-weight:700;font-size:13px;color:var(--gold);white-space:nowrap}
+.bt .bd{position:absolute;top:10px;right:10px;background:var(--milk);color:var(--choc);font-size:12px;border-radius:99px;padding:1px 10px}
+
+/* 25 list + cursor photo */
+.mlist{max-width:760px;margin:0 auto;position:relative}
+.mlist h3{font-size:14px;color:var(--mocha);font-weight:700;margin:18px 0 6px}
+.mr{display:flex;align-items:baseline;gap:10px;padding:12px 4px;border-bottom:1px solid var(--bg-2);cursor:default;transition:padding .25s,color .25s;width:100%;border-inline:0;border-top:0;background:none;text-align:inherit}
+.mr .nm{font-size:19px;font-weight:700;white-space:nowrap}
+.mr .lead{flex:1;border-bottom:2px dotted var(--taupe);transform:translateY(-5px)}
+.mr .pr{font-family:"Montserrat";font-weight:700;color:var(--choc);white-space:nowrap}
+.mr:hover{padding-inline-start:16px;color:var(--choc)}
+.mr .inl{display:none}
+.floatimg{position:fixed;left:0;top:0;width:200px;height:200px;border-radius:50%;object-fit:cover;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.3,1.4,.5,1);box-shadow:0 0 0 6px var(--milk),0 24px 40px -16px rgba(62,42,32,.6)}
+.floatimg.on{opacity:1}
+@media (hover:none){.mr{flex-wrap:wrap}.mr.open .inl{display:block;width:100%;height:180px;border-radius:16px;object-fit:cover;margin-top:10px}}
+
+/* 26 chocolate box */
+.cbox{max-width:760px;margin:0 auto;background:var(--choc);border-radius:26px;padding:22px;box-shadow:inset 0 0 0 8px var(--choc-2),0 26px 40px -24px rgba(62,42,32,.8)}
+.cgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.cup{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:50%;background:repeating-conic-gradient(#4a2e21 0 6deg,#5b3a2b 6deg 12deg);box-shadow:inset 0 0 0 4px #3b2418,inset 0 6px 12px rgba(0,0,0,.45)}
+.cup img{position:absolute;inset:11%;width:78%;height:78%;border-radius:50%;object-fit:cover;transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .35s;box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.cup:hover img,.cup[aria-pressed="true"] img{transform:translateY(-14px) scale(1.12);box-shadow:0 18px 16px -8px rgba(0,0,0,.6)}
+.cinfo{max-width:760px;margin:18px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--bg);border-radius:18px;padding:14px 18px}
+.cinfo h3{margin:0;font-size:19px}
+
+.outro{text-align:center;padding:64px 24px 90px;border-top:1px solid var(--bg-2)}
+.outro h2{margin:0 0 6px;font-size:26px}
+.outro p{margin:0;color:var(--muted)}
+@media (max-width:860px){
+  .idea{padding:44px 16px}
+  .txt .n{font-size:44px}
+  .stage{padding:18px 12px}
+  .flips{grid-template-columns:repeat(2,1fr)}
+  .ed{grid-template-columns:1fr}
+  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+  .shelf{height:100px;padding:0;justify-content:space-evenly}.vi{width:56px}.vi img{width:54px;height:54px}.vi .tag{font-size:11px;padding:0 5px}
+  .case{padding:24px 12px 10px}
+  .cgrid{grid-template-columns:repeat(4,1fr);gap:8px}
+  .mr .nm{font-size:16.5px;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="aseen" viewBox="348 686 800 148"><path transform="translate(350.71 831.09)" d="M 126.82 -2.98 L 138.53 -2 L 138.53 0 L 94.68 0 L 94.68 -2 L 106.64 -2.98 L 88.95 -52.82 L 34.64 -52.82 L 16.68 -2.98 L 31.14 -2 L 31.14 0 L -0.75 0 L -0.75 -2 L 12.70 -2.98 L 63.53 -143.01 L 76.48 -143.01 Z M 40.60 -68.76 L 83.21 -68.76 L 62.04 -128.31 Z M 40.60 -68.76 "/><path transform="translate(521.13 831.09)" d="M 17.43 -3.98 L 9.71 -44.59 L 11.70 -45.34 L 23.42 -26.15 C 27.74 -19.01 32.35 -12.95 37.25 -7.96 C 42.14 -2.98 48.16 -0.5 55.31 -0.5 C 65.28 -0.5 73.42 -3.32 79.73 -8.96 C 86.04 -14.61 89.20 -21.59 89.20 -29.90 C 89.20 -37.20 87 -43.59 82.59 -49.07 C 78.19 -54.56 70.67 -59.38 60.04 -63.53 L 42.85 -70.51 C 32.22 -74.82 24.53 -80.34 19.79 -87.07 C 15.06 -93.80 12.70 -101.23 12.70 -109.37 C 12.70 -116.68 14.85 -123.03 19.17 -128.43 C 23.49 -133.83 29.06 -138.02 35.87 -141.01 C 42.68 -144.00 49.91 -145.5 57.56 -145.5 C 63.86 -145.5 69.92 -144.91 75.73 -143.75 C 81.55 -142.59 86.87 -141.10 91.68 -139.28 L 99.17 -99.90 L 97.17 -99.17 L 85.70 -118.09 C 81.22 -125.40 76.82 -131.30 72.5 -135.78 C 68.18 -140.26 62.28 -142.51 54.81 -142.51 C 46.67 -142.51 40.11 -140.26 35.12 -135.78 C 30.14 -131.30 27.65 -125.16 27.65 -117.35 C 27.65 -110.71 29.39 -105.18 32.89 -100.78 C 36.37 -96.38 41.36 -92.85 47.84 -90.18 L 67.26 -82.21 C 79.55 -77.07 89.06 -71.46 95.79 -65.40 C 102.52 -59.34 105.89 -50.74 105.89 -39.60 C 105.89 -30.47 103.26 -22.78 98.03 -16.56 C 92.80 -10.33 86.20 -5.59 78.23 -2.35 C 70.26 0.86 62.12 2.48 53.81 2.48 C 47.16 2.48 40.68 1.85 34.37 0.60 C 28.07 -0.62 22.42 -2.16 17.43 -3.98 Z M 17.43 -3.98 "/><path transform="translate(667.14 831.09)" d="M 118.34 -23.42 L 127.81 -41.85 L 130.06 -41.35 L 123.07 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.03 L 8.46 -141.01 L 8.46 -143.01 L 110.62 -143.01 L 117.60 -101.90 L 115.35 -101.40 L 105.89 -119.59 C 102.73 -125.40 99.24 -129.76 95.42 -132.67 C 91.60 -135.57 86.95 -137.53 81.46 -138.53 C 75.98 -139.53 69.01 -140.03 60.54 -140.03 L 41.85 -140.03 L 41.85 -77.48 L 60.54 -77.48 C 66.52 -77.48 71.21 -77.98 74.62 -78.98 C 78.03 -79.98 80.81 -82.34 82.96 -86.07 C 85.12 -89.81 87.11 -95.67 88.95 -103.65 L 91.18 -103.65 L 91.18 -48.34 L 88.95 -48.34 C 87.11 -56.47 85.12 -62.37 82.96 -66.03 C 80.81 -69.68 78.03 -72.00 74.62 -73 C 71.21 -74 66.52 -74.5 60.54 -74.5 L 41.85 -74.5 L 41.85 -2.98 L 73 -2.98 C 81.46 -2.98 88.44 -3.52 93.92 -4.60 C 99.41 -5.69 104.06 -7.68 107.87 -10.59 C 111.69 -13.5 115.18 -17.77 118.34 -23.42 Z M 118.34 -23.42 "/><path transform="translate(834.32 831.09)" d="M 118.34 -23.42 L 127.81 -41.85 L 130.06 -41.35 L 123.07 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.03 L 8.46 -141.01 L 8.46 -143.01 L 110.62 -143.01 L 117.60 -101.90 L 115.35 -101.40 L 105.89 -119.59 C 102.73 -125.40 99.24 -129.76 95.42 -132.67 C 91.60 -135.57 86.95 -137.53 81.46 -138.53 C 75.98 -139.53 69.01 -140.03 60.54 -140.03 L 41.85 -140.03 L 41.85 -77.48 L 60.54 -77.48 C 66.52 -77.48 71.21 -77.98 74.62 -78.98 C 78.03 -79.98 80.81 -82.34 82.96 -86.07 C 85.12 -89.81 87.11 -95.67 88.95 -103.65 L 91.18 -103.65 L 91.18 -48.34 L 88.95 -48.34 C 87.11 -56.47 85.12 -62.37 82.96 -66.03 C 80.81 -69.68 78.03 -72.00 74.62 -73 C 71.21 -74 66.52 -74.5 60.54 -74.5 L 41.85 -74.5 L 41.85 -2.98 L 73 -2.98 C 81.46 -2.98 88.44 -3.52 93.92 -4.60 C 99.41 -5.69 104.06 -7.68 107.87 -10.59 C 111.69 -13.5 115.18 -17.77 118.34 -23.42 Z M 118.34 -23.42 "/><path transform="translate(1001.51 831.09)" d="M 26.65 -135.79 L 26.65 -2.98 L 40.85 -2 L 40.85 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.28 L 8.46 -141.01 L 8.46 -143.01 L 42.85 -143.01 L 125.07 -21.92 L 125.07 -140.03 L 110.62 -141.01 L 110.62 -143.01 L 143.01 -143.01 L 143.01 -141.01 L 128.56 -140.03 L 128.56 0 L 114.60 0 Z M 26.65 -135.79 "/></symbol></svg>
+<header class="intro">
+  <svg class="logo" viewBox="0 0 800 148" role="img" aria-label="ASEEN"><use href="#aseen"/></svg>
+  <h1>6 طرق لعرض المنتجات</h1>
+  <p>كلها بالمنيو الحقيقي والأسعار والصور الجديدة. جرّب كل وحدة وقول لي الرقم اللي عجبك.</p>
+  <nav class="toc" aria-label="الأفكار">
+    <a href="#i21"><b>21</b> الڤترينة</a><a href="#i22"><b>22</b> كروت تنقلب</a><a href="#i23"><b>23</b> عرض المجلة</a>
+    <a href="#i24"><b>24</b> شبكة الصور</a><a href="#i25"><b>25</b> منيو المطعم</a><a href="#i26"><b>26</b> علبة الشوكلت</a>
+  </nav>
+</header>
+
+<main>
+<section class="idea" id="i21">
+  <div class="txt"><div class="n">21</div><h2>ڤترينة المحل</h2>
+    <p>الحلويات على رفوف ڤترينة زجاج، وكل وحدة معلق عليها بطاقة سعر. تضغط على أي وحدة، تطلع لقدام وتبين أحجامها.</p>
+    <p class="why">ليش؟ يحسس الزائر إنه واقف قدام المحل.</p></div>
+  <div class="stage"><div class="case" id="case"></div><div class="vpanel" id="vpanel"></div></div>
+</section>
+
+<section class="idea" id="i22">
+  <div class="txt"><div class="n">22</div><h2>كروت تنقلب</h2>
+    <p>الصورة تاخذ الكرت كامل، وإذا ضغطت عليه ينقلب ويبين الأحجام والأسعار وزر الإضافة.</p>
+    <p class="why">ليش؟ الصور الجديدة واضحة، فتستاهل تاخذ المساحة كلها.</p></div>
+  <div class="stage"><div class="flips" id="flips"></div></div>
+</section>
+
+<section class="idea" id="i23">
+  <div class="txt"><div class="n">23</div><h2>عرض المجلة</h2>
+    <p>منتج واحد في كل مرة بصورة كبيرة واسم ضخم، وتحت صور صغيرة تتنقل فيها.</p>
+    <p class="why">ليش؟ كل كيكة تاخذ حقها كأنها صفحة في مجلة.</p></div>
+  <div class="stage"><div class="ed" id="ed"></div><div class="thumbs" id="thumbs"></div></div>
+</section>
+
+<section class="idea" id="i24">
+  <div class="txt"><div class="n">24</div><h2>شبكة الصور</h2>
+    <p>صور بأحجام مختلفة: الأكثر طلباً تاخذ مربع كبير، والباقي صغار. الاسم والسعر يطلعون فوق الصورة.</p>
+    <p class="why">ليش؟ شكلها مثل صفحة الإنستقرام، وتبرز المنتجات اللي تبون تبيعونها أكثر.</p></div>
+  <div class="stage"><div class="bento" id="bento"></div></div>
+</section>
+
+<section class="idea" id="i25">
+  <div class="txt"><div class="n">25</div><h2>منيو المطعم</h2>
+    <p>قائمة أنيقة فيها الأسماء والأسعار مثل منيو المطاعم الراقية. تمرر الماوس على أي اسم، تطلع صورته وتتبع الماوس. وعلى الجوال تطلع الصورة لما تضغط على الاسم.</p>
+    <p class="why">ليش؟ سريعة للي يعرف شيبي، وفخمة بنفس الوقت.</p></div>
+  <div class="stage"><div class="mlist" id="mlist"></div></div>
+</section>
+
+<section class="idea" id="i26">
+  <div class="txt"><div class="n">26</div><h2>علبة الشوكلت</h2>
+    <p>المنتجات مصفوفة في أكواب ورق داخل علبة شوكلت من فوق. تمرر على أي وحدة ترتفع، وتضغط عليها تطلع تفاصيلها.</p>
+    <p class="why">ليش؟ نفس شكل صواني الشوكلت اللي تسوونها، وتعطي إحساس هدية.</p></div>
+  <div class="stage"><div class="cbox"><div class="cgrid" id="cgrid"></div></div><div class="cinfo" id="cinfo"></div></div>
+</section>
+</main>
+
+<footer class="outro"><h2>أي طريقة عجبتك؟</h2><p>قول لي الرقم وأطبقها مكان العرض الحالي في الموقع.</p></footer>
+<img class="floatimg" id="floatimg" alt="">
+
+<script>
+const MENU=[
+ {id:"scoop",g:"sweets",name:"سكوب كوكيز مع إكسترا شوكلت",ready:"now",img:"scoop-cookies-t",sizes:[["وسط · 8 أشخاص",8],["كبير · 16 شخص",14.5]]},
+ {id:"layers",g:"sweets",name:"حلا الطبقات",desc:"بسكوت، كريمة كراميل وشوكلت بلجيكي",ready:"now",img:"layers",sizes:[["كبير · 8 أشخاص",12]]},
+ {id:"ricecrispy",g:"sweets",name:"حلا رايس كرسبي",ready:"now",img:"rice-crispy",sizes:[["صغير",3],["كبير",6.5]]},
+ {id:"crunchy",g:"sweets",name:"حلا كرانشي",ready:"now",img:"crunchy-t",sizes:[["صغير",3],["كبير",6]]},
+ {id:"rockyroad",g:"sweets",name:"حلا روكي رود",ready:"now",img:"rocky-road",sizes:[["صغير",2.9],["كبير",6.9]]},
+ {id:"deluxe",g:"sweets",name:"حلا ديلوكس",ready:"now",img:"deluxe",sizes:[["صغير",4],["كبير",7.5]]},
+ {id:"mix",g:"sweets",name:"مكس اسين",ready:"now",img:"aseen-mix",sizes:[["صغير",6.5],["كبير",12]]},
+ {id:"bites",g:"sweets",name:"حلا اسين",ready:"2",img:"aseen-bites",sizes:[["40 قطعة",7.8]]},
+ {id:"molds",g:"sweets",name:"قوالب شوكلت",desc:"متوفر ترتيب بالصواني",ready:"2",img:"choco-molds",sizes:[["الكيلو",18]]},
+ {id:"crunchycake",g:"cakes",name:"كرانشي كيك",ready:"now",img:"crunchy-cake",sizes:[["وسط · 5 أشخاص",8],["كبير · 8 أشخاص",14.5]]},
+ {id:"rockycake",g:"cakes",name:"روكي كيك",ready:"now",img:"rocky-cake",sizes:[["وسط · 5 أشخاص",8],["كبير · 8 أشخاص",14.5]]},
+ {id:"lava",g:"cakes",name:"لافا كيك",desc:"بالكندر أو بدون",ready:"now",img:"lava",sizes:[["وسط · 5 أشخاص",7],["كبير · 8 أشخاص",13]],addon:["كتابة على الكيك",1]},
+ {id:"winter",g:"cakes",name:"كيك اسين الشتوي",desc:"بالكندر أو المارشميلو",ready:"now",img:"winter-cake",sizes:[["كبير",8]]},
+ {id:"melt",g:"cakes",name:"ملت كيك بالتمر",ready:"1",img:"melt-dates",sizes:[["كبير",6]]},
+ {id:"matilda",g:"cakes",name:"ماتيلدا كرانشي كيك",ready:"2",img:"matilda",sizes:[["صغير",14],["كبير",20]]},
+ {id:"mango",g:"cakes",name:"ترافل كيك بالمانجو",ready:"2",img:"mango-truffle",sizes:[["وسط",9],["كبير",18]],addon:["إضافة فواكه",2]},
+ {id:"kunafa",g:"cakes",name:"ترافل كيك بالكنافة والفستق",ready:"2",img:"kunafa-truffle",sizes:[["وسط",8],["كبير",16]],addon:["إضافة فواكه",2]},
+ {id:"cheese",g:"cakes",name:"تشيز كيك نيويورك",desc:"بكل الأنواع",ready:"2",img:"cheesecake-ny",sizes:[["1 كيلو",15],["2 كيلو",22]]},
+];
+
+const IMG = n => `../assets/img/${n}.webp`;
+const $ = id => document.getElementById(id);
+const by = Object.fromEntries(MENU.map(m => [m.id, m]));
+const fmt = p => `${p} BD`;
+const from = m => Math.min(...m.sizes.map(s => s[1]));
+const ready = m => m.ready === "now" ? "فوري" : m.ready === "1" ? "قبل بيوم" : "قبل بيومين";
+const sizes = m => `<div class="sz">${m.sizes.map(([l,p]) => `<button>${l}<b>${fmt(p)}</b></button>`).join("")}</div>`;
+
+/* 21 */
+(() => {
+  const rows = [["scoop","layers","ricecrispy","crunchy"],["rockyroad","deluxe","mix","bites","molds"],["lava","winter","cheese","matilda"]];
+  $("case").innerHTML = rows.map(r => `<div class="shelf">${r.map(k => `<button class="vi" data-k="${k}" aria-pressed="false"><img src="${IMG(by[k].img)}" alt="${by[k].name}"><span class="tag">${from(by[k])} BD</span></button>`).join("")}</div>`).join("");
+  const show = k => { const m = by[k];
+    $("case").querySelectorAll(".vi").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+    $("vpanel").innerHTML = `<img src="${IMG(m.img)}" alt=""><div><h3>${m.name}</h3>${sizes(m)}</div>`; };
+  $("case").onclick = e => { const b = e.target.closest(".vi"); if (b) show(b.dataset.k); };
+  show("lava");
+})();
+
+/* 22 */
+(() => {
+  const ks = ["lava","matilda","mango","cheese","kunafa","rockycake","melt","winter"];
+  $("flips").innerHTML = ks.map(k => { const m = by[k]; return `<div class="fc" role="button" tabindex="0" aria-label="${m.name}"><div class="in">
+    <div class="f"><img src="${IMG(m.img)}" alt=""><span>${m.name}</span></div>
+    <div class="b"><h3>${m.name}</h3>${m.desc ? `<small>${m.desc}</small>` : ""}${m.sizes.map(([l,p]) => `<div class="row"><span>${l}</span><b>${fmt(p)}</b></div>`).join("")}<small>${ready(m)}</small><span class="pill">أضف للعلبة</span></div></div></div>`; }).join("");
+  const t = e => { const c = e.target.closest(".fc"); if (c) c.classList.toggle("on"); };
+  $("flips").onclick = t; $("flips").onkeydown = e => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), t(e));
+})();
+
+/* 23 */
+(() => {
+  const ks = MENU.filter(m => m.g === "cakes").map(m => m.id); let i = 0;
+  $("thumbs").innerHTML = ks.map((k,j) => `<button data-i="${j}" aria-label="${by[k].name}"><img src="${IMG(by[k].img)}" alt=""></button>`).join("");
+  const draw = () => { const m = by[ks[i]];
+    $("ed").innerHTML = `<div class="ph"><img src="${IMG(m.img)}" alt="${m.name}"></div><div><div class="no">${String(i+1).padStart(2,"0")} / ${ks.length}</div><h3>${m.name}</h3>${m.desc ? `<p class="ds">${m.desc}</p>` : `<p class="ds">${ready(m)}</p>`}
+      <div class="rows">${m.sizes.map(([l,p]) => `<div class="row"><span>${l}</span><b>${fmt(p)}</b></div>`).join("")}</div>
+      <div class="nav"><button class="pill">أضف للعلبة</button><button class="ar" data-d="-1" aria-label="السابق">→</button><button class="ar" data-d="1" aria-label="التالي">←</button></div></div>`;
+    $("ed").querySelector(".ph img").animate([{opacity:0,transform:"scale(1.06)"},{opacity:1,transform:"none"}],{duration:500,easing:"ease-out"});
+    $("thumbs").querySelectorAll("button").forEach((b,j) => b.setAttribute("aria-current", j === i));
+  };
+  $("ed").onclick = e => { const b = e.target.closest(".ar"); if (b) { i = (i + +b.dataset.d + ks.length) % ks.length; draw(); } };
+  $("thumbs").onclick = e => { const b = e.target.closest("button"); if (b) { i = +b.dataset.i; draw(); } };
+  draw();
+})();
+
+/* 24 */
+(() => {
+  const L = [["lava","big"],["deluxe",""],["rockyroad",""],["matilda","wide"],["mango",""],["cheese","big"],["scoop",""],["kunafa",""],["mix","wide"],["layers",""],["winter",""]];
+  $("bento").innerHTML = L.map(([k,c]) => { const m = by[k]; return `<button class="bt ${c}"><img src="${IMG(m.img)}" alt=""><span class="bd">${ready(m)}</span><span class="lb"><b>${m.name}</b><span>من ${fmt(from(m))}</span></span></button>`; }).join("");
+})();
+
+/* 25 */
+(() => {
+  const fi = $("floatimg"), list = $("mlist");
+  list.innerHTML = [["sweets","الحلا"],["cakes","الكيك"]].map(([g,t]) => `<h3>${t}</h3>` + MENU.filter(m => m.g === g).map(m =>
+    `<button class="mr" data-img="${IMG(m.img)}"><span class="nm">${m.name}</span><span class="lead"></span><span class="pr">${m.sizes.length > 1 ? "من " : ""}${fmt(from(m))}</span><img class="inl" src="${IMG(m.img)}" alt="" loading="lazy"></button>`).join("")).join("");
+  let tx = 0, ty = 0, x = 0, y = 0, raf;
+  const loop = () => { x += (tx - x) * .18; y += (ty - y) * .18; fi.style.left = x + "px"; fi.style.top = y + "px"; raf = requestAnimationFrame(loop); };
+  list.addEventListener("pointerover", e => { if (e.pointerType !== "mouse") return; const r = e.target.closest(".mr"); if (!r) return;
+    fi.src = r.dataset.img; fi.classList.add("on"); fi.style.transform = "translate(-50%,-50%) scale(1) rotate(-6deg)"; });
+  list.addEventListener("pointermove", e => { tx = e.clientX - 260; ty = e.clientY; if (!raf) { x = tx; y = ty; loop(); } });
+  list.addEventListener("pointerleave", () => { fi.classList.remove("on"); fi.style.transform = ""; cancelAnimationFrame(raf); raf = 0; });
+  list.addEventListener("click", e => { const r = e.target.closest(".mr"); if (r && matchMedia("(hover:none)").matches) r.classList.toggle("open"); });
+})();
+
+/* 26 */
+(() => {
+  const ks = ["lava","deluxe","rockyroad","crunchy","mix","matilda","cheese","layers","bites","molds","scoop","winter","kunafa","mango","melt"];
+  $("cgrid").innerHTML = ks.map(k => `<button class="cup" data-k="${k}" aria-pressed="false" aria-label="${by[k].name}"><img src="${IMG(by[k].img)}" alt=""></button>`).join("");
+  const show = k => { const m = by[k];
+    $("cgrid").querySelectorAll(".cup").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
+    $("cinfo").innerHTML = `<div><h3>${m.name}</h3>${sizes(m)}</div><button class="pill">أضف للعلبة</button>`; };
+  $("cgrid").onclick = e => { const b = e.target.closest(".cup"); if (b) show(b.dataset.k); };
+  show("matilda");
+})();
+</script>
+</body>
+</html>
