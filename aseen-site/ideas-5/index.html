@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASEEN — أفكار للموقع</title>
+<style>
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../assets/fonts/montserrat-var.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+:root{--bg:#F2F0EA;--bg-2:#E6E0D6;--milk:#FAF8F4;--choc:#6D4937;--choc-2:#573A2C;--gold:#DDB78A;--taupe:#C8AF9E;--mocha:#A28474;--ink:#3E2A20;--muted:#8a7367;--f:"Montserrat","Shamel",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--choc);outline-offset:3px;border-radius:6px}
+img{display:block}
+.logo{fill:currentColor;display:block}
+.intro{padding:72px 24px 40px;text-align:center;max-width:760px;margin:0 auto}
+.intro .logo{width:min(320px,70vw);height:auto;margin:0 auto 18px;color:var(--choc)}
+.intro h1{font-size:clamp(24px,3.4vw,34px);font-weight:700;margin:0 0 8px}
+.intro p{margin:0;color:var(--muted);font-size:17px}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--milk);border:1px solid var(--bg-2);padding:6px 14px;border-radius:99px;font-size:14px}
+.toc a b{font-family:"Montserrat";color:var(--mocha);font-weight:700}
+.idea{max-width:1120px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;border-top:1px solid var(--bg-2)}
+.txt .n{font-family:"Montserrat";font-weight:800;font-size:64px;line-height:1;color:var(--gold)}
+.txt h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:10px 0;line-height:1.35}
+.txt p{margin:0 0 12px;max-width:46ch;font-size:16.5px}
+.txt .why{color:var(--muted);font-size:15px}
+.stage{position:relative;background:var(--milk);border-radius:28px;min-height:420px;padding:28px;overflow:hidden;box-shadow:0 1px 0 rgba(62,42,32,.06),0 24px 50px -30px rgba(62,42,32,.35)}
+.pill{border:0;border-radius:99px;padding:10px 20px;background:var(--choc);color:var(--milk);font-weight:700;font-size:15px}
+.pill.ghost{background:transparent;color:var(--choc);box-shadow:inset 0 0 0 1.5px var(--choc)}
+.pill:active{transform:scale(.97)}
+.chip{border:1.5px solid var(--bg-2);background:#fff;border-radius:99px;padding:6px 16px;font-size:14px;transition:border-color .2s,background .2s,color .2s}
+.chip[aria-pressed="true"]{border-color:var(--choc);background:var(--choc);color:var(--milk)}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
+.lt{font-family:"Montserrat"}
+@media (max-width:820px){.idea{grid-template-columns:1fr;gap:22px;padding:40px 18px}.stage{min-height:360px;padding:20px}}
+
+/* 30 cursor */
+#s30{cursor:none;display:grid;place-items:center;text-align:center;background:var(--milk) url(../assets/img/aseen-mix.webp) center/cover}
+#s30::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(250,248,244,.55),rgba(250,248,244,.85))}
+#s30 .in{position:relative}
+#s30 h3{font-size:28px;margin:0 0 4px}
+#chip{position:absolute;left:0;top:0;width:34px;height:34px;pointer-events:none;z-index:5;translate:-50% -50%;transition:scale .15s}
+#chip.big{scale:1.7}
+.crumb{position:absolute;width:7px;height:7px;border-radius:40%;pointer-events:none;z-index:4}
+
+/* 31 fly to box */
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mc{background:var(--choc);color:var(--milk);border-radius:18px;overflow:hidden}
+.mc img{width:100%;aspect-ratio:1;object-fit:cover}
+.mc div{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-size:13px}
+.mc b.lt{color:var(--gold);font-size:13px}
+.add{width:30px;height:30px;border-radius:50%;border:0;background:var(--gold);color:var(--choc-2);font-weight:800;font-size:18px;line-height:1}
+#box31{position:absolute;left:24px;bottom:22px;width:64px;height:64px}
+#box31 .cnt{position:absolute;top:-6px;right:-6px;background:var(--choc);color:#fff;border-radius:99px;min-width:24px;height:24px;font:700 13px/24px Montserrat;text-align:center;transition:scale .2s}
+.flyer{position:absolute;border-radius:12px;object-fit:cover;z-index:6;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+@keyframes wob{0%,100%{rotate:0}25%{rotate:-9deg}50%{rotate:7deg}75%{rotate:-3deg}}
+.wob{animation:wob .45s}
+.snd{position:absolute;right:20px;bottom:30px}
+
+/* 32 countdown */
+#s32{display:flex;flex-direction:column;justify-content:center;gap:18px;background:linear-gradient(160deg,#3e2a20,#6D4937)}
+.cd{color:var(--milk);text-align:center}
+.cd small{display:block;color:var(--gold);font-size:15px}
+.cd .t{font:800 clamp(44px,8vw,72px)/1.1 Montserrat;letter-spacing:.04em;direction:ltr}
+.oven{position:relative;height:22px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.oven i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#f2b25c,#e0702e);border-radius:99px;box-shadow:0 0 22px #f39a3a}
+.bar32{background:var(--milk);border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:10px}
+.bar32 b{color:var(--choc)}
+
+/* 33 story */
+#s33{padding:0}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:420px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.step{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:24px}
+.step svg{width:150px;height:150px}
+.step h3{margin:0;font-size:24px}
+.step p{margin:0;color:var(--muted);max-width:30ch}
+.prog{position:absolute;left:24px;right:24px;bottom:18px;height:4px;background:var(--bg-2);border-radius:4px}
+.prog i{display:block;height:100%;background:var(--choc);border-radius:4px;width:25%;transition:width .2s}
+
+/* 34 map */
+#s34{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+#map{width:100%;max-height:400px;direction:ltr}
+#map path.land{fill:#E6DCCD;stroke:#CDBBA6;stroke-width:2}
+.pin34{cursor:pointer}
+.pin34 circle{fill:var(--mocha);transition:r .2s,fill .2s}
+.pin34 text{font:13px var(--f);fill:var(--ink);paint-order:stroke;stroke:#FAF8F4;stroke-width:4px}
+.pin34.on circle{fill:var(--choc);r:9}
+.card34{background:#fff;border-radius:18px;padding:18px;border:1px solid var(--bg-2)}
+.card34 h3{margin:0 0 6px;font-size:22px}
+.card34 .row{display:flex;justify-content:space-between;border-top:1px dashed var(--bg-2);padding:8px 0;font-size:15px}
+.card34 .row b{color:var(--choc)}
+@media (max-width:820px){#s34{grid-template-columns:1fr}}
+
+/* 35 calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal .h{font-size:12px;color:var(--muted)}
+.cal button{aspect-ratio:1;border:0;border-radius:12px;background:#fff;font:600 15px Montserrat;position:relative}
+.cal button:disabled{background:transparent;color:#c9bdb3;cursor:not-allowed}
+.cal button.full{background:#efe7dc;color:#b49e8e;text-decoration:line-through}
+.cal button.sel{background:var(--choc);color:#fff}
+.cal button.soon::after{content:"";position:absolute;bottom:6px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--gold);translate:-50% 0}
+.calh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.calh b{font-size:18px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.sum35{margin-top:12px;background:var(--choc);color:var(--milk);border-radius:14px;padding:12px 16px;font-size:15px;min-height:50px}
+
+/* 36 waves */
+#s36{padding:0}
+.scr{height:420px;overflow-y:auto;scrollbar-width:thin}
+.sec{padding:40px 28px;min-height:220px}
+.sec h3{margin:0 0 6px;font-size:24px}
+.sec.d{background:var(--choc);color:var(--milk)}
+.sec.d h3{color:var(--gold)}
+.wave{display:block;width:100%;height:70px;margin:-1px 0}
+
+/* 37 occasion */
+.occ{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.prev{border-radius:20px;overflow:hidden;background:var(--a,#F2F0EA);transition:background .5s;position:relative}
+.prev .hd{padding:26px 22px 18px;text-align:center;color:var(--t,#3E2A20);transition:color .5s}
+.prev .hd small{display:block;color:var(--k,#A28474);font-size:14px}
+.prev .hd b{font-size:24px}
+.prev .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px 16px}
+.prev .row figure{margin:0;background:rgba(255,255,255,.7);border-radius:14px;overflow:hidden;font-size:12px;text-align:center}
+.prev .row img{width:100%;aspect-ratio:1;object-fit:cover}
+.prev .row figcaption{padding:4px}
+.conf{position:absolute;width:8px;height:12px;top:-12px;z-index:3;pointer-events:none}
+
+.pick{max-width:760px;margin:0 auto;padding:60px 24px 90px;text-align:center;border-top:1px solid var(--bg-2)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="aseen" viewBox="348 686 800 148"><path transform="translate(350.71 831.09)" d="M 126.82 -2.98 L 138.53 -2 L 138.53 0 L 94.68 0 L 94.68 -2 L 106.64 -2.98 L 88.95 -52.82 L 34.64 -52.82 L 16.68 -2.98 L 31.14 -2 L 31.14 0 L -0.75 0 L -0.75 -2 L 12.70 -2.98 L 63.53 -143.01 L 76.48 -143.01 Z M 40.60 -68.76 L 83.21 -68.76 L 62.04 -128.31 Z M 40.60 -68.76 "/><path transform="translate(521.13 831.09)" d="M 17.43 -3.98 L 9.71 -44.59 L 11.70 -45.34 L 23.42 -26.15 C 27.74 -19.01 32.35 -12.95 37.25 -7.96 C 42.14 -2.98 48.16 -0.5 55.31 -0.5 C 65.28 -0.5 73.42 -3.32 79.73 -8.96 C 86.04 -14.61 89.20 -21.59 89.20 -29.90 C 89.20 -37.20 87 -43.59 82.59 -49.07 C 78.19 -54.56 70.67 -59.38 60.04 -63.53 L 42.85 -70.51 C 32.22 -74.82 24.53 -80.34 19.79 -87.07 C 15.06 -93.80 12.70 -101.23 12.70 -109.37 C 12.70 -116.68 14.85 -123.03 19.17 -128.43 C 23.49 -133.83 29.06 -138.02 35.87 -141.01 C 42.68 -144.00 49.91 -145.5 57.56 -145.5 C 63.86 -145.5 69.92 -144.91 75.73 -143.75 C 81.55 -142.59 86.87 -141.10 91.68 -139.28 L 99.17 -99.90 L 97.17 -99.17 L 85.70 -118.09 C 81.22 -125.40 76.82 -131.30 72.5 -135.78 C 68.18 -140.26 62.28 -142.51 54.81 -142.51 C 46.67 -142.51 40.11 -140.26 35.12 -135.78 C 30.14 -131.30 27.65 -125.16 27.65 -117.35 C 27.65 -110.71 29.39 -105.18 32.89 -100.78 C 36.37 -96.38 41.36 -92.85 47.84 -90.18 L 67.26 -82.21 C 79.55 -77.07 89.06 -71.46 95.79 -65.40 C 102.52 -59.34 105.89 -50.74 105.89 -39.60 C 105.89 -30.47 103.26 -22.78 98.03 -16.56 C 92.80 -10.33 86.20 -5.59 78.23 -2.35 C 70.26 0.86 62.12 2.48 53.81 2.48 C 47.16 2.48 40.68 1.85 34.37 0.60 C 28.07 -0.62 22.42 -2.16 17.43 -3.98 Z M 17.43 -3.98 "/><path transform="translate(667.14 831.09)" d="M 118.34 -23.42 L 127.81 -41.85 L 130.06 -41.35 L 123.07 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.03 L 8.46 -141.01 L 8.46 -143.01 L 110.62 -143.01 L 117.60 -101.90 L 115.35 -101.40 L 105.89 -119.59 C 102.73 -125.40 99.24 -129.76 95.42 -132.67 C 91.60 -135.57 86.95 -137.53 81.46 -138.53 C 75.98 -139.53 69.01 -140.03 60.54 -140.03 L 41.85 -140.03 L 41.85 -77.48 L 60.54 -77.48 C 66.52 -77.48 71.21 -77.98 74.62 -78.98 C 78.03 -79.98 80.81 -82.34 82.96 -86.07 C 85.12 -89.81 87.11 -95.67 88.95 -103.65 L 91.18 -103.65 L 91.18 -48.34 L 88.95 -48.34 C 87.11 -56.47 85.12 -62.37 82.96 -66.03 C 80.81 -69.68 78.03 -72.00 74.62 -73 C 71.21 -74 66.52 -74.5 60.54 -74.5 L 41.85 -74.5 L 41.85 -2.98 L 73 -2.98 C 81.46 -2.98 88.44 -3.52 93.92 -4.60 C 99.41 -5.69 104.06 -7.68 107.87 -10.59 C 111.69 -13.5 115.18 -17.77 118.34 -23.42 Z M 118.34 -23.42 "/><path transform="translate(834.32 831.09)" d="M 118.34 -23.42 L 127.81 -41.85 L 130.06 -41.35 L 123.07 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.03 L 8.46 -141.01 L 8.46 -143.01 L 110.62 -143.01 L 117.60 -101.90 L 115.35 -101.40 L 105.89 -119.59 C 102.73 -125.40 99.24 -129.76 95.42 -132.67 C 91.60 -135.57 86.95 -137.53 81.46 -138.53 C 75.98 -139.53 69.01 -140.03 60.54 -140.03 L 41.85 -140.03 L 41.85 -77.48 L 60.54 -77.48 C 66.52 -77.48 71.21 -77.98 74.62 -78.98 C 78.03 -79.98 80.81 -82.34 82.96 -86.07 C 85.12 -89.81 87.11 -95.67 88.95 -103.65 L 91.18 -103.65 L 91.18 -48.34 L 88.95 -48.34 C 87.11 -56.47 85.12 -62.37 82.96 -66.03 C 80.81 -69.68 78.03 -72.00 74.62 -73 C 71.21 -74 66.52 -74.5 60.54 -74.5 L 41.85 -74.5 L 41.85 -2.98 L 73 -2.98 C 81.46 -2.98 88.44 -3.52 93.92 -4.60 C 99.41 -5.69 104.06 -7.68 107.87 -10.59 C 111.69 -13.5 115.18 -17.77 118.34 -23.42 Z M 118.34 -23.42 "/><path transform="translate(1001.51 831.09)" d="M 26.65 -135.79 L 26.65 -2.98 L 40.85 -2 L 40.85 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.28 L 8.46 -141.01 L 8.46 -143.01 L 42.85 -143.01 L 125.07 -21.92 L 125.07 -140.03 L 110.62 -141.01 L 110.62 -143.01 L 143.01 -143.01 L 143.01 -141.01 L 128.56 -140.03 L 128.56 0 L 114.60 0 Z M 26.65 -135.79 "/></symbol></svg>
+<header class="intro">
+  <svg class="logo" viewBox="348 686 800 148" aria-label="ASEEN"><use href="#aseen"/></svg>
+  <h1>أفكار قوية للموقع</h1>
+  <p>ثمان أفكار جديدة تغطي الموقع كامل. كل فكرة تجربينها هني مباشرة، وبعدين قولي لي رقم اللي عجبتك.</p>
+  <nav class="toc">
+    <a href="#i30"><b>30</b>مؤشر الشوكلت</a><a href="#i31"><b>31</b>تطير للعلبة</a><a href="#i32"><b>32</b>عداد آخر طلب</a><a href="#i33"><b>33</b>من العجينة لبابك</a>
+    <a href="#i34"><b>34</b>وين بيتك؟</a><a href="#i35"><b>35</b>احجزي يومك</a><a href="#i36"><b>36</b>فواصل الشوكلت</a><a href="#i37"><b>37</b>وضع المناسبة</a>
+  </nav>
+</header>
+
+<section class="idea" id="i30">
+  <div class="txt"><div class="n">30</div><h2>مؤشر الشوكلت</h2>
+    <p>بدل سهم الماوس، حبة شوكلت تلحق الماوس بنعومة. وإذا ضغطتين في أي مكان تتطاير فتافيت كوكيز.</p>
+    <p class="why">لمسة صغيرة تخلي الموقع حقكم من أول حركة. في الجوال تطلع الفتافيت مع كل لمسة.</p></div>
+  <div class="stage" id="s30"><div class="in"><h3>حرّكي الماوس هني</h3><p>واضغطي في أي مكان</p></div>
+    <svg id="chip" viewBox="0 0 40 40"><path d="M20 3c4 6 13 9 15 17 2 9-7 16-15 16S3 29 5 20C7 12 16 9 20 3z" fill="#4a2416"/><path d="M15 15c2-3 6-4 8-2" stroke="#9b6448" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<section class="idea" id="i31">
+  <div class="txt"><div class="n">31</div><h2>تطير للعلبة</h2>
+    <p>لما تضيفين حلا، صورته تطير بقوس لين العلبة، والعلبة تهتز والرقم ينط. وصوت قرمشة خفيف لو تبين.</p>
+    <p class="why">الزبون يشوف وين راح طلبه، فيحس إنه انضاف فعلاً.</p></div>
+  <div class="stage" id="s31">
+    <div class="mini">
+      <div class="mc"><img src="../assets/img/cookie-break.webp" alt=""><div><span>كوكيز</span><button class="add" aria-label="أضف كوكيز">+</button></div></div>
+      <div class="mc"><img src="../assets/img/lava.webp" alt=""><div><span>لافا كيك</span><button class="add" aria-label="أضف لافا كيك">+</button></div></div>
+      <div class="mc"><img src="../assets/img/rocky-road.webp" alt=""><div><span>روكي رود</span><button class="add" aria-label="أضف روكي رود">+</button></div></div>
+    </div>
+    <div id="box31"><svg viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="34" rx="4" fill="#DDB78A"/><rect x="4" y="18" width="56" height="12" rx="3" fill="#C8A274"/><rect x="29" y="18" width="6" height="42" fill="#6D4937"/><path d="M32 18c-6-10-16-8-12-2 3 3 12 2 12 2zm0 0c6-10 16-8 12-2-3 3-12 2-12 2z" fill="#6D4937"/></svg><span class="cnt">0</span></div>
+    <button class="pill ghost snd" id="snd" aria-pressed="true">الصوت: شغّال</button>
+  </div>
+</section>
+
+<section class="idea" id="i32">
+  <div class="txt"><div class="n">32</div><h2>عداد آخر طلب</h2>
+    <p>شريط حي فوق الموقع: «تقدرين تطلبين لليوم لين الساعة 8 بالليل» مع عداد يعد، وفرن يتعبى كل ما قرب الوقت. إذا سكّرت طلبات اليوم يتغير تلقائياً لـ«اطلبي لبكرة».</p>
+    <p class="why">يحمّس الزبون يطلب الحين بدل ما يأجل. الساعة 8 هني مثال، تحددينها انتي.</p></div>
+  <div class="stage" id="s32">
+    <div class="cd"><small id="cdl">باقي على آخر طلب لليوم</small><div class="t" id="cdt">00:00:00</div></div>
+    <div class="oven"><i id="ovn"></i></div>
+    <div class="bar32"><span id="cdm">الطلبات مفتوحة</span><b id="cdh">لين 8:00 م</b></div>
+  </div>
+</section>
+
+<section class="idea" id="i33">
+  <div class="txt"><div class="n">33</div><h2>من العجينة لبابك</h2>
+    <p>قسم يحكي القصة بالسحب يمين ويسار: نعجن، نخبز، نغلّف، ويوصلك. كل خطوة رسمة تتحرك وجملة قصيرة.</p>
+    <p class="why">يبيّن إن كل شي مسوّى بالبيت وطازج، بدون كلام كثير.</p></div>
+  <div class="stage" id="s33">
+    <div class="track" id="trk">
+      <div class="step"><svg viewBox="0 0 150 150"><ellipse cx="75" cy="112" rx="60" ry="14" fill="#E6E0D6"/><path d="M20 70h110l-12 40H32z" fill="#C8AF9E"/><ellipse cx="75" cy="70" rx="55" ry="12" fill="#e9c58c"/><path class="whisk" d="M98 20l-20 44" stroke="#6D4937" stroke-width="5" stroke-linecap="round"/></svg><h3>نعجن</h3><p>زبدة وسكر بني وشوكلت بلجيكي، كل يوم من جديد</p></div>
+      <div class="step"><svg viewBox="0 0 150 150"><rect x="20" y="30" width="110" height="90" rx="10" fill="#6D4937"/><rect x="32" y="48" width="86" height="56" rx="6" fill="#2a1a12"/><rect class="glow" x="32" y="48" width="86" height="56" rx="6" fill="#f39a3a" opacity=".5"/><circle cx="62" cy="82" r="12" fill="#d89a52"/><circle cx="92" cy="82" r="12" fill="#d89a52"/><circle cx="40" cy="38" r="3" fill="#DDB78A"/><circle cx="52" cy="38" r="3" fill="#DDB78A"/></svg><h3>نخبز</h3><p>تطلع من الفرن طرية من داخل ومقرمشة من برا</p></div>
+      <div class="step"><svg viewBox="0 0 150 150"><rect x="30" y="60" width="90" height="60" rx="6" fill="#DDB78A"/><rect class="lid" x="24" y="46" width="102" height="18" rx="4" fill="#C8A274"/><rect x="72" y="46" width="8" height="74" fill="#6D4937"/></svg><h3>نغلّف</h3><p>بعلبة ASEEN مع شريطة، جاهزة تنهدى</p></div>
+      <div class="step"><svg viewBox="0 0 150 150"><g class="car"><rect x="22" y="62" width="80" height="40" rx="8" fill="#6D4937"/><path d="M102 72h18l12 16v14h-30z" fill="#573A2C"/><circle cx="46" cy="106" r="11" fill="#3E2A20"/><circle cx="112" cy="106" r="11" fill="#3E2A20"/><rect x="40" y="74" width="40" height="16" rx="3" fill="#DDB78A"/></g></svg><h3>يوصلك</h3><p>لين باب بيتك في كل مناطق البحرين</p></div>
+    </div>
+    <div class="prog"><i id="pg33"></i></div>
+  </div>
+</section>
+
+<section class="idea" id="i34">
+  <div class="txt"><div class="n">34</div><h2>وين بيتك؟</h2>
+    <p>خريطة البحرين مرسومة بستايل الموقع. الزبون يضغط على منطقته ويشوف رسوم التوصيل والوقت المتوقع، وتنضاف للفاتورة تلقائياً.</p>
+    <p class="why">يقلل أسئلة «كم التوصيل؟» بالواتساب. الأسعار هني أمثلة، تحطينها انتي.</p></div>
+  <div class="stage" id="s34">
+    <svg id="map" viewBox="0 0 300 340" aria-label="خريطة مناطق التوصيل">
+      <path class="land" d="M112 74c30-10 58 4 66 34 8 32 2 62 10 96 8 36 2 74-18 100-14 18-36 22-48 6-14-18-18-46-26-70-10-30-24-56-24-90 0-34 12-68 40-76z"/>
+      <path class="land" d="M196 30c16-6 36 0 38 14s-16 24-32 22-22-30-6-36z"/>
+    </svg>
+    <div class="card34" id="c34"><h3>اختاري منطقتك</h3><p style="margin:0;color:var(--muted)">اضغطي على أي نقطة في الخريطة</p></div>
+  </div>
+</section>
+
+<section class="idea" id="i35">
+  <div class="txt"><div class="n">35</div><h2>احجزي يومك</h2>
+    <p>للحلويات اللي تبي حجز قبل يومين، تقويم صغير يقفل الأيام القريبة تلقائياً، ويبين الأيام اللي امتلت. تختارين اليوم ويدخل في رسالة الواتساب.</p>
+    <p class="why">ما في أحد يطلب كيكة لبكرة وهي تبي يومين، وانتي تتحكمين بالأيام اللي ما تقدرين فيها.</p></div>
+  <div class="stage" id="s35">
+    <div class="calh"><b id="mon"></b><span style="font-size:13px;color:var(--muted)">ماتيلدا كرانشي كيك · قبل يومين</span></div>
+    <div class="cal" id="cal"></div>
+    <div class="legend"><span>● متاح</span><span style="text-decoration:line-through">مليان</span><span style="color:#c9bdb3">قريب واجد</span></div>
+    <div class="sum35" id="sum35">اختاري يوم الاستلام</div>
+  </div>
+</section>
+
+<section class="idea" id="i36">
+  <div class="txt"><div class="n">36</div><h2>فواصل الشوكلت</h2>
+    <p>بين أقسام الموقع، بدل خط عادي، موجة شوكلت تتمايل. كل ما نزلتين أسرع تتموج أكثر، ولما توقفين تهدى.</p>
+    <p class="why">تربط الأقسام ببعض وتخلي التمرير نفسه ممتع.</p></div>
+  <div class="stage" id="s36"><div class="scr" id="scr36">
+    <div class="sec"><h3>كوكيز</h3><p>نزّلي داخل هالمربع وشوفي الموجة.</p></div>
+    <svg class="wave" viewBox="0 0 600 70" preserveAspectRatio="none"><path class="wv" fill="#6D4937"/></svg>
+    <div class="sec d"><h3>كيك</h3><p>كل ما نزلتين أسرع تتموج أكثر.</p></div>
+    <svg class="wave" viewBox="0 0 600 70" preserveAspectRatio="none" style="transform:scaleY(-1)"><path class="wv" fill="#6D4937"/></svg>
+    <div class="sec"><h3>حلا</h3><p>ولما توقفين تهدى بنعومة.</p></div>
+    <svg class="wave" viewBox="0 0 600 70" preserveAspectRatio="none"><path class="wv" fill="#6D4937"/></svg>
+    <div class="sec d"><h3>من مطبخنا</h3><p>آخر قسم.</p></div>
+  </div></div>
+</section>
+
+<section class="idea" id="i37">
+  <div class="txt"><div class="n">37</div><h2>وضع المناسبة</h2>
+    <p>الزبون يختار مناسبته فوق الموقع، فتتغير الألوان والعنوان والحلويات المقترحة لها. عيد الميلاد ينزل معاه قصاصات ملونة.</p>
+    <p class="why">يساعد اللي ما يعرف شنو ياخذ، ويحس إن الموقع مسوّى له.</p></div>
+  <div class="stage" id="s37">
+    <div class="occ" id="occ"></div>
+    <div class="prev" id="prv"><div class="hd"><small id="ok"></small><b id="ot"></b></div><div class="row" id="orow"></div></div>
+  </div>
+</section>
+
+<section class="pick"><h2>أي الأفكار عجبتك؟</h2><p style="color:var(--muted)">قولي لي الأرقام، وأركّبها على الموقع الأساسي.</p></section>
+
+<script>
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* 30 */
+(()=>{const s=$("s30"),c=$("chip");let x=0,y=0,tx=0,ty=0;
+ s.addEventListener("pointermove",e=>{const r=s.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;c.style.opacity=1});
+ s.addEventListener("pointerleave",()=>c.style.opacity=0);
+ (function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;c.style.transform=`translate(${x}px,${y}px) rotate(${(tx-x)*.8}deg)`;requestAnimationFrame(loop)})();
+ s.addEventListener("pointerdown",e=>{const r=s.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top;c.classList.add("big");setTimeout(()=>c.classList.remove("big"),150);
+  for(let i=0;i<14;i++){const d=document.createElement("i");d.className="crumb";d.style.background=["#C98942","#E2B06A","#4a2416"][i%3];d.style.left=ox+"px";d.style.top=oy+"px";s.appendChild(d);
+   const a=Math.random()*6.28,v=40+Math.random()*70;d.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+60}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:700+Math.random()*300,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>d.remove()}});})();
+/* 31 */
+(()=>{const s=$("s31"),box=$("box31"),cnt=box.querySelector(".cnt"),snd=$("snd");let n=0,on=true,ac;
+ snd.onclick=()=>{on=!on;snd.setAttribute("aria-pressed",on);snd.textContent="الصوت: "+(on?"شغّال":"طافي")};
+ function crunch(){if(!on)return;ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+  for(let k=0;k<3;k++){const len=.05,b=ac.createBuffer(1,ac.sampleRate*len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+   const src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();src.buffer=b;f.type="bandpass";f.frequency.value=1800+k*900;f.Q.value=.8;g.gain.value=.5;src.connect(f).connect(g).connect(ac.destination);src.start(t+k*.06)}}
+ s.querySelectorAll(".add").forEach(btn=>btn.onclick=()=>{const img=btn.closest(".mc").querySelector("img"),sr=s.getBoundingClientRect(),ir=img.getBoundingClientRect(),br=box.getBoundingClientRect();
+  const f=img.cloneNode();f.className="flyer";Object.assign(f.style,{left:ir.left-sr.left+"px",top:ir.top-sr.top+"px",width:ir.width+"px",height:ir.height+"px"});s.appendChild(f);
+  const dx=br.left+br.width/2-(ir.left+ir.width/2),dy=br.top+br.height/2-(ir.top+ir.height/2);
+  const fin=()=>{f.remove();n++;cnt.textContent=n;box.classList.remove("wob");void box.offsetWidth;box.classList.add("wob");cnt.animate([{scale:1},{scale:1.5},{scale:1}],300);crunch()};
+  if(reduce){fin();return}
+  f.animate([{transform:"translate(0,0) scale(1)",borderRadius:"12px"},{transform:`translate(${dx*.5}px,${dy*.5-120}px) scale(.55) rotate(-12deg)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.15) rotate(-24deg)`,borderRadius:"50%"}],{duration:750,easing:"cubic-bezier(.45,0,.4,1)"}).onfinish=fin});})();
+/* 32 */
+(()=>{const CUT=20,OPEN=10;function tick(){const now=new Date(),cut=new Date(now),op=new Date(now);cut.setHours(CUT,0,0,0);op.setHours(OPEN,0,0,0);
+ let left=cut-now,open=left>0;if(!open){cut.setDate(cut.getDate()+1);left=cut-now}
+ const h=Math.floor(left/36e5),m=Math.floor(left%36e5/6e4),s=Math.floor(left%6e4/1e3),p=v=>String(v).padStart(2,"0");
+ $("cdt").textContent=`${p(h)}:${p(m)}:${p(s)}`;
+ $("cdl").textContent=open?"باقي على آخر طلب لليوم":"طلبات اليوم سكّرت، باقي على طلبات بكرة";
+ $("cdm").textContent=open?(left<36e5*2?"قرّب الوقت! اطلبي الحين":"الطلبات مفتوحة"):"تقدرين تحجزين لبكرة من الحين";
+ const span=(CUT-OPEN)*36e5,done=open?Math.min(1,Math.max(0,1-left/span)):1;$("ovn").style.width=(done*100)+"%"}
+ tick();setInterval(tick,1000)})();
+/* 33 */
+(()=>{const t=$("trk"),pg=$("pg33");t.addEventListener("scroll",()=>{const p=Math.abs(t.scrollLeft)/(t.scrollWidth-t.clientWidth);pg.style.width=(25+p*75)+"%"});
+ const css=document.createElement("style");css.textContent=`@keyframes whisk{50%{transform:rotate(-14deg)}}.whisk{transform-origin:78px 64px;animation:whisk .6s infinite}@keyframes glow{50%{opacity:.85}}.glow{animation:glow 1.4s infinite}@keyframes lid{0%,30%{transform:translateY(-24px) rotate(-8deg)}60%,100%{transform:none}}.lid{transform-origin:75px 55px;animation:lid 2.2s infinite}@keyframes car{0%{transform:translateX(-30px)}50%{transform:translateX(14px)}100%{transform:translateX(-30px)}}.car{animation:car 2.4s ease-in-out infinite}`;document.head.appendChild(css);
+ let i=0;setInterval(()=>{if(t.matches(":hover"))return;const r=t.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;i=(i+1)%4;t.scrollTo({left:-i*t.clientWidth,behavior:"smooth"})},2600)})();
+/* 34 */
+(()=>{const A=[["المحرق",214,46,1,"25 دقيقة"],["المنامة",150,92,1,"20 دقيقة"],["سار",96,130,1.5,"30 دقيقة"],["مدينة عيسى",140,158,1.5,"30 دقيقة"],["سترة",180,180,1.5,"35 دقيقة"],["مدينة حمد",92,206,2,"40 دقيقة"],["الرفاع",150,226,2,"40 دقيقة"],["عسكر",160,290,2.5,"50 دقيقة"]];
+ const m=$("map"),NS="http://www.w3.org/2000/svg";A.forEach(a=>{const g=document.createElementNS(NS,"g");g.setAttribute("class","pin34");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label",a[0]);
+  g.innerHTML=`<circle cx="${a[1]}" cy="${a[2]}" r="6"/><text x="${a[1]+(a[1]>120?12:-12)}" y="${a[2]+4}" text-anchor="${a[1]>120?"start":"end"}">${a[0]}</text>`;
+  const pick=()=>{m.querySelectorAll(".pin34").forEach(x=>x.classList.remove("on"));g.classList.add("on");
+   $("c34").innerHTML=`<h3>${a[0]}</h3><div class="row"><span>رسوم التوصيل</span><b class="lt">${a[3]} BD</b></div><div class="row"><span>الوقت المتوقع</span><b>${a[4]}</b></div><div class="row"><span>المجموع مع علبتك</span><b class="lt">${(12+a[3]).toFixed(1)} BD</b></div><p style="margin:6px 0 0;font-size:12px;color:var(--muted)">أرقام للتجربة بس</p>`};
+  g.onclick=pick;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}};m.appendChild(g)})})();
+/* 35 */
+(()=>{const cal=$("cal"),now=new Date(),y=now.getFullYear(),mo=now.getMonth(),days=new Date(y,mo+1,0).getDate(),first=new Date(y,mo,1).getDay();
+ const M=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],D=["أحد","اثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+ $("mon").textContent=M[mo]+" "+y;D.forEach(d=>{const h=document.createElement("span");h.className="h";h.textContent=d;cal.appendChild(h)});
+ for(let i=0;i<first;i++)cal.appendChild(document.createElement("span"));
+ const today=now.getDate();
+ for(let d=1;d<=days;d++){const b=document.createElement("button");b.textContent=d;const dt=new Date(y,mo,d);
+  if(d<today+2){b.disabled=true;b.title="لازم قبل يومين"}else if(d%7===3||d%9===0){b.classList.add("full");b.disabled=true;b.title="مليان"}else{if(d<today+5)b.classList.add("soon");
+   b.onclick=()=>{cal.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");$("sum35").innerHTML=`جاهزة لك يوم <b>${D[dt.getDay()]} ${d} ${M[mo]}</b>، وبينكتب اليوم في رسالة الواتساب`}}
+  cal.appendChild(b)}})();
+/* 36 */
+(()=>{const sc=$("scr36"),wv=[...document.querySelectorAll(".wv")];let last=0,amp=4,ph=0;
+ sc.addEventListener("scroll",()=>{const v=Math.abs(sc.scrollTop-last);last=sc.scrollTop;amp=Math.min(30,amp+v*.4)});
+ (function loop(){amp+= (4-amp)*.04;ph+=.05;wv.forEach((p,k)=>{let d="M0 70L0 35";for(let x=0;x<=600;x+=20){const y=35+Math.sin(x/60+ph+k)*amp*.6+Math.sin(x/23-ph*1.3)*amp*.3;d+=`L${x} ${y.toFixed(1)}`}p.setAttribute("d",d+"L600 70Z")});requestAnimationFrame(loop)})()})();
+/* 37 */
+(()=>{const O=[["يوم عادي","#F2F0EA","#3E2A20","#A28474","حلا لكل يوم","طرية من جوّا، والشوكلت يسيل",["cookie-break","rice-crispy","aseen-bites"],0],
+ ["عيد ميلاد","#F6E4DC","#6D2E3A","#C0707E","كيكة الميلاد","خلي الشمعة على كيكة من ASEEN",["matilda","lava","crunchy-cake"],1],
+ ["تخرج","#E3E6EC","#24324A","#7887A3","مبروك التخرج","حلا يليق بالفرحة",["layers","deluxe","mango-truffle"],1],
+ ["غبقة","#EADFCB","#4A3320","#B08A4E","لمّة الغبقة","صواني تكفي الكل",["kunafa-truffle","melt-dates","rocky-road"],0]];
+ const occ=$("occ"),prv=$("prv");O.forEach((o,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=o[0];b.onclick=()=>set(i);occ.appendChild(b)});
+ function set(i){const o=O[i];occ.querySelectorAll(".chip").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));prv.style.setProperty("--a",o[1]);prv.style.setProperty("--t",o[2]);prv.style.setProperty("--k",o[3]);
+  $("ok").textContent=o[5];$("ot").textContent=o[4];$("orow").innerHTML=o[6].map(n=>`<figure><img src="../assets/img/${n}.webp" alt=""><figcaption>${{"cookie-break":"كوكيز","rice-crispy":"رايس كرسبي","aseen-bites":"بايتس","matilda":"ماتيلدا","lava":"لافا كيك","crunchy-cake":"كرانشي كيك","layers":"لايرز","deluxe":"ديلوكس","mango-truffle":"ترافل مانجو","kunafa-truffle":"ترافل كنافة","melt-dates":"ملت التمر","rocky-road":"روكي رود"}[n]}</figcaption></figure>`).join("");
+  if(o[7]&&!reduce)for(let k=0;k<40;k++){const c=document.createElement("i");c.className="conf";c.style.left=Math.random()*100+"%";c.style.background=["#C0707E","#DDB78A","#6D4937","#7887A3","#F2B25C"][k%5];prv.appendChild(c);
+   c.animate([{transform:"translateY(0) rotate(0)"},{transform:`translateY(${prv.offsetHeight+20}px) rotate(${Math.random()*720}deg)`}],{duration:1400+Math.random()*1200,delay:Math.random()*400,easing:"cubic-bezier(.3,.2,.6,1)"}).onfinish=()=>c.remove()}}
+ set(0)})();
+</script>
+</body>
+</html>
