@@ -456,6 +456,11 @@ const end=()=>{ if(sx===null) return; sx=null; const top=figs[order[0]]; top.cla
   if(Math.abs(dx)>70) next(Math.sign(dx)); else if(Math.abs(dx)<6) next(-1); else lay(); };
 deck.addEventListener("pointerup",end); deck.addEventListener("pointercancel",end);
 lay();
+// switches by itself every 2 seconds while the section is on screen; a swipe or arrow restarts the count
+let auto=null, seen=false;
+const startAuto=()=>{ clearInterval(auto); if(seen) auto=setInterval(()=>{ if(sx===null&&!document.hidden) next(-1); },2000); };
+new IntersectionObserver(es=>{ seen=es[0].isIntersecting; seen?startAuto():clearInterval(auto); },{threshold:.4}).observe(deck);
+["pointerup","keydown"].forEach(t=>deck.addEventListener(t,startAuto)); $("pNext").addEventListener("click",startAuto); $("pPrev").addEventListener("click",startAuto);
 }
 
 /* ---------- menu ---------- */
