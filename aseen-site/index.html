@@ -3,202 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aseen — حلويات بيتية من البحرين</title>
-<meta name="claude:search" content="Arabic right-to-left website for a home bakery selling cookies, cakes and chocolate sweets. Visitors browse a photo menu with prices in Bahraini dinar, filter by same-day or pre-order items, add sizes to an order tray and send the order by WhatsApp. Blush pink and maroon with a chocolate drip band.">
+<title>Aseen — Sweets</title>
+<meta name="claude:search" content="Arabic right-to-left website for a Bahraini home bakery selling cookies, cakes and chocolate sweets. Scrolling breaks a giant cookie in half with stretching chocolate, the menu shows round product photos on cocoa cards, and added items fly into a pink cake box that sends the order by WhatsApp. Blush pink, cocoa and maroon with a hand-lettered Sweets wordmark.">
 <meta name="color-scheme" content="light">
-<meta name="description" content="كوكيز، حلا وكيك بيتي من Aseen في البحرين. اختار من المنيو وأرسل طلبك على الواتساب.">
 <style>
 @font-face{font-family:"Shamel";src:url(assets/fonts/shamel-light.woff2) format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Shamel";src:url(assets/fonts/shamel-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Shamel";src:url(assets/fonts/shamel-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Montserrat";src:url(assets/fonts/montserrat-var.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Montserrat";src:url(assets/fonts/montserrat-var.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
 
+/* colours sampled from the Aseen menu */
 :root{
-  --blush:#F3E5E0; --blush-2:#EAD5CE; --milk:#FFF8F4;
-  --rose:#6B1E26; --rose-ink:#4E1219;
-  --cocoa:#8A5444; --ganache:#2B1512; --caramel:#D49A5E;
-  --ink:#3A1E1A; --muted:#7D5E57;
+  --bg:#EFE6E1; --bg-2:#E6D6D0; --ring:#E2CFC9; --milk:#FBF6F3;
+  --card:#865546; --card-2:#774A3C;
+  --maroon:#6C2425; --maroon-2:#561B1C;
+  --gold:#8C5E33; --ink:#2B2B2B; --muted:#7a625b;
   --font:"Montserrat","Shamel",system-ui,sans-serif;
-  --r-lg:44px; --r-md:22px;
 }
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;min-width:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--font);background:var(--blush);color:var(--ink);font-size:17px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 button,input,textarea{font:inherit;color:inherit}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--caramel);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 .latin{font-family:"Montserrat",sans-serif;direction:ltr;unicode-bidi:isolate}
+.script{display:block;background:var(--maroon);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.script.sweets{--m:url(assets/img/sweets-script.png);aspect-ratio:952/301}
+.script.cakes{--m:url(assets/img/cakes-script.png);aspect-ratio:933/348}
+.coll{font:500 clamp(20px,2.6vw,34px)/1 "Montserrat";letter-spacing:.04em;color:var(--ink);text-align:center;margin-top:10px}
 
-/* ---------- nav ---------- */
-.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--blush) 88%,transparent);backdrop-filter:blur(10px)}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:74px}
-.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--rose)}
-.logo b{font-family:"Montserrat";font-weight:800;font-size:28px;letter-spacing:-.04em}
-.logo span{font-size:13px;color:var(--muted)}
-.nav nav{display:flex;gap:24px;margin-inline-start:auto}
-.nav nav a{text-decoration:none;font-size:15px;color:var(--muted)}
-.nav nav a:hover{color:var(--rose)}
-.tray-btn{display:flex;align-items:center;gap:10px;border:0;background:var(--rose);color:var(--milk);padding:10px 18px 10px 12px;border-radius:999px;cursor:pointer;font-size:15px}
-.tray-btn .count{min-width:26px;height:26px;border-radius:50%;background:var(--milk);color:var(--rose);display:grid;place-items:center;font:700 13px "Montserrat"}
-.tray-btn.bump{animation:bump .35s ease}
-@keyframes bump{50%{transform:scale(1.08)}}
+/* ---------- header: logo + box only ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(18px,4vw,44px);pointer-events:none}
+.top a{pointer-events:auto;background:rgba(239,230,225,.92);border-radius:999px;padding:6px 16px;opacity:0;translate:0 -10px;transition:opacity .3s,translate .3s}
+.top.show a{opacity:1;translate:0 0}
+.top .script{width:132px}
+.pill{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--maroon);color:var(--milk);border-radius:999px;padding:12px 34px;font:500 20px "Montserrat";min-height:48px;border:0;cursor:pointer}
+.pill:hover{background:var(--maroon-2)}
 
-/* ---------- hero ---------- */
-.hero{padding:40px 0 0;position:relative}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:end}
-.hero h1{font-weight:700;font-size:clamp(44px,6.4vw,88px);line-height:1.12;color:var(--rose);letter-spacing:-.01em;padding-bottom:6px}
-.hero p{max-width:30em;margin-top:22px;font-size:19px;color:var(--muted)}
-.hero .ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:999px;padding:14px 28px;font-weight:700;font-size:16px;border:2px solid var(--rose);cursor:pointer;background:none}
-.btn.solid{background:var(--rose);color:var(--milk)}
-.btn.solid:hover{background:var(--rose-ink)}
-.btn.ghost{color:var(--rose)}
-.btn.ghost:hover{background:var(--rose);color:var(--milk)}
-.hero-copy{padding-bottom:110px}
-.hero-photo{position:relative;justify-self:center;width:min(100%,470px)}
-.hero-photo .arch{border-radius:999px 999px 0 0;overflow:hidden;aspect-ratio:.82;background:var(--cocoa)}
-.hero-photo .arch img{width:100%;height:100%;object-fit:cover;object-position:40% 50%}
-.stamp{position:absolute;width:118px;height:118px;border-radius:50%;background:var(--rose);color:var(--milk);display:grid;place-items:center;text-align:center;line-height:1.25;font-size:15px;box-shadow:0 0 0 8px var(--blush);transform:rotate(-8deg)}
-.stamp b{display:block;font-size:24px}
-.hero-photo .stamp{top:26%;inset-inline-end:-40px}
+/* ---------- 1. the break ---------- */
+.break{height:260vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(70% 60% at 50% 52%,#F7EFEB 0%,var(--bg) 70%)}
+.pin::before,.pin::after{content:"";position:absolute;top:0;bottom:0;width:14vw;background:linear-gradient(90deg,rgba(214,190,182,.35),transparent);pointer-events:none}
+.pin::before{left:0}.pin::after{right:0;transform:scaleX(-1)}
+#cookie{width:min(84vw,calc(54vh * 1.27));height:auto;overflow:visible;cursor:pointer;position:relative;z-index:2;margin-top:12vh}
+.hero-mark{position:absolute;top:7vh;left:50%;translate:-50% 0;width:min(62vw,400px);z-index:3;text-align:center;transition:opacity .2s}
+.scroll-cue{position:absolute;bottom:5vh;left:50%;translate:-50% 0;width:28px;height:46px;border:2px solid var(--maroon);border-radius:20px;z-index:3}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--maroon);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{60%{transform:translateY(14px);opacity:0}}
+.reveal{position:absolute;bottom:5vh;left:0;right:0;text-align:center;z-index:3;visibility:hidden;padding-inline:20px}
+.reveal p{font-size:clamp(22px,2.6vw,32px);font-weight:700;color:var(--maroon);margin-bottom:18px}
 
-/* ---------- the drip (signature) ---------- */
-.drip{display:block;width:100%;height:120px;color:var(--ganache);margin-top:-1px}
-.drip .d{transform-box:fill-box;transform-origin:top;animation:drip 1.6s cubic-bezier(.5,0,.2,1) both}
-@keyframes drip{from{transform:scaleY(.08)}}
-.ganache{background:var(--ganache);color:#F2DCD3;margin-top:-2px}
-
-/* ---------- how ---------- */
-.how{padding:30px 0 110px}
-.how h2,.menu h2,.kitchen h2{font-size:clamp(32px,4vw,52px);line-height:1.2;font-weight:700}
-.how h2{color:var(--milk);max-width:16ch}
-.ready-pair{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
-.ready{display:flex;gap:22px;align-items:flex-start;padding:28px;border-radius:var(--r-md);background:#3A1D18}
-.ready .stamp{position:static;flex:none;width:92px;height:92px;font-size:13px;box-shadow:none;transform:none}
-.ready .stamp b{font-size:19px}
-.ready.later .stamp{background:var(--caramel);color:var(--ganache)}
-.ready h3{font-size:21px;color:var(--milk);margin-bottom:6px}
-.ready p{color:#D6BBB2;font-size:16px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:64px;list-style:none;padding:0;counter-reset:s}
-.steps li{counter-increment:s;border-top:1px solid #5B342C;padding-top:18px;color:#D6BBB2;font-size:16px}
-.steps li::before{content:counter(s);display:block;font:800 42px/1 "Montserrat";color:var(--caramel);margin-bottom:12px}
-.steps strong{display:block;color:var(--milk);font-size:19px;margin-bottom:2px}
-
-/* ---------- menu ---------- */
-.menu{padding:110px 0 120px}
-.menu-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.menu h2{color:var(--rose)}
-.menu-head p{color:var(--muted);max-width:30em}
-.filters{display:flex;gap:28px;flex-wrap:wrap;margin:36px 0 60px;padding-bottom:22px;border-bottom:1px solid var(--blush-2)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid #D9BDB4;background:none;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:15px;color:var(--ink)}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--milk)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:86px 30px}
-.card{position:relative;background:var(--cocoa);color:var(--milk);border-radius:var(--r-lg);padding:118px 26px 26px;text-align:center;display:flex;flex-direction:column}
-.card .ph{position:absolute;top:-70px;left:50%;translate:-50% 0;width:168px;height:168px;border-radius:50%;padding:9px;background:var(--blush-2)}
+/* ---------- 2. menu ---------- */
+.menu{padding:80px 0 80px}
+.section-head{width:min(420px,72vw);margin:0 auto}
+.filter{display:flex;gap:14px;justify-content:center;margin:34px 0 0;flex-wrap:wrap}
+.fbtn{display:flex;align-items:center;gap:10px;border:2px solid transparent;background:var(--milk);border-radius:999px;padding:5px 18px 5px 5px;cursor:pointer;font-size:15px;min-height:48px}
+.fbtn .dot{width:38px;height:38px;border-radius:50%;background:var(--maroon);color:var(--milk);display:grid;place-items:center;font-size:11px;line-height:1.05;text-align:center}
+.fbtn[aria-pressed=true]{border-color:var(--maroon);background:#fff}
+.group{margin-top:70px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:120px 34px;margin-top:130px}
+.card{position:relative;background:var(--card);color:var(--milk);border-radius:46px;padding:116px 24px 26px;text-align:center}
+.card .ph{position:absolute;top:-96px;left:50%;translate:-50% 0;width:196px;height:196px;border-radius:50%;padding:12px;background:var(--ring)}
 .card .ph img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.card .stamp{width:72px;height:72px;font-size:12.5px;top:-74px;inset-inline-start:calc(50% + 34px);box-shadow:0 0 0 5px var(--blush);transform:rotate(6deg)}
-.card .stamp b{font-size:17px}
-.card .stamp.later{background:var(--rose-ink);font-size:11.5px;line-height:1.15}
-.card .stamp.later b{font-size:15px}
-.card h3{font-size:21px;line-height:1.4}
-.card .desc{font-size:14.5px;color:#EBCFC5;margin-top:4px}
-.sizes{list-style:none;padding:0;margin-top:18px;display:grid;gap:8px}
-.size{display:flex;align-items:center;gap:10px;width:100%;border:0;background:#7A4738;border-radius:14px;padding:9px 10px 9px 14px;cursor:pointer;text-align:start;color:var(--milk);font-size:15px}
-.size:hover{background:#6C3D30}
-.size .lbl{flex:1}
-.size .price{font:700 15px "Montserrat";color:#FFE3C8}
-.size .add{width:30px;height:30px;border-radius:50%;background:var(--milk);color:var(--cocoa);display:grid;place-items:center;font:700 19px/1 "Montserrat";flex:none;transition:transform .2s}
-.size.added .add{background:var(--caramel);color:var(--ganache);transform:rotate(360deg)}
-.addon{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:14px;color:#EBCFC5;cursor:pointer}
-.addon input{accent-color:var(--caramel);width:17px;height:17px}
-.card.feature{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:30px;text-align:start;padding:34px;background:var(--rose)}
-.card.feature .ph{position:relative;top:auto;left:auto;translate:none;width:100%;height:auto;aspect-ratio:1;margin-top:-80px;background:var(--blush)}
-.card.feature .stamp{top:-74px;inset-inline-start:auto;inset-inline-end:-14px}
-.card.feature h3{font-size:30px;margin-top:6px}
-.card.feature .body{align-self:center}
-.card.feature .kicker{font-size:15px;color:#F0B9A9}
-.card.feature .size{background:#58171E}
-.card.feature .size:hover{background:#4A1218}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+.badge{position:absolute;top:-104px;width:86px;height:86px;border-radius:50%;background:var(--maroon);color:var(--milk);display:grid;place-items:center;text-align:center;font-size:17px;line-height:1.2;z-index:2}
+.card:nth-child(odd) .badge{inset-inline-start:calc(50% + 52px)}
+.card:nth-child(even) .badge{inset-inline-end:calc(50% + 52px)}
+.card h3{font-size:22px;line-height:1.4;font-weight:700}
+.card .desc{font-size:14.5px;color:#EBD3CA;margin-top:2px}
+.opts{list-style:none;padding:0;margin-top:14px;display:grid;gap:6px}
+.opt{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:14px;padding:6px 10px;cursor:pointer;color:var(--milk);font-size:16.5px;transition:background .15s}
+.opt:hover{background:var(--card-2)}
+.opt .l{flex:1;text-align:start}
+.opt .p{font:700 16px "Montserrat"}
+.opt .plus{width:30px;height:30px;border-radius:50%;background:var(--milk);color:var(--card);display:grid;place-items:center;font:700 18px/1 "Montserrat";flex:none}
+.addon{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-size:14.5px;color:#EBD3CA;cursor:pointer}
+.addon input{accent-color:var(--maroon);width:18px;height:18px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted)}
 
-/* ---------- kitchen strip ---------- */
-.kitchen{background:var(--milk);padding:100px 0 110px;overflow:hidden}
-.kitchen h2{color:var(--rose)}
-.kitchen .wrap>p{color:var(--muted);margin-top:8px}
-.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px max(20px,calc((100vw - 1180px)/2)) 10px;scrollbar-width:thin}
-.strip figure{flex:none;width:min(330px,78vw);scroll-snap-align:start}
-.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:28px}
-.strip figure:nth-child(even) img{border-radius:999px 999px 28px 28px}
-.strip figcaption{margin-top:14px;font-weight:700;color:var(--rose)}
-.strip figcaption span{display:block;font-weight:400;font-size:14.5px;color:var(--muted)}
+/* ---------- 3. kitchen ---------- */
+.kitchen{background:var(--maroon);padding:90px 0 100px;overflow:hidden}
+.pins{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100vw - 1180px)/2)) 34px;scrollbar-width:none}
+.pins::-webkit-scrollbar{display:none}
+.pins figure{flex:none;width:min(300px,72vw);scroll-snap-align:center;background:var(--milk);padding:12px 12px 16px;border-radius:6px;rotate:var(--r);transition:rotate .3s}
+.pins figure:hover{rotate:0deg}
+.pins img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px}
+.pins figcaption{margin-top:10px;font-weight:700;font-size:17px;color:var(--maroon)}
+.pin-nav{display:flex;gap:10px;justify-content:center}
+.pin-nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--milk);background:none;color:var(--milk);cursor:pointer;font:700 20px "Montserrat"}
+.pin-nav button:hover{background:var(--milk);color:var(--maroon)}
 
-/* ---------- footer ---------- */
-footer{background:var(--rose);color:#F6D9D2;padding:80px 0 40px}
-footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
-footer .big{font:800 clamp(56px,9vw,120px)/.9 "Montserrat";letter-spacing:-.05em;color:var(--milk)}
-footer h4{color:var(--milk);font-size:17px;margin-bottom:10px}
-footer a{text-decoration:none}
-footer a:hover{text-decoration:underline}
-footer .small{grid-column:1/-1;border-top:1px solid #8E3B43;padding-top:22px;font-size:14px;color:#D9A9A2}
+/* ---------- 4. footer, as on the printed menu ---------- */
+footer{padding:80px 0 150px;text-align:center}
+footer .row{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-top:44px;direction:ltr;text-align:left;flex-wrap:wrap}
+footer .row div:last-child{text-align:right}
+footer small{display:block;font:500 17px "Montserrat";color:var(--ink)}
+footer .row a{font:600 clamp(20px,2.4vw,28px) "Montserrat";color:var(--gold);text-decoration:none}
+footer .row a:hover{text-decoration:underline}
 
-/* ---------- tray ---------- */
-.scrim{position:fixed;inset:0;background:rgba(43,21,18,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
-.tray{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:var(--milk);z-index:50;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .38s cubic-bezier(.3,.7,.2,1);box-shadow:0 0 60px rgba(43,21,18,.25)}
-[dir=rtl] .tray{inset-inline-end:auto;left:0}
+/* ---------- the box ---------- */
+.box{position:fixed;bottom:18px;left:18px;z-index:35;border:0;background:none;cursor:pointer;width:96px;height:96px;padding:0}
+.box svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 12px 18px rgba(108,36,37,.28))}
+.box .lid{transform-box:fill-box;transform-origin:0% 100%;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.box.gulp .lid{transform:rotate(-28deg)}
+.box .n{position:absolute;top:-4px;right:-4px;min-width:30px;height:30px;border-radius:15px;background:var(--maroon);color:var(--milk);font:800 14px/30px "Montserrat";text-align:center;padding-inline:6px;box-shadow:0 0 0 3px var(--bg)}
+.flyer{position:fixed;z-index:60;width:80px;height:80px;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 0 0 6px var(--ring)}
+
+/* ---------- drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(43,20,18,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.tray{position:fixed;top:0;bottom:0;left:0;width:min(440px,100%);background:var(--milk);z-index:50;display:flex;flex-direction:column;transform:translateX(-102%);transition:transform .4s cubic-bezier(.3,.7,.2,1)}
 body.open .tray{transform:none}
 body.open .scrim{opacity:1;pointer-events:auto}
-.tray header{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:1px solid var(--blush-2)}
-.tray header h2{font-size:22px;color:var(--rose)}
-.x{border:0;background:var(--blush);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:20px}
-.tray .items{flex:1;overflow-y:auto;padding:10px 24px}
-.line{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--blush-2)}
-.line img{width:56px;height:56px;border-radius:50%;object-fit:cover}
-.line .n{font-weight:700;font-size:15.5px;line-height:1.4}
+.tray header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:var(--maroon);color:var(--milk)}
+.tray header h2{font-size:21px}
+.x{border:0;background:rgba(255,255,255,.15);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:22px;color:var(--milk)}
+.items{flex:1;overflow-y:auto;padding:8px 24px}
+.line{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--bg-2)}
+.line img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.line .nm{font-weight:700;font-size:15.5px;line-height:1.4}
 .line .s{font-size:13.5px;color:var(--muted)}
-.qty{display:flex;align-items:center;gap:6px}
-.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid #D9BDB4;background:none;cursor:pointer;font:700 16px/1 "Montserrat"}
-.qty span{min-width:20px;text-align:center;font:700 15px "Montserrat"}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid #d9c2ba;background:none;cursor:pointer;font:700 16px/1 "Montserrat"}
+.qty span{min-width:22px;text-align:center;font:700 15px "Montserrat"}
 .tray-empty{padding:60px 10px;text-align:center;color:var(--muted)}
-.tray-empty .btn{margin-top:18px}
-.tray form{padding:18px 24px 24px;border-top:1px solid var(--blush-2);display:grid;gap:10px}
+.tray form{padding:16px 24px 22px;border-top:1px solid var(--bg-2);display:grid;gap:10px}
 .tray label{font-size:13.5px;color:var(--muted)}
-.tray input,.tray textarea{width:100%;border:1.5px solid #E2CCC4;background:#fff;border-radius:12px;padding:9px 12px;font-size:15px}
+.tray input,.tray textarea{width:100%;border:1.5px solid #e2d0c9;background:#fff;border-radius:12px;padding:10px 12px;font-size:16px}
 .tray textarea{resize:vertical;min-height:54px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:18px;margin-top:4px}
-.total .latin{font-size:24px;color:var(--rose)}
-.hint{font-size:13.5px;color:var(--rose);background:#F8E3DE;border-radius:10px;padding:8px 12px}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:18px}
+.total .latin{font-size:26px;color:var(--maroon)}
+.hint{font-size:13.5px;color:var(--maroon);background:#f6e4df;border-radius:10px;padding:8px 12px}
 .hint[hidden]{display:none}
-.send{justify-content:center;width:100%}
+.send{width:100%}
 .send[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.toast{position:fixed;bottom:34px;left:50%;translate:-50% 0;background:var(--ink);color:var(--milk);padding:11px 22px;border-radius:999px;font-size:15px;z-index:60;opacity:0;transition:opacity .25s;max-width:calc(100% - 150px)}
+.toast.show{opacity:1}
 
-.toast{position:fixed;bottom:22px;left:50%;translate:-50% 0;background:var(--ganache);color:var(--milk);padding:12px 22px;border-radius:999px;font-size:15px;z-index:60;opacity:0;transition:opacity .25s,translate .25s}
-.toast.show{opacity:1;translate:-50% -6px}
-
-/* ---------- responsive ---------- */
-@media (max-width:980px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .hero .wrap{grid-template-columns:1fr;gap:20px}
-  .hero-copy{padding-bottom:20px}
-  .hero-photo{width:min(86%,420px)}
-  .hero-photo .stamp{inset-inline-end:-18px}
-  footer .wrap{grid-template-columns:1fr 1fr}
-  footer .big{grid-column:1/-1}
-}
-@media (max-width:680px){
-  body{font-size:16px}
-  .nav nav{display:none}
-  .nav .wrap{justify-content:space-between}
-  .logo span{display:none}
-  .ready-pair,.steps{grid-template-columns:1fr}
-  .grid{grid-template-columns:1fr;gap:96px}
-  .card.feature{grid-column:auto;grid-template-columns:1fr;padding:26px}
-  .card.feature .ph{width:72%;justify-self:center}
-  .drip{height:70px}
-  .filters{gap:14px}
+@media (max-width:980px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr;gap:130px}
+  .top .script{width:96px}
+  .box{width:72px;height:72px;bottom:12px;left:12px}
+  footer{padding-bottom:120px}
+  #cookie{margin-top:4vh}
+  .row2{grid-template-columns:1fr}
+  footer .row{justify-content:center;text-align:center}
+  footer .row div,footer .row div:last-child{text-align:center;width:100%}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -208,282 +161,307 @@ body.open .scrim{opacity:1;pointer-events:auto}
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="#top" aria-label="Aseen الصفحة الرئيسية"><b class="latin">Aseen</b><span>حلويات بيتية · البحرين</span></a>
-    <nav aria-label="الأقسام">
-      <a href="#how">طريقة الطلب</a>
-      <a href="#menu">المنيو</a>
-      <a href="#kitchen">من مطبخنا</a>
-      <a href="#contact">تواصل</a>
-    </nav>
-    <button class="tray-btn" id="trayBtn" aria-controls="tray" aria-expanded="false">
-      <span class="count" id="count">0</span> طلبك
-    </button>
-  </div>
+<header class="top" id="top-bar">
+  <a href="#top" aria-label="Aseen Sweets، أعلى الصفحة"><span class="script sweets"></span></a>
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <h1>تكسر الكوكيز، ويسيل الشوكلت.</h1>
-        <p>كوكيز وحلا وكيك نسويها بالبيت في البحرين، كل طلب على حدة. اختار من المنيو، وطلبك يوصلنا على الواتساب مع المجموع جاهز.</p>
-        <div class="ctas">
-          <a class="btn solid" href="#menu">شوف المنيو</a>
-          <a class="btn ghost" href="https://wa.me/966553352649" target="_blank" rel="noopener">كلّمنا واتساب</a>
-        </div>
+  <section class="break" id="break">
+    <div class="pin">
+      <div class="hero-mark" id="mark" aria-hidden="true"><span class="script sweets"></span><p class="coll">COOKIES</p></div>
+      <svg id="cookie" viewBox="-380 -300 760 600" role="img" aria-label="كوكيز كبيرة تنكسر نصين والشوكلت يتمدد بينهم">
+        <defs>
+          <radialGradient id="doughG" cx="45%" cy="40%" r="65%">
+            <stop offset="0" stop-color="#E9B46E"/><stop offset=".65" stop-color="#CF8F4B"/><stop offset="1" stop-color="#9A5A28"/>
+          </radialGradient>
+          <filter id="bake" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="5" seed="7" result="n"/>
+            <feDiffuseLighting in="n" surfaceScale="5" lighting-color="#fff2dc" result="l"><feDistantLight azimuth="235" elevation="52"/></feDiffuseLighting>
+            <feComposite in="l" in2="SourceGraphic" operator="in" result="lit"/>
+            <feBlend in="SourceGraphic" in2="lit" mode="multiply"/>
+          </filter>
+          <filter id="gooF" filterUnits="userSpaceOnUse" x="-380" y="-300" width="760" height="620">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/>
+            <feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -10" result="g"/>
+            <feGaussianBlur in="g" stdDeviation="3" result="gb"/>
+            <feSpecularLighting in="gb" surfaceScale="4" specularConstant=".9" specularExponent="22" lighting-color="#f3c9a8" result="sp"><fePointLight x="-120" y="-260" z="220"/></feSpecularLighting>
+            <feComposite in="sp" in2="g" operator="in" result="spi"/>
+            <feComposite in="spi" in2="g" operator="arithmetic" k1="0" k2=".55" k3="1" k4="0"/>
+          </filter>
+          <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+          <radialGradient id="chunkG" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#7a4430"/><stop offset="1" stop-color="#2c140d"/></radialGradient>
+          <linearGradient id="goo" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a4c30"/><stop offset="1" stop-color="#4f2617"/></linearGradient>
+          <g id="dough">
+            <path d="M0-232C70-236 140-205 190-150 236-100 250-30 238 40 226 110 186 170 126 208 66 244-10 250-78 230-150 210-212 160-236 92-258 26-250-52-214-118-176-186-96-228 0-232Z" fill="url(#doughG)" filter="url(#bake)"/>
+            <g fill="url(#chunkG)">
+              <path d="M-120-120l38-10 14 30-22 28-34-8z"/><path d="M60-170l30 6 6 30-30 14-18-24z"/>
+              <path d="M120-40l40 4 8 36-34 18-26-24z"/><path d="M-60 20l32-14 26 22-8 34-36 4z"/>
+              <path d="M-170 40l26-8 20 24-18 26-26-12z"/><path d="M40 110l34 2 10 30-28 22-28-20z"/>
+              <path d="M-90 140l30-4 14 28-26 18-24-16z"/><path d="M160 90l22 6 0 28-24 8-12-22z"/>
+              <path d="M-20-90l22-6 14 18-12 20-24-6z"/><path d="M-200-50l20-4 8 22-18 12-16-14z"/>
+            </g>
+          </g>
+          <clipPath id="cD"><path d="M0-232C70-236 140-205 190-150 236-100 250-30 238 40 226 110 186 170 126 208 66 244-10 250-78 230-150 210-212 160-236 92-258 26-250-52-214-118-176-186-96-228 0-232Z"/></clipPath>
+          <clipPath id="cL"><polygon id="pL" points=""/></clipPath>
+          <clipPath id="cR"><polygon id="pR" points=""/></clipPath>
+        </defs>
+        <ellipse cx="0" cy="262" rx="250" ry="26" fill="#6C2425" opacity=".18" filter="url(#soft)"/>
+        
+        <g id="halfL"><g clip-path="url(#cL)"><g clip-path="url(#cD)"><use href="#dough"/><polyline id="faceL" fill="none" stroke="url(#goo)" stroke-width="34" stroke-linejoin="round"/></g></g></g>
+        <g id="halfR"><g clip-path="url(#cR)"><g clip-path="url(#cD)"><use href="#dough"/><polyline id="faceR" fill="none" stroke="url(#goo)" stroke-width="34" stroke-linejoin="round"/></g></g></g>
+        <g id="gooL" filter="url(#gooF)" fill="#5b2c1b" stroke="#5b2c1b" stroke-linecap="round"><g id="strands" fill="none"></g><g id="drips"></g><g id="edges"></g></g>
+        <g id="crumbs" fill="#C98942"></g>
+      </svg>
+      <span class="scroll-cue" id="cue" aria-hidden="true"></span>
+      <div class="reveal" id="reveal">
+        <p>طرية من جوّا، والشوكلت يسيل</p>
+        <a class="pill latin" href="#menu">Order Now</a>
       </div>
-      <div class="hero-photo">
-        <div class="arch"><img src="assets/img/cookie-break.webp" alt="كوكيز محشي شوكلت مكسور من النص والشوكلت سايل منه" width="1284" height="1172" fetchpriority="high"></div>
-        <div class="stamp" aria-hidden="true"><span><b>فوري</b>جاهز اليوم</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- chocolate drip: the page's one orchestrated moment -->
-  <svg class="drip" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
-    <rect width="1440" height="22" fill="currentColor"/>
-    <path class="d" style="animation-delay:.15s" d="M90 20 v44 a22 22 0 0 0 44 0 v-44z" fill="currentColor"/>
-    <path class="d" style="animation-delay:.45s" d="M250 20 v20 a14 14 0 0 0 28 0 v-20z" fill="currentColor"/>
-    <path class="d" style="animation-delay:.05s" d="M400 20 v74 a26 26 0 0 0 52 0 v-74z" fill="currentColor"/>
-    <path class="d" style="animation-delay:.6s"  d="M560 20 v30 a16 16 0 0 0 32 0 v-30z" fill="currentColor"/>
-    <path class="d" style="animation-delay:.3s"  d="M700 20 v52 a24 24 0 0 0 48 0 v-52z" fill="currentColor"/>
-    <path class="d" style="animation-delay:.7s"  d="M860 20 v16 a12 12 0 0 0 24 0 v-16z" fill="currentColor"/>
-    <path class="d" style="animation-delay:.2s"  d="M980 20 v66 a22 22 0 0 0 44 0 v-66z" fill="currentColor"/>
-    <path class="d" style="animation-delay:.5s"  d="M1150 20 v34 a18 18 0 0 0 36 0 v-34z" fill="currentColor"/>
-    <path class="d" style="animation-delay:.1s"  d="M1300 20 v58 a24 24 0 0 0 48 0 v-58z" fill="currentColor"/>
-    <path d="M0 20 Q45 40 90 20 M134 20 Q190 36 250 20 M278 20 Q340 38 400 20 M452 20 Q505 36 560 20 M592 20 Q645 38 700 20 M748 20 Q805 34 860 20 M884 20 Q930 36 980 20 M1024 20 Q1090 38 1150 20 M1186 20 Q1245 36 1300 20 M1348 20 Q1395 36 1440 20" fill="currentColor"/>
-  </svg>
-
-  <section class="ganache how" id="how">
-    <div class="wrap">
-      <h2>على كل صنف ختم يقول لك متى يكون جاهز.</h2>
-      <div class="ready-pair">
-        <div class="ready">
-          <div class="stamp"><span><b>فوري</b></span></div>
-          <div><h3>جاهز بنفس اليوم</h3><p>الكوكيز وأغلب الحلا والكيك. اطلب اليوم واستلم اليوم حسب الكمية المتوفرة.</p></div>
-        </div>
-        <div class="ready later">
-          <div class="stamp"><span>قبل<b>يومين</b></span></div>
-          <div><h3>يحتاج حجز مسبق</h3><p>التشيز كيك والترافل والقوالب. اطلبها قبل موعدك بيومين، وملت كيك التمر قبل بيوم.</p></div>
-        </div>
-      </div>
-      <ol class="steps">
-        <li><strong>اختار الأصناف</strong>اضغط على الحجم اللي تبيه وينضاف لطلبك.</li>
-        <li><strong>حدد الموعد</strong>اكتب اسمك وموعد الاستلام وأي ملاحظة، مثل الكتابة على الكيك.</li>
-        <li><strong>أرسل بالواتساب</strong>تنفتح لك رسالة فيها الطلب والمجموع، ونأكد معك الموعد.</li>
-      </ol>
     </div>
   </section>
 
   <section class="menu" id="menu">
     <div class="wrap">
-      <div class="menu-head">
-        <h2>المنيو</h2>
-        <p>الأسعار بالدينار البحريني. اضغط على الحجم عشان تضيفه لطلبك.</p>
+      <div class="filter" role="group" aria-label="وقت التجهيز" id="readyF">
+        <button class="fbtn" aria-pressed="false" data-r="now"><span class="dot">فوري</span>جاهز اليوم</button>
+        <button class="fbtn" aria-pressed="false" data-r="later"><span class="dot">قبل<br>يومين</span>بالحجز</button>
       </div>
-      <div class="filters">
-        <div class="chips" role="group" aria-label="النوع" id="catChips">
-          <button class="chip" aria-pressed="true" data-cat="all">الكل</button>
-          <button class="chip" aria-pressed="false" data-cat="sweets">كوكيز وحلا</button>
-          <button class="chip" aria-pressed="false" data-cat="cakes">كيك</button>
-          <button class="chip" aria-pressed="false" data-cat="cheese">تشيز كيك</button>
-        </div>
-        <div class="chips" role="group" aria-label="وقت التجهيز" id="readyChips">
-          <button class="chip" aria-pressed="true" data-ready="all">أي وقت</button>
-          <button class="chip" aria-pressed="false" data-ready="now">فوري بس</button>
-          <button class="chip" aria-pressed="false" data-ready="later">بالحجز</button>
-        </div>
-      </div>
-      <div class="grid" id="grid" aria-live="polite"></div>
+      <div id="groups"></div>
     </div>
   </section>
 
-  <section class="kitchen" id="kitchen">
-    <div class="wrap">
-      <h2>من مطبخنا</h2>
-      <p>صور من طلبات حقيقية، اسحب للجنب عشان تشوف أكثر.</p>
-    </div>
-    <div class="strip" tabindex="0" aria-label="صور الحلويات">
-      <figure><img loading="lazy" src="assets/img/cookie-break.webp" alt="كوكيز محشي شوكلت"><figcaption>كوكيز بإكسترا شوكلت<span>من الفرن على طول</span></figcaption></figure>
-      <figure><img loading="lazy" src="assets/img/crunchy-cake.webp" alt="قطعة كرانشي كيك مرفوعة من الصينية"><figcaption>كرانشي كيك<span>طبقة شوكلت وكورن فليكس</span></figcaption></figure>
-      <figure><img loading="lazy" src="assets/img/pecan-cheesecake.webp" alt="تشيز كيك بالبيكان والكراميل"><figcaption>تشيز كيك نيويورك<span>بكل الأنواع، هذي بالبيكان</span></figcaption></figure>
-      <figure><img loading="lazy" src="assets/img/rice-crispy.webp" alt="مربعات رايس كرسبي بالشوكلت"><figcaption>حلا رايس كرسبي<span>مقرمش ومغطى شوكلت</span></figcaption></figure>
-      <figure><img loading="lazy" src="assets/img/rocky-road.webp" alt="قطع حلا روكي رود بالبسكوت والشوكلت"><figcaption>حلا روكي رود<span>بسكوت وشوكلت حليب</span></figcaption></figure>
-    </div>
+  <section class="kitchen" id="kitchen" aria-label="من مطبخنا">
+    <div class="pins" id="pins" tabindex="0"></div>
+    <div class="pin-nav"><button id="pPrev" aria-label="السابق">→</button><button id="pNext" aria-label="التالي">←</button></div>
   </section>
 </main>
 
 <footer id="contact">
   <div class="wrap">
-    <div class="big latin">Aseen</div>
-    <div>
-      <h4>اطلب أو اسأل</h4>
-      <p><a class="latin" href="https://wa.me/966553352649" target="_blank" rel="noopener">+966 55 335 2649</a></p>
-      <p>واتساب أو اتصال</p>
+    <a class="pill latin" href="https://wa.me/966553352649" target="_blank" rel="noopener">Order Now</a>
+    <div class="row">
+      <div><small>More Information :</small><a href="https://www.instagram.com/aseen.bh" target="_blank" rel="noopener">Aseen.bh</a></div>
+      <div><small>Contact Us :</small><a href="https://wa.me/966553352649" target="_blank" rel="noopener">+966 55 335 2649</a></div>
     </div>
-    <div>
-      <h4>تابعنا</h4>
-      <p><a class="latin" href="https://www.instagram.com/aseen.bh" target="_blank" rel="noopener">@aseen.bh</a></p>
-      <p>المنيو الجديد ينزل بالستوري أول.</p>
-    </div>
-    <p class="small">حلويات بيتية، البحرين. الأسعار قابلة للتغيير، ونأكد لك المجموع بالواتساب.</p>
   </div>
 </footer>
 
+<button class="box" id="box" aria-controls="tray" aria-expanded="false" aria-label="علبتك">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M14 42h72l-6 48H20z" fill="#F0C9CB"/><path d="M14 42h72l-2 10H16z" fill="#DDA3A8"/>
+    <path d="M47 42h6v48h-6z" fill="#6C2425"/>
+    <g class="lid"><path d="M8 30h84v14H8z" fill="#F6D8D9"/><path d="M47 30h6v14h-6z" fill="#6C2425"/>
+      <path d="M50 30c-10-14-22-10-18-2 3 5 12 3 18 2zm0 0c10-14 22-10 18-2-3 5-12 3-18 2z" fill="#6C2425"/></g>
+  </svg>
+  <span class="n" id="count">0</span>
+</button>
+
 <div class="scrim" id="scrim"></div>
-<aside class="tray" id="tray" aria-label="طلبك" aria-hidden="true">
-  <header><h2>طلبك</h2><button class="x" id="closeTray" aria-label="إغلاق">×</button></header>
+<aside class="tray" id="tray" aria-label="علبتك" aria-hidden="true">
+  <header><h2>علبتك</h2><button class="x" id="closeTray" aria-label="إغلاق">×</button></header>
   <div class="items" id="items"></div>
   <form id="orderForm" novalidate>
     <div class="row2">
-      <div><label for="fName">الاسم</label><input id="fName" autocomplete="name" required></div>
-      <div><label for="fDate">موعد الاستلام</label><input id="fDate" type="date" required></div>
+      <div><label for="fName">الاسم</label><input id="fName" autocomplete="name"></div>
+      <div><label for="fDate">موعد الاستلام</label><input id="fDate" type="date"></div>
     </div>
     <p class="hint" id="leadHint" hidden></p>
-    <div><label for="fNote">ملاحظات (كتابة على الكيك، نوع التشيز كيك…)</label><textarea id="fNote"></textarea></div>
+    <div><label for="fNote">ملاحظات</label><textarea id="fNote" placeholder="كتابة على الكيك، نوع التشيز كيك…"></textarea></div>
     <div class="total"><span>المجموع</span><span class="latin" id="total">0 BD</span></div>
-    <a class="btn solid send" id="send" href="https://wa.me/966553352649" target="_blank" rel="noopener">أرسل الطلب بالواتساب</a>
+    <a class="pill send" id="send" href="https://wa.me/966553352649" target="_blank" rel="noopener">أرسل الطلب بالواتساب</a>
   </form>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const WA = "966553352649";
-const IMG = "assets/img/";
-const MENU = [
-  {id:"scoop", name:"سكوب كوكيز مع إكسترا شوكلت", desc:"كوكيز طري بالصينية، تغرف منه بالملعقة", cat:"sweets", ready:"now", img:"scoop-cookies-t", feature:true,
-   sizes:[["وسط · 8 أشخاص",8],["كبير · 16 شخص",14.5]]},
-  {id:"crunchycake", name:"كرانشي كيك", cat:"cakes", ready:"now", img:"crunchy-cake", sizes:[["وسط · 5 أشخاص",8],["كبير · 8 أشخاص",14.5]]},
-  {id:"rockycake", name:"روكي كيك", cat:"cakes", ready:"now", img:"rocky-cake", sizes:[["وسط · 5 أشخاص",8],["كبير · 8 أشخاص",14.5]]},
-  {id:"lava", name:"لافا كيك", desc:"بالكندر أو بدون", cat:"cakes", ready:"now", img:"lava", sizes:[["وسط · 5 أشخاص",7],["كبير · 8 أشخاص",13]], addon:["كتابة على الكيك",1]},
-  {id:"layers", name:"حلا الطبقات", desc:"بسكوت مع صوص كريمة كراميل وشوكلت بلجيكي", cat:"sweets", ready:"now", img:"layers", sizes:[["كبير · 8 أشخاص",12]]},
-  {id:"ricecrispy", name:"حلا رايس كرسبي", cat:"sweets", ready:"now", img:"rice-crispy", sizes:[["صغير",3],["كبير",6.5]]},
-  {id:"crunchy", name:"حلا كرانشي", cat:"sweets", ready:"now", img:"crunchy-t", sizes:[["صغير",3],["كبير",6]]},
-  {id:"rockyroad", name:"حلا روكي رود", cat:"sweets", ready:"now", img:"rocky-road", sizes:[["صغير",2.9],["كبير",6.9]]},
-  {id:"deluxe", name:"حلا ديلوكس", cat:"sweets", ready:"now", img:"deluxe", sizes:[["صغير",4],["كبير",7.5]]},
-  {id:"mix", name:"مكس اسين", cat:"sweets", ready:"now", img:"aseen-mix", sizes:[["صغير",6.5],["كبير",12]]},
-  {id:"winter", name:"كيك اسين الشتوي", desc:"بالكندر أو المارشميلو", cat:"cakes", ready:"now", img:"winter-cake", sizes:[["كبير",8]]},
-  {id:"bites", name:"حلا اسين", cat:"sweets", ready:"2", img:"aseen-bites", sizes:[["40 قطعة",7.8]]},
-  {id:"molds", name:"قوالب شوكلت", desc:"متوفر ترتيب بالصواني", cat:"sweets", ready:"2", img:"choco-molds", sizes:[["الكيلو",18]]},
-  {id:"matilda", name:"ماتيلدا كرانشي كيك", cat:"cakes", ready:"2", img:"matilda", sizes:[["صغير",14],["كبير",20]]},
-  {id:"melt", name:"ملت كيك بالتمر", cat:"cakes", ready:"1", img:"melt-dates", sizes:[["كبير",6]]},
-  {id:"mango", name:"ترافل كيك بالمانجو", cat:"cakes", ready:"2", img:"mango-truffle", sizes:[["وسط",9],["كبير",18]], addon:["إضافة فواكه",2]},
-  {id:"kunafa", name:"ترافل كيك بالكنافة والفستق", cat:"cakes", ready:"2", img:"kunafa-truffle", sizes:[["وسط",8],["كبير",16]], addon:["إضافة فواكه",2]},
-  {id:"cheese", name:"تشيز كيك نيويورك", desc:"بكل الأنواع، اكتب النوع بالملاحظات", cat:"cheese", ready:"2", img:"cheesecake-ny", sizes:[["1 كيلو",15],["2 كيلو",22]]},
+{
+const WA="966553352649", IMG="assets/img/";
+const MENU=[
+ {id:"scoop",g:"sweets",name:"سكوب كوكيز مع إكسترا شوكلت",ready:"now",img:"scoop-cookies-t",sizes:[["وسط · 8 أشخاص",8],["كبير · 16 شخص",14.5]]},
+ {id:"layers",g:"sweets",name:"حلا الطبقات",desc:"بسكوت، كريمة كراميل وشوكلت بلجيكي",ready:"now",img:"layers",sizes:[["كبير · 8 أشخاص",12]]},
+ {id:"ricecrispy",g:"sweets",name:"حلا رايس كرسبي",ready:"now",img:"rice-crispy",sizes:[["صغير",3],["كبير",6.5]]},
+ {id:"crunchy",g:"sweets",name:"حلا كرانشي",ready:"now",img:"crunchy-t",sizes:[["صغير",3],["كبير",6]]},
+ {id:"rockyroad",g:"sweets",name:"حلا روكي رود",ready:"now",img:"rocky-road",sizes:[["صغير",2.9],["كبير",6.9]]},
+ {id:"deluxe",g:"sweets",name:"حلا ديلوكس",ready:"now",img:"deluxe",sizes:[["صغير",4],["كبير",7.5]]},
+ {id:"mix",g:"sweets",name:"مكس اسين",ready:"now",img:"aseen-mix",sizes:[["صغير",6.5],["كبير",12]]},
+ {id:"bites",g:"sweets",name:"حلا اسين",ready:"2",img:"aseen-bites",sizes:[["40 قطعة",7.8]]},
+ {id:"molds",g:"sweets",name:"قوالب شوكلت",desc:"متوفر ترتيب بالصواني",ready:"2",img:"choco-molds",sizes:[["الكيلو",18]]},
+ {id:"crunchycake",g:"cakes",name:"كرانشي كيك",ready:"now",img:"crunchy-cake",sizes:[["وسط · 5 أشخاص",8],["كبير · 8 أشخاص",14.5]]},
+ {id:"rockycake",g:"cakes",name:"روكي كيك",ready:"now",img:"rocky-cake",sizes:[["وسط · 5 أشخاص",8],["كبير · 8 أشخاص",14.5]]},
+ {id:"lava",g:"cakes",name:"لافا كيك",desc:"بالكندر أو بدون",ready:"now",img:"lava",sizes:[["وسط · 5 أشخاص",7],["كبير · 8 أشخاص",13]],addon:["كتابة على الكيك",1]},
+ {id:"winter",g:"cakes",name:"كيك اسين الشتوي",desc:"بالكندر أو المارشميلو",ready:"now",img:"winter-cake",sizes:[["كبير",8]]},
+ {id:"melt",g:"cakes",name:"ملت كيك بالتمر",ready:"1",img:"melt-dates",sizes:[["كبير",6]]},
+ {id:"matilda",g:"cakes",name:"ماتيلدا كرانشي كيك",ready:"2",img:"matilda",sizes:[["صغير",14],["كبير",20]]},
+ {id:"mango",g:"cakes",name:"ترافل كيك بالمانجو",ready:"2",img:"mango-truffle",sizes:[["وسط",9],["كبير",18]],addon:["إضافة فواكه",2]},
+ {id:"kunafa",g:"cakes",name:"ترافل كيك بالكنافة والفستق",ready:"2",img:"kunafa-truffle",sizes:[["وسط",8],["كبير",16]],addon:["إضافة فواكه",2]},
+ {id:"cheese",g:"cakes",name:"تشيز كيك نيويورك",desc:"بكل الأنواع",ready:"2",img:"cheesecake-ny",sizes:[["1 كيلو",15],["2 كيلو",22]]},
 ];
-const byId = Object.fromEntries(MENU.map(m=>[m.id,m]));
-const fmt = n => (Math.round(n*100)/100).toString().replace(/\.0+$/,"")+" BD";
-const stampHTML = r => r==="now" ? `<div class="stamp" aria-label="جاهز فوري"><span><b>فوري</b></span></div>`
-  : `<div class="stamp later" aria-label="يحتاج طلب قبل ${r==="1"?"يوم":"يومين"}"><span>قبل<b>${r==="1"?"يوم":"يومين"}</b></span></div>`;
+const PINS=[["cookie-break","كوكيز بإكسترا شوكلت"],["crunchy-cake","كرانشي كيك"],["pecan-cheesecake","تشيز كيك بالبيكان"],["rice-crispy","حلا رايس كرسبي"],["rocky-road","حلا روكي رود"]];
+const byId=Object.fromEntries(MENU.map(m=>[m.id,m]));
+const fmt=n=>(Math.round(n*100)/100)+" BD";
+const $=id=>document.getElementById(id);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NS="http://www.w3.org/2000/svg";
 
-/* ---------- state ---------- */
-let filt = {cat:"all", ready:"all"};
-let cart = [];
-try { cart = JSON.parse(localStorage.getItem("aseen-cart")||"[]").filter(l=>byId[l.id]); } catch(e){}
-const save = () => { try{ localStorage.setItem("aseen-cart", JSON.stringify(cart)); }catch(e){} };
+/* ---------- the cookie break ---------- */
+const crack=[[0,-262],[16,-205],[-12,-160],[20,-112],[-8,-64],[22,-18],[-10,30],[18,78],[-14,126],[12,174],[-6,214],[6,262]];
+const strands=[], drips=[], crumbs=[];
+const crackX=y=>{for(let i=1;i<crack.length;i++){const[a,b]=crack[i-1],[c,d]=crack[i];if(y<=d)return a+(c-a)*(y-b)/(d-b)}return 0};
+const pts=crack.map(([x,y])=>`${x},${y}`).join(" ");
+$("pL").setAttribute("points",`-400,-300 ${pts} -400,300`);
+$("pR").setAttribute("points",`400,-300 ${pts} 400,300`);
+$("faceL").setAttribute("points",pts); $("faceR").setAttribute("points",pts);
+for(let i=0;i<9;i++){
+  const p=document.createElementNS(NS,"path"); $("strands").appendChild(p);
+  const d=document.createElementNS(NS,"circle"); d.setAttribute("stroke","none"); $("drips").appendChild(d); drips.push(d);
+  strands.push({p,y:-176+i*44+(i%2?7:-4),w:i===4?30:18+(i*7)%12,snap:i===4?1.6:.42+((i*37)%45)/100,side:i%2?1:-1});
+}
+const edges=[];
+for(let i=0;i<18;i++){
+  const c=document.createElementNS(NS,"circle"); c.setAttribute("stroke","none"); $("edges").appendChild(c);
+  edges.push({c,y:-200+i*24,r:13+(i*5)%9,side:i%2?1:-1});
+}
+for(let i=0;i<26;i++){
+  const c=document.createElementNS(NS,"circle"); c.setAttribute("r",3+(i*13)%7); $("crumbs").appendChild(c);
+  crumbs.push({c,y:-200+(i*53)%400,dx:(i%2?1:-1)*(40+(i*31)%160),dy:60+(i*47)%180});
+}
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+let lastP=-1;
+function drawCookie(p){
+  if(p===lastP) return; lastP=p;
+  const e=ease(p), g=e*230, rot=0;
+  $("halfL").setAttribute("transform",`translate(${-g/2} ${e*14}) rotate(${-rot} -200 240)`);
+  $("halfR").setAttribute("transform",`translate(${g/2} ${e*14}) rotate(${rot} 200 240)`);
+  strands.forEach((s,i)=>{
+    const x=crackX(s.y), lx=x-g/2, rx=x+g/2, k=Math.min(1,e/s.snap), broken=e>s.snap;
+    const sag=g*(.22+(i%3)*.08);
+    const yy=s.y+e*14; s.p.setAttribute("d",`M${lx} ${yy}C${lx+g*.3} ${yy+sag},${rx-g*.3} ${yy+sag},${rx} ${yy}`);
+    s.p.setAttribute("stroke-width",g<1?0:broken?0:Math.max(3,s.w*(1-.82*k*k)));
+    const t=broken?Math.min(1,(e-s.snap)*3):0, ex=s.side<0?lx+10:rx-10;
+    drips[i].setAttribute("cx",ex); drips[i].setAttribute("cy",s.y+e*14+8+t*46); drips[i].setAttribute("r",broken?s.w*.55*(1-t*.3):0);
+  });
+  edges.forEach(d=>{
+    const x=crackX(d.y)+d.side*(g/2-4); d.c.setAttribute("cx",x); d.c.setAttribute("cy",d.y+e*14); d.c.setAttribute("r",g<4?0:d.r*Math.min(1,g/40));
+  });
+  crumbs.forEach(c=>{
+    const k=Math.max(0,e-.15)/.85;
+    c.c.setAttribute("cx",crackX(c.y)+c.dx*k*1.6); c.c.setAttribute("cy",c.y+c.dy*k*k*1.4);
+    c.c.style.opacity=k>0&&k<.98?1:0;
+  });
+  $("cue").style.opacity=Math.max(0,1-p*5);
+  const t=Math.min(1,Math.max(0,(p-.55)*3)), rv=$("reveal");
+  rv.style.opacity=t; rv.style.transform=`translateY(${(1-t)*20}px)`; rv.style.visibility=t>0?"visible":"hidden";
+}
+const brk=$("break");
+function onScroll(){
+  const r=brk.getBoundingClientRect(), span=brk.offsetHeight-innerHeight;
+  drawCookie(reduce?1:Math.min(1,Math.max(0,-r.top/span)));
+  $("top-bar").classList.toggle("show",r.bottom<innerHeight*.5);
+}
+addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});
+addEventListener("resize",onScroll);
+$("cookie").addEventListener("click",()=>scrollTo({top:brk.offsetTop+brk.offsetHeight-innerHeight,behavior:reduce?"auto":"smooth"}));
+onScroll();
+
+/* ---------- kitchen photos ---------- */
+$("pins").innerHTML=PINS.map(([f,c],i)=>`<figure style="--r:${[-4,3,-2,5,-3][i]}deg"><img loading="lazy" src="${IMG+f}.webp" alt="${c}"><figcaption>${c}</figcaption></figure>`).join("");
+const pins=$("pins"), step=()=>pins.querySelector("figure").offsetWidth+28;
+$("pNext").onclick=()=>pins.scrollBy({left:-step(),behavior:"smooth"});
+$("pPrev").onclick=()=>pins.scrollBy({left:step(),behavior:"smooth"});
+pins.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")$("pNext").click();if(e.key==="ArrowRight")$("pPrev").click();});
 
 /* ---------- menu ---------- */
-const grid = document.getElementById("grid");
+let ready="all";
+const badge=r=>r==="now"?`<span class="badge">فوري</span>`:`<span class="badge">قبل<br>${r==="1"?"بيوم":"بيومين"}</span>`;
 function renderMenu(){
-  const list = MENU.filter(m => (filt.cat==="all"||m.cat===filt.cat) && (filt.ready==="all" || (filt.ready==="now") === (m.ready==="now")));
-  grid.innerHTML = list.length ? list.map(m => {
-    const feat = m.feature && filt.cat!=="cakes";
-    const sizes = m.sizes.map(([l,p],i)=>`<li><button class="size" data-id="${m.id}" data-i="${i}"><span class="lbl">${l}</span><span class="price">${fmt(p)}</span><span class="add" aria-hidden="true">+</span><span class="sr" hidden>أضف</span></button></li>`).join("");
-    const addon = m.addon ? `<label class="addon"><input type="checkbox" data-addon="${m.id}"> ${m.addon[0]} <span class="latin">+${fmt(m.addon[1])}</span></label>` : "";
-    const ph = `<div class="ph"><img loading="lazy" src="${IMG+m.img}.webp" alt="${m.name}"></div>`;
-    return feat
-      ? `<article class="card feature">${ph}${stampHTML(m.ready)}<div class="body"><p class="kicker">الأكثر طلباً عندنا</p><h3>${m.name}</h3><p class="desc">${m.desc||""}</p><ul class="sizes">${sizes}</ul>${addon}</div></article>`
-      : `<article class="card">${ph}${stampHTML(m.ready)}<h3>${m.name}</h3>${m.desc?`<p class="desc">${m.desc}</p>`:""}<ul class="sizes">${sizes}</ul>${addon}</article>`;
-  }).join("") : `<p class="empty">ما فيه أصناف بهذا الاختيار حالياً.</p>`;
+  const html=[["sweets","SWEETS COLLECTION"],["cakes","CAKES COLLECTION"]].map(([g,label])=>{
+    const list=MENU.filter(m=>m.g===g&&(ready==="all"||(ready==="now")===(m.ready==="now")));
+    if(!list.length) return "";
+    return `<div class="group"><div class="section-head" role="heading" aria-level="2" aria-label="${label}"><span class="script ${g}"></span><p class="coll" aria-hidden="true">COLLECTION</p></div>
+      <div class="grid">${list.map(m=>`<article class="card">
+        <div class="ph"><img loading="lazy" src="${IMG+m.img}.webp" alt="${m.name}"></div>${badge(m.ready)}
+        <h3>${m.name}</h3>${m.desc?`<p class="desc">${m.desc}</p>`:""}
+        <ul class="opts">${m.sizes.map(([l,p],i)=>`<li><button class="opt" data-id="${m.id}" data-i="${i}" aria-label="أضف ${m.name}، ${l}، ${fmt(p)}"><span class="l">${l}</span><span class="p latin">${fmt(p)}</span><span class="plus" aria-hidden="true">+</span></button></li>`).join("")}</ul>
+        ${m.addon?`<label class="addon"><input type="checkbox" data-addon="${m.id}"> ${m.addon[0]} <span class="latin">+${fmt(m.addon[1])}</span></label>`:""}
+      </article>`).join("")}</div></div>`;
+  }).join("");
+  $("groups").innerHTML=html||`<p class="empty">ما فيه أصناف بهذا الاختيار.</p>`;
 }
-function bindChips(id,key,attr){
-  document.getElementById(id).addEventListener("click",e=>{
-    const b=e.target.closest(".chip"); if(!b) return;
-    filt[key]=b.dataset[attr];
-    b.parentElement.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));
-    renderMenu();
-  });
-}
-bindChips("catChips","cat","cat"); bindChips("readyChips","ready","ready");
-
-grid.addEventListener("click",e=>{
-  const b=e.target.closest(".size"); if(!b) return;
-  const m=byId[b.dataset.id], i=+b.dataset.i;
-  const ad=grid.querySelector(`[data-addon="${m.id}"]`);
-  const withAddon = !!(ad && ad.checked);
-  const key=`${m.id}|${i}|${withAddon?1:0}`;
-  const line=cart.find(l=>l.key===key);
-  line ? line.q++ : cart.push({key,id:m.id,i,addon:withAddon,q:1});
-  save(); renderTray();
-  b.classList.add("added"); setTimeout(()=>b.classList.remove("added"),900);
-  const tb=document.getElementById("trayBtn"); tb.classList.remove("bump"); void tb.offsetWidth; tb.classList.add("bump");
-  toast(`انضاف: ${m.name} (${m.sizes[i][0]})`);
+$("readyF").addEventListener("click",e=>{
+  const b=e.target.closest(".fbtn"); if(!b) return;
+  const on=b.getAttribute("aria-pressed")!=="true";
+  b.parentElement.querySelectorAll(".fbtn").forEach(c=>c.setAttribute("aria-pressed",on&&c===b));
+  ready=on?b.dataset.r:"all"; renderMenu();
 });
 
-/* ---------- tray ---------- */
-const unit = l => byId[l.id].sizes[l.i][1] + (l.addon ? byId[l.id].addon[1] : 0);
-function lead(){ return cart.reduce((d,l)=>Math.max(d, byId[l.id].ready==="now"?0:+byId[l.id].ready),0); }
-function isoPlus(d){ const t=new Date(); t.setDate(t.getDate()+d); return t.toLocaleDateString("en-CA"); }
+/* ---------- box ---------- */
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("aseen-cart")||"[]").filter(l=>byId[l.id]&&byId[l.id].sizes[l.i]);}catch(e){}
+const save=()=>{try{localStorage.setItem("aseen-cart",JSON.stringify(cart));}catch(e){}};
+const unit=l=>byId[l.id].sizes[l.i][1]+(l.addon?byId[l.id].addon[1]:0);
+const box=$("box");
+$("groups").addEventListener("click",e=>{
+  const b=e.target.closest(".opt"); if(!b) return;
+  const m=byId[b.dataset.id], i=+b.dataset.i, ad=$("groups").querySelector(`[data-addon="${m.id}"]`), addon=!!(ad&&ad.checked);
+  const key=`${m.id}|${i}|${addon?1:0}`, line=cart.find(l=>l.key===key);
+  line?line.q++:cart.push({key,id:m.id,i,addon,q:1}); save();
+  toast(`انحط في علبتك: ${m.name}`);
+  box.classList.add("gulp");
+  const done=()=>{renderTray();setTimeout(()=>box.classList.remove("gulp"),200);};
+  if(reduce) return done();
+  const from=b.closest(".card").querySelector(".ph img").getBoundingClientRect(), to=box.getBoundingClientRect();
+  const f=document.createElement("img"); f.className="flyer"; f.src=IMG+m.img+".webp"; f.alt="";
+  const sx=from.left+from.width/2-40, sy=from.top+from.height/2-40;
+  f.style.left=sx+"px"; f.style.top=sy+"px"; document.body.appendChild(f);
+  const dx=to.left+8-sx, dy=to.top+12-sy;
+  f.animate([{transform:"translate(0,0) scale(1.4)"},{transform:`translate(${dx*.5}px,${dy*.5-200}px) scale(1.1) rotate(-140deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(-320deg)`}],{duration:800,easing:"cubic-bezier(.4,0,.6,1)"}).onfinish=()=>{f.remove();done();};
+});
+
+const leadDays=()=>cart.reduce((d,l)=>Math.max(d,byId[l.id].ready==="now"?0:+byId[l.id].ready),0);
+const isoPlus=d=>{const t=new Date();t.setDate(t.getDate()+d);return t.toLocaleDateString("en-CA");};
 function renderTray(){
-  const items=document.getElementById("items");
-  const n=cart.reduce((s,l)=>s+l.q,0);
-  document.getElementById("count").textContent=n;
-  document.getElementById("total").textContent=fmt(cart.reduce((s,l)=>s+unit(l)*l.q,0));
-  items.innerHTML = cart.length ? cart.map((l,k)=>{const m=byId[l.id];return `
-    <div class="line"><img src="${IMG+m.img}.webp" alt="">
-      <div><div class="n">${m.name}</div><div class="s">${m.sizes[l.i][0]}${l.addon?" + "+m.addon[0]:""} · <span class="latin">${fmt(unit(l))}</span></div></div>
-      <div class="qty"><button data-k="${k}" data-d="-1" aria-label="أنقص">−</button><span>${l.q}</span><button data-k="${k}" data-d="1" aria-label="زِد">+</button></div>
-    </div>`}).join("")
-    : `<div class="tray-empty"><p>طلبك فاضي. اختار حجم من المنيو وبيظهر هنا.</p><a class="btn ghost" href="#menu" id="toMenu">روح للمنيو</a></div>`;
-  const L=lead(), dateIn=document.getElementById("fDate"), hint=document.getElementById("leadHint");
-  dateIn.min=isoPlus(L);
-  if(L){ hint.hidden=false; hint.innerHTML=`طلبك فيه أصناف تحتاج حجز قبل ${L===1?"يوم":"يومين"}، أقرب موعد <span class="latin">${isoPlus(L)}</span>.`; }
-  else hint.hidden=true;
-  if(dateIn.value && dateIn.value<dateIn.min) dateIn.value=dateIn.min;
+  const n=cart.reduce((s,l)=>s+l.q,0), tot=cart.reduce((s,l)=>s+unit(l)*l.q,0);
+  $("count").textContent=n; $("total").textContent=fmt(tot);
+  $("items").innerHTML=cart.length?cart.map((l,k)=>{const m=byId[l.id];return `<div class="line"><img src="${IMG+m.img}.webp" alt="">
+    <div><div class="nm">${m.name}</div><div class="s">${m.sizes[l.i][0]}${l.addon?" + "+m.addon[0]:""} · <span class="latin">${fmt(unit(l))}</span></div></div>
+    <div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="أنقص">−</button><span>${l.q}</span><button type="button" data-k="${k}" data-d="1" aria-label="زِد">+</button></div></div>`}).join("")
+    :`<div class="tray-empty"><p>العلبة فاضية. اضغط على أي سعر في المنيو.</p></div>`;
+  const L=leadDays(), di=$("fDate"), h=$("leadHint");
+  di.min=isoPlus(L);
+  if(L){h.hidden=false;h.innerHTML=`فيها أصناف تحتاج حجز قبل ${L===1?"يوم":"يومين"}، أقرب موعد <span class="latin">${isoPlus(L)}</span>.`;}else h.hidden=true;
+  if(di.value&&di.value<di.min) di.value=di.min;
   updateSend();
 }
-document.getElementById("items").addEventListener("click",e=>{
-  if(e.target.id==="toMenu"){ setOpen(false); return; }
+$("items").addEventListener("click",e=>{
   const b=e.target.closest("button[data-k]"); if(!b) return;
-  const l=cart[+b.dataset.k]; l.q+=+b.dataset.d;
-  if(l.q<1) cart.splice(+b.dataset.k,1);
-  save(); renderTray();
+  const k=+b.dataset.k; cart[k].q+=+b.dataset.d; if(cart[k].q<1) cart.splice(k,1); save(); renderTray();
 });
-const sendA=document.getElementById("send");
+const sendA=$("send");
 function updateSend(){
-  const name=document.getElementById("fName").value.trim(), date=document.getElementById("fDate").value;
   const lines=cart.map(l=>{const m=byId[l.id];return `• ${m.name} — ${m.sizes[l.i][0]}${l.addon?" + "+m.addon[0]:""} × ${l.q} = ${fmt(unit(l)*l.q)}`});
-  const note=document.getElementById("fNote").value.trim();
-  const msg=`مرحبا Aseen، أبي أطلب:\n${lines.join("\n")}\n\nالمجموع: ${document.getElementById("total").textContent}\nالاسم: ${name}\nموعد الاستلام: ${date}${note?"\nملاحظات: "+note:""}`;
+  const note=$("fNote").value.trim();
+  const msg=`مرحبا Aseen، أبي أطلب:\n${lines.join("\n")}\n\nالمجموع: ${$("total").textContent}\nالاسم: ${$("fName").value.trim()}\nموعد الاستلام: ${$("fDate").value}${note?"\nملاحظات: "+note:""}`;
   sendA.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-  sendA.setAttribute("aria-disabled", !cart.length);
+  sendA.setAttribute("aria-disabled",!cart.length);
 }
-document.getElementById("orderForm").addEventListener("input",updateSend);
-document.getElementById("orderForm").addEventListener("submit",e=>e.preventDefault());
+$("orderForm").addEventListener("input",updateSend);
+$("orderForm").addEventListener("submit",e=>e.preventDefault());
 sendA.addEventListener("click",e=>{
-  const name=document.getElementById("fName"), date=document.getElementById("fDate");
-  if(!cart.length){ e.preventDefault(); return; }
-  if(!name.value.trim()){ e.preventDefault(); name.focus(); toast("اكتب اسمك عشان نعرف الطلب لمن"); return; }
-  if(!date.value){ e.preventDefault(); date.focus(); toast("اختار موعد الاستلام"); return; }
+  if(!cart.length){e.preventDefault();return;}
+  if(!$("fName").value.trim()){e.preventDefault();$("fName").focus();toast("اكتب اسمك عشان نعرف الطلب لمن");return;}
+  if(!$("fDate").value){e.preventDefault();$("fDate").focus();toast("اختار موعد الاستلام");return;}
   updateSend();
 });
-
-const tray=document.getElementById("tray"), trayBtn=document.getElementById("trayBtn");
 function setOpen(o){
-  document.body.classList.toggle("open",o);
-  tray.setAttribute("aria-hidden",!o); trayBtn.setAttribute("aria-expanded",o);
-  if(o) document.getElementById("closeTray").focus(); else trayBtn.focus();
+  document.body.classList.toggle("open",o); $("tray").setAttribute("aria-hidden",!o); box.setAttribute("aria-expanded",o);
+  (o?$("closeTray"):box).focus();
 }
-trayBtn.onclick=()=>setOpen(true);
-document.getElementById("closeTray").onclick=()=>setOpen(false);
-document.getElementById("scrim").onclick=()=>setOpen(false);
-addEventListener("keydown",e=>{ if(e.key==="Escape" && document.body.classList.contains("open")) setOpen(false); });
-
-let tt; function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("show"),1800); }
+box.onclick=()=>setOpen(true); $("closeTray").onclick=()=>setOpen(false); $("scrim").onclick=()=>setOpen(false);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("open"))setOpen(false);});
+let tt;function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("show"),1800);}
 
 renderMenu(); renderTray();
+}
 </script>
 </body>
 </html>
