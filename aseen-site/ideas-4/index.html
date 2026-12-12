@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASEEN — حركة الشعار</title>
+<style>
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Shamel";src:url(../assets/fonts/shamel-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Montserrat";src:url(../assets/fonts/montserrat-var.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+:root{
+  --bg:#F2F0EA; --bg-2:#E6E0D6; --milk:#FAF8F4; --choc:#6D4937; --choc-2:#573A2C;
+  --gold:#DDB78A; --taupe:#C8AF9E; --mocha:#A28474; --ink:#3E2A20; --muted:#8a7367;
+  --f:"Montserrat","Shamel",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--choc);outline-offset:3px;border-radius:6px}
+img{display:block}
+.logo{fill:currentColor;display:block}
+
+/* intro */
+.intro{padding:72px 24px 40px;text-align:center;max-width:760px;margin:0 auto}
+.intro .logo{width:min(320px,70vw);height:auto;margin:0 auto 18px;color:var(--choc)}
+.intro h1{font-size:clamp(24px,3.4vw,34px);font-weight:700;margin:0 0 8px}
+.intro p{margin:0;color:var(--muted);font-size:17px}
+.toc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px}
+.toc a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);background:var(--milk);border:1px solid var(--bg-2);padding:6px 14px;border-radius:99px;font-size:14px}
+.toc a b{font-family:"Montserrat";color:var(--mocha);font-weight:700}
+.toc a:hover{border-color:var(--mocha)}
+
+/* idea block */
+.idea{max-width:1120px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;border-top:1px solid var(--bg-2)}
+.txt .n{font-family:"Montserrat";font-weight:800;font-size:64px;line-height:1;color:var(--gold)}
+.txt h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin:10px 0 10px;line-height:1.35}
+.txt p{margin:0 0 12px;max-width:46ch;font-size:16.5px}
+.txt .why{color:var(--muted);font-size:15px}
+.stage{position:relative;background:var(--milk);border-radius:28px;min-height:420px;padding:28px;overflow:hidden;box-shadow:0 1px 0 rgba(62,42,32,.06),0 24px 50px -30px rgba(62,42,32,.35)}
+.pill{border:0;border-radius:99px;padding:10px 20px;background:var(--choc);color:var(--milk);font-weight:700;font-size:15px}
+.pill.ghost{background:transparent;color:var(--choc);box-shadow:inset 0 0 0 1.5px var(--choc)}
+.pill:active{transform:scale(.97)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--bg-2);background:#fff;border-radius:99px;padding:4px 14px 4px 5px;font-size:14px;transition:border-color .2s,background .2s}
+.chip img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.chip:hover{border-color:var(--taupe)}
+.chip[aria-pressed="true"]{border-color:var(--choc);background:var(--bg)}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin:10px 0 0}
+
+
+
+.idea{grid-template-columns:1fr;gap:22px}
+.txt{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:end}
+.txt .n{grid-row:span 3}
+.txt h2{margin:0}.txt p{margin:4px 0 0}
+.stage{padding:0;min-height:0}
+.screen{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:28px;background:#2a1a12}
+.site{position:absolute;inset:0;background:url(../assets/img/cookie-break.webp) center/cover}
+.site::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(242,240,234,.15),rgba(242,240,234,.55))}
+.splash{position:absolute;inset:0;background:var(--bg);display:grid;place-items:center;z-index:2}
+.splash .mk{width:min(62%,560px)}
+.splash svg.lg{width:100%;height:auto;overflow:visible;display:block}
+.splash .sub{font:500 clamp(10px,1.4vw,15px)/1 "Montserrat";letter-spacing:.42em;color:var(--mocha);text-align:center;margin-top:clamp(10px,2vw,22px);opacity:0}
+.ctl{display:flex;justify-content:center;gap:10px;padding:16px}
+.lg path{fill:var(--choc)}
+/* 2 pour */
+.choc-wave{fill:var(--choc)}
+/* 3 drop */
+.crumb{position:absolute;border-radius:40%;background:#c9935f;pointer-events:none;z-index:3}
+.outro{text-align:center;padding:64px 24px 90px;border-top:1px solid var(--bg-2)}
+.outro h2{margin:0 0 6px;font-size:26px}.outro p{margin:0;color:var(--muted)}
+@media (max-width:860px){.idea{padding:44px 14px}.txt .n{font-size:44px}.screen{aspect-ratio:9/14;border-radius:22px}.splash .mk{width:82%}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="aseen" viewBox="348 686 800 148"><path transform="translate(350.71 831.09)" d="M 126.82 -2.98 L 138.53 -2 L 138.53 0 L 94.68 0 L 94.68 -2 L 106.64 -2.98 L 88.95 -52.82 L 34.64 -52.82 L 16.68 -2.98 L 31.14 -2 L 31.14 0 L -0.75 0 L -0.75 -2 L 12.70 -2.98 L 63.53 -143.01 L 76.48 -143.01 Z M 40.60 -68.76 L 83.21 -68.76 L 62.04 -128.31 Z M 40.60 -68.76 "/><path transform="translate(521.13 831.09)" d="M 17.43 -3.98 L 9.71 -44.59 L 11.70 -45.34 L 23.42 -26.15 C 27.74 -19.01 32.35 -12.95 37.25 -7.96 C 42.14 -2.98 48.16 -0.5 55.31 -0.5 C 65.28 -0.5 73.42 -3.32 79.73 -8.96 C 86.04 -14.61 89.20 -21.59 89.20 -29.90 C 89.20 -37.20 87 -43.59 82.59 -49.07 C 78.19 -54.56 70.67 -59.38 60.04 -63.53 L 42.85 -70.51 C 32.22 -74.82 24.53 -80.34 19.79 -87.07 C 15.06 -93.80 12.70 -101.23 12.70 -109.37 C 12.70 -116.68 14.85 -123.03 19.17 -128.43 C 23.49 -133.83 29.06 -138.02 35.87 -141.01 C 42.68 -144.00 49.91 -145.5 57.56 -145.5 C 63.86 -145.5 69.92 -144.91 75.73 -143.75 C 81.55 -142.59 86.87 -141.10 91.68 -139.28 L 99.17 -99.90 L 97.17 -99.17 L 85.70 -118.09 C 81.22 -125.40 76.82 -131.30 72.5 -135.78 C 68.18 -140.26 62.28 -142.51 54.81 -142.51 C 46.67 -142.51 40.11 -140.26 35.12 -135.78 C 30.14 -131.30 27.65 -125.16 27.65 -117.35 C 27.65 -110.71 29.39 -105.18 32.89 -100.78 C 36.37 -96.38 41.36 -92.85 47.84 -90.18 L 67.26 -82.21 C 79.55 -77.07 89.06 -71.46 95.79 -65.40 C 102.52 -59.34 105.89 -50.74 105.89 -39.60 C 105.89 -30.47 103.26 -22.78 98.03 -16.56 C 92.80 -10.33 86.20 -5.59 78.23 -2.35 C 70.26 0.86 62.12 2.48 53.81 2.48 C 47.16 2.48 40.68 1.85 34.37 0.60 C 28.07 -0.62 22.42 -2.16 17.43 -3.98 Z M 17.43 -3.98 "/><path transform="translate(667.14 831.09)" d="M 118.34 -23.42 L 127.81 -41.85 L 130.06 -41.35 L 123.07 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.03 L 8.46 -141.01 L 8.46 -143.01 L 110.62 -143.01 L 117.60 -101.90 L 115.35 -101.40 L 105.89 -119.59 C 102.73 -125.40 99.24 -129.76 95.42 -132.67 C 91.60 -135.57 86.95 -137.53 81.46 -138.53 C 75.98 -139.53 69.01 -140.03 60.54 -140.03 L 41.85 -140.03 L 41.85 -77.48 L 60.54 -77.48 C 66.52 -77.48 71.21 -77.98 74.62 -78.98 C 78.03 -79.98 80.81 -82.34 82.96 -86.07 C 85.12 -89.81 87.11 -95.67 88.95 -103.65 L 91.18 -103.65 L 91.18 -48.34 L 88.95 -48.34 C 87.11 -56.47 85.12 -62.37 82.96 -66.03 C 80.81 -69.68 78.03 -72.00 74.62 -73 C 71.21 -74 66.52 -74.5 60.54 -74.5 L 41.85 -74.5 L 41.85 -2.98 L 73 -2.98 C 81.46 -2.98 88.44 -3.52 93.92 -4.60 C 99.41 -5.69 104.06 -7.68 107.87 -10.59 C 111.69 -13.5 115.18 -17.77 118.34 -23.42 Z M 118.34 -23.42 "/><path transform="translate(834.32 831.09)" d="M 118.34 -23.42 L 127.81 -41.85 L 130.06 -41.35 L 123.07 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.03 L 8.46 -141.01 L 8.46 -143.01 L 110.62 -143.01 L 117.60 -101.90 L 115.35 -101.40 L 105.89 -119.59 C 102.73 -125.40 99.24 -129.76 95.42 -132.67 C 91.60 -135.57 86.95 -137.53 81.46 -138.53 C 75.98 -139.53 69.01 -140.03 60.54 -140.03 L 41.85 -140.03 L 41.85 -77.48 L 60.54 -77.48 C 66.52 -77.48 71.21 -77.98 74.62 -78.98 C 78.03 -79.98 80.81 -82.34 82.96 -86.07 C 85.12 -89.81 87.11 -95.67 88.95 -103.65 L 91.18 -103.65 L 91.18 -48.34 L 88.95 -48.34 C 87.11 -56.47 85.12 -62.37 82.96 -66.03 C 80.81 -69.68 78.03 -72.00 74.62 -73 C 71.21 -74 66.52 -74.5 60.54 -74.5 L 41.85 -74.5 L 41.85 -2.98 L 73 -2.98 C 81.46 -2.98 88.44 -3.52 93.92 -4.60 C 99.41 -5.69 104.06 -7.68 107.87 -10.59 C 111.69 -13.5 115.18 -17.77 118.34 -23.42 Z M 118.34 -23.42 "/><path transform="translate(1001.51 831.09)" d="M 26.65 -135.79 L 26.65 -2.98 L 40.85 -2 L 40.85 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.28 L 8.46 -141.01 L 8.46 -143.01 L 42.85 -143.01 L 125.07 -21.92 L 125.07 -140.03 L 110.62 -141.01 L 110.62 -143.01 L 143.01 -143.01 L 143.01 -141.01 L 128.56 -140.03 L 128.56 0 L 114.60 0 Z M 26.65 -135.79 "/></symbol></svg>
+<header class="intro">
+  <svg class="logo" viewBox="0 0 800 148" role="img" aria-label="ASEEN"><use href="#aseen"/></svg>
+  <h1>3 حركات للشعار أول ما ينفتح الموقع</h1>
+  <p>كل وحدة تشتغل لحالها أول ما توصل لها. اضغط "شغّلها مرة ثانية" عشان تعيدها. بعد الحركة الشاشة ترتفع ويبان الموقع.</p>
+  <nav class="toc" aria-label="الخيارات"><a href="#o1"><b>1</b> الرسم بالشوكلت</a><a href="#o2"><b>2</b> الشوكلت يتعبى</a><a href="#o3"><b>3</b> الحروف تطيح</a></nav>
+</header>
+<main>
+<section class="idea" id="o1">
+  <div class="txt"><div class="n">1</div><h2>الرسم بالشوكلت</h2>
+    <p>حدود الحروف تنرسم بخط شوكلت كأنها تنكتب بقلم تزيين، وبعدها تتعبى باللون ويطلع تحتها COOKIES & SWEETS.</p>
+    <p class="why">هادية وفخمة. مدتها حوالي ثانيتين ونص.</p></div>
+  <div class="stage"><div class="screen" data-anim="draw"></div><div class="ctl"><button class="pill">شغّلها مرة ثانية</button></div></div>
+</section>
+<section class="idea" id="o2">
+  <div class="txt"><div class="n">2</div><h2>الشوكلت يتعبى</h2>
+    <p>الحروف فاضية، وتتعبى شوكلت من تحت لفوق بموجة تتحرك مثل الشوكلت الذايب لما ينصب في قالب.</p>
+    <p class="why">تربط الشعار بالشوكلت السايح اللي في أول الموقع. مدتها حوالي ثانيتين ونص.</p></div>
+  <div class="stage"><div class="screen" data-anim="pour"></div><div class="ctl"><button class="pill">شغّلها مرة ثانية</button></div></div>
+</section>
+<section class="idea" id="o3">
+  <div class="txt"><div class="n">3</div><h2>الحروف تطيح</h2>
+    <p>الحروف تطيح وحدة وحدة وتنط مثل الكوكيز لما تنحط على الصينية، ويطلع منها فتافيت صغيرة.</p>
+    <p class="why">مرحة وفيها روح. مدتها حوالي ثانيتين.</p></div>
+  <div class="stage"><div class="screen" data-anim="drop"></div><div class="ctl"><button class="pill">شغّلها مرة ثانية</button></div></div>
+</section>
+</main>
+<footer class="outro"><h2>أي حركة عجبتك؟</h2><p>قول لي الرقم وأحطها في أول الموقع.</p></footer>
+
+<script>
+const GLYPHS = `<g class="gl"><path transform="translate(350.71 831.09)" d="M 126.82 -2.98 L 138.53 -2 L 138.53 0 L 94.68 0 L 94.68 -2 L 106.64 -2.98 L 88.95 -52.82 L 34.64 -52.82 L 16.68 -2.98 L 31.14 -2 L 31.14 0 L -0.75 0 L -0.75 -2 L 12.70 -2.98 L 63.53 -143.01 L 76.48 -143.01 Z M 40.60 -68.76 L 83.21 -68.76 L 62.04 -128.31 Z M 40.60 -68.76 "/></g>
+<g class="gl"><path transform="translate(521.13 831.09)" d="M 17.43 -3.98 L 9.71 -44.59 L 11.70 -45.34 L 23.42 -26.15 C 27.74 -19.01 32.35 -12.95 37.25 -7.96 C 42.14 -2.98 48.16 -0.5 55.31 -0.5 C 65.28 -0.5 73.42 -3.32 79.73 -8.96 C 86.04 -14.61 89.20 -21.59 89.20 -29.90 C 89.20 -37.20 87 -43.59 82.59 -49.07 C 78.19 -54.56 70.67 -59.38 60.04 -63.53 L 42.85 -70.51 C 32.22 -74.82 24.53 -80.34 19.79 -87.07 C 15.06 -93.80 12.70 -101.23 12.70 -109.37 C 12.70 -116.68 14.85 -123.03 19.17 -128.43 C 23.49 -133.83 29.06 -138.02 35.87 -141.01 C 42.68 -144.00 49.91 -145.5 57.56 -145.5 C 63.86 -145.5 69.92 -144.91 75.73 -143.75 C 81.55 -142.59 86.87 -141.10 91.68 -139.28 L 99.17 -99.90 L 97.17 -99.17 L 85.70 -118.09 C 81.22 -125.40 76.82 -131.30 72.5 -135.78 C 68.18 -140.26 62.28 -142.51 54.81 -142.51 C 46.67 -142.51 40.11 -140.26 35.12 -135.78 C 30.14 -131.30 27.65 -125.16 27.65 -117.35 C 27.65 -110.71 29.39 -105.18 32.89 -100.78 C 36.37 -96.38 41.36 -92.85 47.84 -90.18 L 67.26 -82.21 C 79.55 -77.07 89.06 -71.46 95.79 -65.40 C 102.52 -59.34 105.89 -50.74 105.89 -39.60 C 105.89 -30.47 103.26 -22.78 98.03 -16.56 C 92.80 -10.33 86.20 -5.59 78.23 -2.35 C 70.26 0.86 62.12 2.48 53.81 2.48 C 47.16 2.48 40.68 1.85 34.37 0.60 C 28.07 -0.62 22.42 -2.16 17.43 -3.98 Z M 17.43 -3.98 "/></g>
+<g class="gl"><path transform="translate(667.14 831.09)" d="M 118.34 -23.42 L 127.81 -41.85 L 130.06 -41.35 L 123.07 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.03 L 8.46 -141.01 L 8.46 -143.01 L 110.62 -143.01 L 117.60 -101.90 L 115.35 -101.40 L 105.89 -119.59 C 102.73 -125.40 99.24 -129.76 95.42 -132.67 C 91.60 -135.57 86.95 -137.53 81.46 -138.53 C 75.98 -139.53 69.01 -140.03 60.54 -140.03 L 41.85 -140.03 L 41.85 -77.48 L 60.54 -77.48 C 66.52 -77.48 71.21 -77.98 74.62 -78.98 C 78.03 -79.98 80.81 -82.34 82.96 -86.07 C 85.12 -89.81 87.11 -95.67 88.95 -103.65 L 91.18 -103.65 L 91.18 -48.34 L 88.95 -48.34 C 87.11 -56.47 85.12 -62.37 82.96 -66.03 C 80.81 -69.68 78.03 -72.00 74.62 -73 C 71.21 -74 66.52 -74.5 60.54 -74.5 L 41.85 -74.5 L 41.85 -2.98 L 73 -2.98 C 81.46 -2.98 88.44 -3.52 93.92 -4.60 C 99.41 -5.69 104.06 -7.68 107.87 -10.59 C 111.69 -13.5 115.18 -17.77 118.34 -23.42 Z M 118.34 -23.42 "/></g>
+<g class="gl"><path transform="translate(834.32 831.09)" d="M 118.34 -23.42 L 127.81 -41.85 L 130.06 -41.35 L 123.07 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.03 L 8.46 -141.01 L 8.46 -143.01 L 110.62 -143.01 L 117.60 -101.90 L 115.35 -101.40 L 105.89 -119.59 C 102.73 -125.40 99.24 -129.76 95.42 -132.67 C 91.60 -135.57 86.95 -137.53 81.46 -138.53 C 75.98 -139.53 69.01 -140.03 60.54 -140.03 L 41.85 -140.03 L 41.85 -77.48 L 60.54 -77.48 C 66.52 -77.48 71.21 -77.98 74.62 -78.98 C 78.03 -79.98 80.81 -82.34 82.96 -86.07 C 85.12 -89.81 87.11 -95.67 88.95 -103.65 L 91.18 -103.65 L 91.18 -48.34 L 88.95 -48.34 C 87.11 -56.47 85.12 -62.37 82.96 -66.03 C 80.81 -69.68 78.03 -72.00 74.62 -73 C 71.21 -74 66.52 -74.5 60.54 -74.5 L 41.85 -74.5 L 41.85 -2.98 L 73 -2.98 C 81.46 -2.98 88.44 -3.52 93.92 -4.60 C 99.41 -5.69 104.06 -7.68 107.87 -10.59 C 111.69 -13.5 115.18 -17.77 118.34 -23.42 Z M 118.34 -23.42 "/></g>
+<g class="gl"><path transform="translate(1001.51 831.09)" d="M 26.65 -135.79 L 26.65 -2.98 L 40.85 -2 L 40.85 0 L 8.46 0 L 8.46 -2 L 22.92 -2.98 L 22.92 -140.28 L 8.46 -141.01 L 8.46 -143.01 L 42.85 -143.01 L 125.07 -21.92 L 125.07 -140.03 L 110.62 -141.01 L 110.62 -143.01 L 143.01 -143.01 L 143.01 -141.01 L 128.56 -140.03 L 128.56 0 L 114.60 0 Z M 26.65 -135.79 "/></g>`;
+const NS = "http://www.w3.org/2000/svg";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function build(screen){
+  screen.innerHTML = `<div class="site"></div><div class="splash"><div class="mk"><svg class="lg" viewBox="348 686 800 148" aria-label="ASEEN" role="img">${GLYPHS}</svg><div class="sub">COOKIES &amp; SWEETS</div></div></div>`;
+  return { splash: screen.querySelector(".splash"), svg: screen.querySelector("svg"), paths: [...screen.querySelectorAll("svg path")], gs: [...screen.querySelectorAll("svg .gl")], sub: screen.querySelector(".sub") };
+}
+const subIn = sub => sub.animate([{opacity:0, letterSpacing:".9em"},{opacity:1, letterSpacing:".42em"}], {duration:700, easing:"cubic-bezier(.2,.7,.2,1)", fill:"forwards"}).finished;
+const lift = splash => splash.animate([{transform:"none"},{transform:"translateY(-100%)"}], {duration:900, delay:600, easing:"cubic-bezier(.7,0,.2,1)", fill:"forwards"}).finished;
+
+const ANIMS = {
+  async draw(screen){
+    const {splash, paths, sub} = build(screen);
+    if (reduce) { sub.style.opacity = 1; return; }
+    paths.forEach((p,i) => {
+      const L = p.getTotalLength();
+      Object.assign(p.style, {fill:"transparent", stroke:"var(--choc)", strokeWidth:"2", strokeDasharray:L, strokeDashoffset:L});
+      p.animate([{strokeDashoffset:L},{strokeDashoffset:0}], {duration:1300, delay:i*120, easing:"cubic-bezier(.45,0,.2,1)", fill:"forwards"});
+      p.animate([{fill:"rgba(109,73,55,0)"},{fill:"rgba(109,73,55,1)"}], {duration:500, delay:1200+i*120, fill:"forwards"});
+    });
+    await wait(1900); await subIn(sub); await lift(splash);
+  },
+  async pour(screen){
+    const {splash, svg, paths, sub} = build(screen);
+    if (reduce) { sub.style.opacity = 1; return; }
+    const id = "c" + Math.random().toString(36).slice(2);
+    // faint outline of the empty letters
+    const ghost = document.createElementNS(NS, "g"); paths.forEach(p => { const q = p.cloneNode(); q.style.fill = "rgba(109,73,55,.12)"; ghost.appendChild(q); });
+    const fill = document.createElementNS(NS, "g"); svg.querySelectorAll(".gl").forEach(x => fill.appendChild(x));
+    fill.setAttribute("clip-path", `url(#${id})`);
+    // wavy chocolate surface rising through the clip
+    const wave = (x0) => { let d = `M${x0} 700`; for (let x = x0; x <= 1200; x += 60) d += ` q15 -9 30 0 t30 0`; return d + ` V1000 H${x0} Z`; };
+    svg.insertAdjacentHTML("afterbegin", `<defs><clipPath id="${id}"><path id="${id}w" d="${wave(280)}"/></clipPath></defs>`);
+    svg.append(ghost, fill);
+    const w = svg.querySelector(`#${id}w`);
+    w.animate([{transform:"translate(0px,150px)"},{transform:"translate(-60px,-20px)"}], {duration:2000, easing:"cubic-bezier(.4,0,.3,1)", fill:"forwards"});
+    // a drip falls into the mould first
+    const drip = document.createElementNS(NS, "ellipse"); drip.setAttribute("cx", 760); drip.setAttribute("cy", 600); drip.setAttribute("rx", 7); drip.setAttribute("ry", 10); drip.style.fill = "var(--choc)";
+    svg.appendChild(drip);
+    drip.animate([{transform:"translateY(-60px)", opacity:1},{transform:"translateY(220px)", opacity:1, offset:.85},{transform:"translateY(230px) scale(2,.2)", opacity:0}], {duration:600, easing:"cubic-bezier(.5,0,1,1)", fill:"forwards"});
+    await wait(2100); await subIn(sub); await lift(splash);
+  },
+  async drop(screen){
+    const {splash, gs, sub} = build(screen);
+    if (reduce) { sub.style.opacity = 1; return; }
+    gs.forEach((p,i) => {
+      p.style.transformBox = "fill-box"; p.style.transformOrigin = "50% 100%";
+      p.animate([
+        {transform:"translateY(-420px) rotate(-12deg)", opacity:0, offset:0},
+        {transform:"translateY(-420px) rotate(-12deg)", opacity:1, offset:.01},
+        {transform:"translateY(0) rotate(0) scale(1.12,.82)", offset:.55, easing:"ease-out"},
+        {transform:"translateY(-26px) scale(.96,1.05)", offset:.72, easing:"ease-in"},
+        {transform:"translateY(0) scale(1.03,.97)", offset:.88},
+        {transform:"none", opacity:1}
+      ], {duration:900, delay:i*170, easing:"cubic-bezier(.55,0,1,.45)", fill:"backwards"});
+      setTimeout(() => crumbs(screen, p), i*170 + 500);
+    });
+    await wait(1700); await subIn(sub); await lift(splash);
+  }
+};
+function crumbs(screen, p){
+  const r = p.getBoundingClientRect(), s = screen.getBoundingClientRect();
+  for (let k = 0; k < 6; k++) {
+    const c = document.createElement("span"), z = 3 + Math.random()*5; c.className = "crumb";
+    Object.assign(c.style, {width:z+"px", height:z+"px", left:(r.left - s.left + r.width*Math.random())+"px", top:(r.bottom - s.top - 4)+"px"});
+    screen.appendChild(c);
+    const dx = (Math.random()-.5)*90;
+    c.animate([{transform:"none", opacity:1},{transform:`translate(${dx*.6}px,-${20+Math.random()*30}px)`, offset:.4},{transform:`translate(${dx}px,30px)`, opacity:0}], {duration:700, easing:"ease-out"}).onfinish = () => c.remove();
+  }
+}
+document.querySelectorAll(".screen").forEach(sc => {
+  const run = () => ANIMS[sc.dataset.anim](sc);
+  build(sc).svg.style.opacity = 0;
+  sc.closest(".stage").querySelector(".pill").onclick = run;
+  const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); run(); } }, {threshold:.6});
+  io.observe(sc);
+});
+</script>
+</body>
+</html>
