@@ -149,6 +149,34 @@ body.open .scrim{opacity:1;pointer-events:auto}
 .hint[hidden]{display:none}
 .send{width:100%}
 .send[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+/* receipt */
+.tray{overflow:hidden}
+.rv{position:absolute;inset:80px 0 0;background:var(--bg);display:flex;flex-direction:column;align-items:center;padding:22px 20px 18px;gap:0;transform:translateY(100%);visibility:hidden;transition:transform .45s cubic-bezier(.3,.7,.2,1),visibility 0s .45s}
+.tray.printing .rv{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.printer{width:min(330px,100%);height:26px;flex:none;border-radius:12px;background:var(--choc);position:relative;z-index:2;box-shadow:0 6px 0 var(--choc-2)}
+.printer::after{content:"";position:absolute;inset:10px 22px;border-radius:4px;background:#2c1c14}
+.paper{width:min(290px,92%);flex:1;min-height:0;overflow:hidden;margin-top:-6px;padding-bottom:12px}
+.paper.done{overflow-y:auto}
+.receipt{position:relative;background:#fff;padding:26px 20px 66px;font-size:14px;transform:translateY(-101%);filter:drop-shadow(0 6px 8px rgba(62,42,32,.16));
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x;
+  mask:linear-gradient(#000,#000) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 10px repeat-x}
+.receipt .logo{width:120px;height:auto;margin:0 auto 4px;color:var(--choc)}
+.receipt .meta{text-align:center;color:var(--muted);font:500 12px "Montserrat";margin-bottom:12px;direction:ltr}
+.receipt .who{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);padding-bottom:8px;border-bottom:1.5px solid var(--ink);margin-bottom:4px}
+.receipt .who b{color:var(--ink);font-weight:700}
+.r-row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--bg-2);line-height:1.45}
+.r-row small{display:block;color:var(--muted);font-size:12.5px}
+.r-row b{font:700 14px "Montserrat";font-variant-numeric:tabular-nums;white-space:nowrap}
+.r-note{font-size:13px;color:var(--muted);padding:8px 0;border-bottom:1px dashed var(--bg-2)}
+.r-tot{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding-top:10px}
+.r-tot b{font:800 18px "Montserrat";color:var(--choc)}
+.receipt .thanks{text-align:center;margin-top:12px;color:var(--mocha);font-size:13.5px}
+.stamp{position:absolute;left:14px;bottom:18px;transform:rotate(-14deg) scale(2.2);opacity:0;border:3px solid var(--choc);color:var(--choc);border-radius:10px;padding:2px 10px;font-weight:700;font-size:15px;mix-blend-mode:multiply;pointer-events:none}
+.rv.stamped .stamp{animation:stamp .35s cubic-bezier(.3,1.4,.5,1) forwards}
+@keyframes stamp{to{opacity:.85;transform:rotate(-14deg) scale(1)}}
+.rv .acts{display:grid;gap:8px;width:min(330px,100%);flex:none;opacity:0;transition:opacity .3s}
+.rv.stamped .acts{opacity:1}
+.rv .back{background:none;border:0;color:var(--choc);font-size:14.5px;cursor:pointer;padding:6px;text-decoration:underline;text-underline-offset:4px}
 .toast{position:fixed;bottom:34px;left:50%;translate:-50% 0;background:var(--ink);color:var(--milk);padding:11px 22px;border-radius:999px;font-size:15px;z-index:60;opacity:0;transition:opacity .25s;max-width:calc(100% - 150px)}
 .toast.show{opacity:1}
 
@@ -280,8 +308,16 @@ body.open .scrim{opacity:1;pointer-events:auto}
     <p class="hint" id="leadHint" hidden></p>
     <div><label for="fNote">ملاحظات</label><textarea id="fNote" placeholder="كتابة على الكيك، نوع التشيز كيك…"></textarea></div>
     <div class="total"><span>المجموع</span><span class="latin" id="total">0 BD</span></div>
-    <a class="pill send" id="send" href="https://wa.me/966553352649" target="_blank" rel="noopener">أرسل الطلب بالواتساب</a>
+    <button type="button" class="pill send" id="printBtn">اطبع الفاتورة</button>
   </form>
+  <div class="rv" id="rv" aria-live="polite">
+    <div class="printer" aria-hidden="true"></div>
+    <div class="paper" id="paper"><div class="receipt" id="receipt"></div></div>
+    <div class="acts">
+      <a class="pill send" id="send" href="https://wa.me/966553352649" target="_blank" rel="noopener">أرسل الفاتورة بالواتساب</a>
+      <button type="button" class="back" id="editOrder">عدّل الطلب</button>
+    </div>
+  </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
@@ -448,23 +484,44 @@ $("items").addEventListener("click",e=>{
   const b=e.target.closest("button[data-k]"); if(!b) return;
   const k=+b.dataset.k; cart[k].q+=+b.dataset.d; if(cart[k].q<1) cart.splice(k,1); save(); renderTray();
 });
-const sendA=$("send");
+const sendA=$("send"); let orderNo="";
 function updateSend(){
   const lines=cart.map(l=>{const m=byId[l.id];return `• ${m.name} — ${m.sizes[l.i][0]}${l.addon?" + "+m.addon[0]:""} × ${l.q} = ${fmt(unit(l)*l.q)}`});
   const note=$("fNote").value.trim();
-  const msg=`مرحبا Aseen، أبي أطلب:\n${lines.join("\n")}\n\nالمجموع: ${$("total").textContent}\nالاسم: ${$("fName").value.trim()}\nموعد الاستلام: ${$("fDate").value}${note?"\nملاحظات: "+note:""}`;
+  const msg=`مرحبا Aseen، أبي أطلب (فاتورة #${orderNo}):\n${lines.join("\n")}\n\nالمجموع: ${$("total").textContent}\nالاسم: ${$("fName").value.trim()}\nموعد الاستلام: ${$("fDate").value}${note?"\nملاحظات: "+note:""}`;
   sendA.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   sendA.setAttribute("aria-disabled",!cart.length);
+  $("printBtn").setAttribute("aria-disabled",!cart.length);
 }
 $("orderForm").addEventListener("input",updateSend);
 $("orderForm").addEventListener("submit",e=>e.preventDefault());
-sendA.addEventListener("click",e=>{
-  if(!cart.length){e.preventDefault();return;}
-  if(!$("fName").value.trim()){e.preventDefault();$("fName").focus();toast("اكتب اسمك عشان نعرف الطلب لمن");return;}
-  if(!$("fDate").value){e.preventDefault();$("fDate").focus();toast("اختار موعد الاستلام");return;}
-  updateSend();
+sendA.addEventListener("click",()=>{ updateSend(); setTimeout(()=>toast("انفتح الواتساب، أرسل الرسالة وبنرد عليك"),300); });
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LOGO='<svg class="logo" viewBox="0 0 800 148" aria-hidden="true"><use href="#aseen"/></svg>';
+let printAnim;
+$("printBtn").addEventListener("click",()=>{
+  if(!cart.length) return;
+  if(!$("fName").value.trim()){$("fName").focus();toast("اكتب اسمك عشان نعرف الطلب لمن");return;}
+  if(!$("fDate").value){$("fDate").focus();toast("اختار موعد الاستلام");return;}
+  orderNo=String(Math.floor(1000+Math.random()*9000)); updateSend();
+  const note=$("fNote").value.trim(), now=new Date();
+  $("receipt").innerHTML=`${LOGO}<div class="meta">#${orderNo} · ${now.toLocaleDateString("en-GB")} · ${now.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}</div>
+    <div class="who"><span>الاسم: <b>${esc($("fName").value.trim())}</b></span><span>الاستلام: <b class="latin">${$("fDate").value}</b></span></div>
+    ${cart.map(l=>{const m=byId[l.id];return `<div class="r-row"><span>${l.q} × ${m.name}<small>${m.sizes[l.i][0]}${l.addon?" + "+m.addon[0]:""}</small></span><b>${fmt(unit(l)*l.q)}</b></div>`}).join("")}
+    ${note?`<div class="r-note">ملاحظات: ${esc(note)}</div>`:""}
+    <div class="r-tot"><span>المجموع</span><b>${$("total").textContent}</b></div>
+    <div class="thanks">شكراً لك، نشوفك بالواتساب</div><div class="stamp">جاهز للإرسال</div>`;
+  const rv=$("rv"), paper=$("paper"), r=$("receipt");
+  rv.classList.remove("stamped"); paper.classList.remove("done"); paper.scrollTop=0;
+  $("tray").classList.add("printing");
+  if(printAnim) printAnim.cancel();
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  printAnim=r.animate([{transform:"translateY(-101%)"},{transform:"translateY(0)"}],{duration:reduce?1:1700,delay:reduce?0:350,easing:"steps(16,end)",fill:"forwards"});
+  printAnim.onfinish=()=>{ paper.classList.add("done"); rv.classList.add("stamped"); setTimeout(()=>sendA.focus(),350); };
 });
+$("editOrder").addEventListener("click",()=>{ $("tray").classList.remove("printing"); $("printBtn").focus(); });
 function setOpen(o){
+  if(!o) $("tray").classList.remove("printing");
   document.body.classList.toggle("open",o); $("tray").setAttribute("aria-hidden",!o); box.setAttribute("aria-expanded",o);
   (o?$("closeTray"):box).focus();
 }
